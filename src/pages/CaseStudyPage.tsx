@@ -8,6 +8,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  VideoPlayer,
 } from '@/components/ui';
 import {
   aiWorkflow,
@@ -33,10 +34,26 @@ const semanticRoles = Object.keys(tokens.semantic.light).length;
 const textStyles = Object.keys(tokens.typography).length;
 
 const SCREENS = [
-  { to: '/explore', title: 'Explore', note: 'Search + filters synced to the URL; loading, error and empty states all designed.' },
-  { to: '/explore/orientation', title: 'Map', note: 'Entries link to related entries; related data loads in parallel.' },
-  { to: '/quiz', title: 'Quiz', note: 'Pure question generator (unit-tested); answers announced to screen readers.' },
-  { to: '/train', title: 'Train', note: 'Timer logic is a pure reducer; Web Audio cues on every phase change.' },
+  {
+    to: '/explore',
+    title: 'Explore',
+    note: 'Search + filters synced to the URL; loading, error and empty states all designed.',
+  },
+  {
+    to: '/explore/orientation',
+    title: 'Map',
+    note: 'Entries link to related entries; related data loads in parallel.',
+  },
+  {
+    to: '/quiz',
+    title: 'Quiz',
+    note: 'Pure question generator (unit-tested); answers announced to screen readers.',
+  },
+  {
+    to: '/train',
+    title: 'Train',
+    note: 'Timer logic is a pure reducer; Web Audio cues on every phase change.',
+  },
 ];
 
 function isDirectVideo(url: string) {
@@ -95,11 +112,10 @@ export default function CaseStudyPage() {
       <Section eyebrow="2-minute tour" title="Watch it come together">
         {links.video ? (
           isDirectVideo(links.video) ? (
-            <video
+            <VideoPlayer
               src={links.video}
-              controls
-              preload="metadata"
-              className="aspect-video w-full rounded-lg border border-border"
+              title="Atlas walkthrough"
+              captions={links.videoCaptions ? { src: links.videoCaptions } : undefined}
             />
           ) : (
             <iframe
@@ -154,7 +170,10 @@ export default function CaseStudyPage() {
             { label: 'Contrast checks passing', value: `${contrastPassing}/${contrastChecks}` },
             { label: 'Lowest text contrast', value: `${lowestText}:1` },
           ].map((s) => (
-            <div key={s.label} className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5">
+            <div
+              key={s.label}
+              className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5"
+            >
               <dt className="type-caption text-fg-muted">{s.label}</dt>
               <dd className="type-display-md text-fg">{s.value}</dd>
             </div>
@@ -168,9 +187,9 @@ export default function CaseStudyPage() {
       {/* ── Figma ────────────────────────────────────────── */}
       <Section eyebrow="04" title="Figma and code stay in lockstep">
         <p className="type-body-lg text-fg-muted">
-          Figma variables carry the same names and CSS code syntax as the code, text styles match the{' '}
-          <code className="type-code">type-*</code> utilities, and Code Connect maps component props
-          so Dev Mode shows the real React snippet.
+          Figma variables carry the same names and CSS code syntax as the code, text styles match
+          the <code className="type-code">type-*</code> utilities, and Code Connect maps component
+          props so Dev Mode shows the real React snippet.
         </p>
         <div className="overflow-hidden rounded-lg border border-border bg-surface">
           <iframe
@@ -261,7 +280,10 @@ export default function CaseStudyPage() {
       <Section eyebrow="08" title="Results">
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {results.map((r) => (
-            <div key={r.label} className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5">
+            <div
+              key={r.label}
+              className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5"
+            >
               <dt className="type-caption text-fg-muted">{r.label}</dt>
               <dd className={r.value ? 'type-display-md' : 'type-body-sm text-fg-subtle'}>
                 {r.value ?? 'Add after first deploy'}

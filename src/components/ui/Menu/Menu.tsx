@@ -43,7 +43,14 @@ export interface MenuItemProps {
   onClick?: () => void;
 }
 
-export function MenuItem({ children, icon, shortcut, tone = 'default', disabled, onClick }: MenuItemProps) {
+export function MenuItem({
+  children,
+  icon,
+  shortcut,
+  tone = 'default',
+  disabled,
+  onClick,
+}: MenuItemProps) {
   return (
     <BaseMenu.Item
       disabled={disabled}
@@ -51,10 +58,16 @@ export function MenuItem({ children, icon, shortcut, tone = 'default', disabled,
       className={cn(
         'flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 type-body-sm outline-none select-none',
         tone === 'danger' ? 'text-danger' : 'text-fg',
-        'data-highlighted:bg-surface-sunken data-disabled:opacity-50',
+        'data-disabled:opacity-50 data-highlighted:bg-surface-sunken',
       )}
     >
-      {icon && <span className={cn('size-4 shrink-0', tone === 'danger' ? 'text-danger' : 'text-fg-muted')}>{icon}</span>}
+      {icon && (
+        <span
+          className={cn('size-4 shrink-0', tone === 'danger' ? 'text-danger' : 'text-fg-muted')}
+        >
+          {icon}
+        </span>
+      )}
       <span className="flex-1">{children}</span>
       {shortcut && <kbd className="type-caption text-fg-subtle">{shortcut}</kbd>}
     </BaseMenu.Item>
@@ -68,7 +81,9 @@ export function MenuSeparator() {
 export function MenuGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <BaseMenu.Group className="flex flex-col gap-0.5">
-      <BaseMenu.GroupLabel className="px-2 py-1.5 type-caption text-fg-subtle">{label}</BaseMenu.GroupLabel>
+      <BaseMenu.GroupLabel className="px-2 py-1.5 type-caption text-fg-subtle">
+        {label}
+      </BaseMenu.GroupLabel>
       {children}
     </BaseMenu.Group>
   );

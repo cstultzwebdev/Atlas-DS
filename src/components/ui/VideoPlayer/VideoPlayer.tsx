@@ -15,30 +15,7 @@ import {
 } from '../icons';
 import { Spinner } from '../Spinner';
 
-/** 84 → "1:24", 3725 → "1:02:05". */
-export function formatTime(seconds: number) {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-  const s = Math.floor(seconds);
-  const h = Math.floor(s / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const ss = String(s % 60).padStart(2, '0');
-  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`;
-}
-
-export interface VideoChapter {
-  /** Start, in seconds. */
-  time: number;
-  title: string;
-}
-
-/** Index of the chapter playing at `time` (chapters sorted by start), or -1 before the first. */
-export function getActiveChapter(chapters: VideoChapter[], time: number) {
-  let active = -1;
-  chapters.forEach((c, i) => {
-    if (time >= c.time) active = i;
-  });
-  return active;
-}
+import { formatTime, getActiveChapter, type VideoChapter } from './VideoPlayer.utils';
 
 export interface VideoPlayerProps {
   src: string;
@@ -147,8 +124,10 @@ export function VideoPlayer({
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the frame is the player's keyboard-shortcut surface (space, arrows, M, F, C), like any web video player */}
       <figure
         ref={figure}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable so the shortcuts work before any control is focused
         tabIndex={0}
         aria-label={title ?? 'Video player'}
         onKeyDown={onKeyDown}
@@ -156,6 +135,7 @@ export function VideoPlayer({
         onFocus={wake}
         className="group relative aspect-video overflow-hidden rounded-xl bg-media text-media-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
+        {/* eslint-disable-next-line jsx-a11y/media-has-caption -- a <track kind="captions"> is rendered below whenever the `captions` prop is set */}
         <video
           ref={video}
           src={src}
@@ -186,7 +166,13 @@ export function VideoPlayer({
           className="size-full object-contain"
         >
           {captions && (
-            <track kind="captions" src={captions.src} srcLang={captions.srcLang ?? 'en'} label={captions.label ?? 'English'} default />
+            <track
+              kind="captions"
+              src={captions.src}
+              srcLang={captions.srcLang ?? 'en'}
+              label={captions.label ?? 'English'}
+              default
+            />
           )}
         </video>
 
@@ -206,7 +192,10 @@ export function VideoPlayer({
         {/* Center: play / loading / error */}
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center pb-16">
           {error ? (
-            <div role="alert" className="pointer-events-auto flex flex-col items-center gap-2 text-center">
+            <div
+              role="alert"
+              className="pointer-events-auto flex flex-col items-center gap-2 text-center"
+            >
               <AlertTriangleIcon className="size-7" />
               <p className="type-label">This video couldn’t load</p>
               <p className="type-body-sm text-media-muted">Check your connection and try again.</p>
@@ -239,7 +228,10 @@ export function VideoPlayer({
         >
           <div className="relative flex h-3 items-center">
             <div className="absolute inset-x-0 h-1 rounded-full bg-media-track" />
-            <div className="absolute left-0 h-1 rounded-full bg-primary" style={{ width: `${pct}%` }} />
+            <div
+              className="absolute left-0 h-1 rounded-full bg-primary"
+              style={{ width: `${pct}%` }}
+            />
             {chapters?.map((c) => (
               <span
                 key={c.time}
@@ -266,10 +258,20 @@ export function VideoPlayer({
             />
           </div>
           <div className="flex items-center gap-1">
-            <button type="button" className={iconBtn} onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}>
+            <button
+              type="button"
+              className={iconBtn}
+              onClick={toggle}
+              aria-label={playing ? 'Pause' : 'Play'}
+            >
               {playing ? <PauseIcon className="size-5" /> : <PlayIcon className="size-5" />}
             </button>
-            <button type="button" className={iconBtn} onClick={() => seek(time - 10)} aria-label="Back 10 seconds">
+            <button
+              type="button"
+              className={iconBtn}
+              onClick={() => seek(time - 10)}
+              aria-label="Back 10 seconds"
+            >
               <RotateCcwIcon className="size-5" />
             </button>
             <button
@@ -284,7 +286,12 @@ export function VideoPlayer({
               {formatTime(time)} / {formatTime(duration)}
             </span>
             <span className="flex-1" />
-            <button type="button" className={cn(iconBtn, 'w-auto px-2 type-label')} onClick={nextRate} aria-label={`Playback speed ${rate}×`}>
+            <button
+              type="button"
+              className={cn(iconBtn, 'w-auto px-2 type-label')}
+              onClick={nextRate}
+              aria-label={`Playback speed ${rate}×`}
+            >
               {rate}×
             </button>
             {captions && (

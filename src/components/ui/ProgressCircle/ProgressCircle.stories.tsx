@@ -11,7 +11,10 @@ const meta = {
     value: { control: { type: 'range', min: 0, max: 100 } },
   },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1415' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1415',
+    },
   },
 } satisfies Meta<typeof ProgressCircle>;
 

@@ -1,6 +1,14 @@
 import { Link } from 'react-router';
 
-import { Badge, buttonVariants, Card, CardDescription, CardHeader, CardTitle } from '@/components/ui';
+import {
+  Badge,
+  buttonVariants,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui';
+import { storybookUrl } from '@/lib/env';
 
 const MODULES = [
   {
@@ -50,7 +58,7 @@ export default function HomePage() {
           <Link to="/case-study" className={buttonVariants({ size: 'lg', variant: 'secondary' })}>
             Read the case study
           </Link>
-          <a href="/storybook/" className={buttonVariants({ size: 'lg', variant: 'ghost' })}>
+          <a href={storybookUrl} className={buttonVariants({ size: 'lg', variant: 'ghost' })}>
             View the design system
           </a>
         </div>

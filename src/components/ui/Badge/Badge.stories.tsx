@@ -13,7 +13,10 @@ const meta = {
     },
   },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=3-90' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=3-90',
+    },
   },
 } satisfies Meta<typeof Badge>;
 

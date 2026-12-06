@@ -29,7 +29,10 @@ const meta = {
     ),
   ],
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=170-2819' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=170-2819',
+    },
   },
 } satisfies Meta<typeof VideoPlayer>;
 

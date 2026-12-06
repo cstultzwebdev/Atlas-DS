@@ -67,7 +67,7 @@ export const TooltipStory: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab(); // keyboard focus must open it too, not just hover
     await expect(canvas.getByRole('button', { name: 'Search' })).toHaveFocus();
-    await expect(await screen.findByText('Search entries')).toBeVisible();
+    await waitFor(async () => expect(await screen.findByText('Search entries')).toBeVisible());
   },
 };
 
@@ -75,10 +75,23 @@ function ToastDemo() {
   const { toast } = useToast();
   return (
     <div className="flex gap-2">
-      <Button onClick={() => toast({ title: 'Progress saved', description: 'You can pick up where you left off.', tone: 'success' })}>
+      <Button
+        onClick={() =>
+          toast({
+            title: 'Progress saved',
+            description: 'You can pick up where you left off.',
+            tone: 'success',
+          })
+        }
+      >
         Success toast
       </Button>
-      <Button variant="secondary" onClick={() => toast({ title: 'Connection lost', description: 'Retrying…', tone: 'warning' })}>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          toast({ title: 'Connection lost', description: 'Retrying…', tone: 'warning' })
+        }
+      >
         Warning toast
       </Button>
     </div>
@@ -95,7 +108,7 @@ export const ToastStory: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Success toast' }));
-    await expect(await screen.findByText('Progress saved')).toBeVisible();
+    await waitFor(async () => expect(await screen.findByText('Progress saved')).toBeVisible());
     await userEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
     await waitFor(() => expect(screen.queryByText('Progress saved')).toBeNull());
   },
@@ -137,14 +150,14 @@ export const DialogStory: Story = {
     const trigger = canvas.getByRole('button', { name: 'Save progress' });
     await userEvent.click(trigger);
     const dialog = await screen.findByRole('dialog', { name: 'Save changes?' });
-    await expect(dialog).toBeVisible();
+    await waitFor(() => expect(dialog).toBeVisible());
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     await expect(trigger).toHaveFocus(); // focus returns to the trigger
   },
 };
 
-export const ConfirmDialogStory: Story = {
+export const ConfirmDialogStory: StoryObj<{ onConfirm: () => void }> = {
   name: 'ConfirmDialog (AlertDialog)',
   args: { onConfirm: fn() },
   render: (args) => (
@@ -154,14 +167,14 @@ export const ConfirmDialogStory: Story = {
       description="This can’t be undone. The entry and its links will be removed."
       confirmLabel="Delete"
       tone="danger"
-      onConfirm={(args as { onConfirm: () => void }).onConfirm}
+      onConfirm={args.onConfirm}
     />
   ),
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Delete entry' }));
-    await expect(await screen.findByRole('alertdialog')).toBeVisible();
+    await waitFor(async () => expect(await screen.findByRole('alertdialog')).toBeVisible());
     await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
-    await expect((args as { onConfirm: () => void }).onConfirm).toHaveBeenCalledOnce();
+    await expect(args.onConfirm).toHaveBeenCalledOnce();
   },
 };
 
@@ -203,7 +216,10 @@ export const RadioGroupStory: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByText('Long (90s)'));
-    await expect(canvas.getByRole('radio', { name: 'Long (90s)' })).toHaveAttribute('aria-checked', 'true');
+    await expect(canvas.getByRole('radio', { name: 'Long (90s)' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
   },
 };
 
@@ -213,17 +229,23 @@ export const MenuStory: Story = {
   render: () => (
     <Menu trigger={<Button variant="secondary">Actions</Button>}>
       <MenuGroup label="Entry">
-        <MenuItem icon={<PlusIcon />} shortcut="⌘N">New entry</MenuItem>
-        <MenuItem icon={<SearchIcon />} shortcut="⌘K">Search</MenuItem>
+        <MenuItem icon={<PlusIcon />} shortcut="⌘N">
+          New entry
+        </MenuItem>
+        <MenuItem icon={<SearchIcon />} shortcut="⌘K">
+          Search
+        </MenuItem>
         <MenuItem disabled>Duplicate</MenuItem>
       </MenuGroup>
       <MenuSeparator />
-      <MenuItem icon={<XIcon />} tone="danger">Delete</MenuItem>
+      <MenuItem icon={<XIcon />} tone="danger">
+        Delete
+      </MenuItem>
     </Menu>
   ),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Actions' }));
-    await expect(await screen.findByRole('menu')).toBeVisible();
+    await waitFor(async () => expect(await screen.findByRole('menu')).toBeVisible());
     await expect(screen.getAllByRole('menuitem').length).toBeGreaterThanOrEqual(3);
   },
 };
@@ -244,7 +266,7 @@ export const PopoverStory: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'About round timing' }));
-    await expect(await screen.findByText('Round timing')).toBeVisible();
+    await waitFor(async () => expect(await screen.findByText('Round timing')).toBeVisible());
   },
 };
 
@@ -256,9 +278,21 @@ export const AccordionStory: Story = {
       className="max-w-lg"
       defaultValue={['entry']}
       items={[
-        { value: 'entry', title: 'What is an entry?', content: 'Entries are the building blocks of the atlas.' },
-        { value: 'quiz', title: 'How does the quiz work?', content: 'Read a summary and pick the matching entry.' },
-        { value: 'rounds', title: 'Can I change round length?', content: 'Yes. Use the slider on the Train page.' },
+        {
+          value: 'entry',
+          title: 'What is an entry?',
+          content: 'Entries are the building blocks of the atlas.',
+        },
+        {
+          value: 'quiz',
+          title: 'How does the quiz work?',
+          content: 'Read a summary and pick the matching entry.',
+        },
+        {
+          value: 'rounds',
+          title: 'Can I change round length?',
+          content: 'Yes. Use the slider on the Train page.',
+        },
       ]}
     />
   ),

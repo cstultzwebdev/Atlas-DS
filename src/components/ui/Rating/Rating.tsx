@@ -20,13 +20,24 @@ const star = (on: boolean) => cn('size-5', on ? 'fill-warning text-warning' : 't
  * Star rating (PrimeNG `Rating`, Bootstrap/Material have none). Interactive mode is a radiogroup:
  * one tab stop, arrow keys move the value.
  */
-export function Rating({ value, onValueChange, max = 5, readOnly, label = 'Rating', className }: RatingProps) {
+export function Rating({
+  value,
+  onValueChange,
+  max = 5,
+  readOnly,
+  label = 'Rating',
+  className,
+}: RatingProps) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const stars = Array.from({ length: max }, (_, i) => i + 1);
 
   if (readOnly || !onValueChange) {
     return (
-      <span role="img" aria-label={`${value} out of ${max}`} className={cn('inline-flex gap-0.5', className)}>
+      <span
+        role="img"
+        aria-label={`${value} out of ${max}`}
+        className={cn('inline-flex gap-0.5', className)}
+      >
         {stars.map((n) => (
           <StarIcon key={n} className={star(n <= value)} />
         ))}
@@ -49,7 +60,13 @@ export function Rating({ value, onValueChange, max = 5, readOnly, label = 'Ratin
   };
 
   return (
-    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={cn('inline-flex gap-0.5', className)}>
+    <div
+      role="radiogroup"
+      tabIndex={-1}
+      aria-label={label}
+      onKeyDown={onKeyDown}
+      className={cn('inline-flex gap-0.5', className)}
+    >
       {stars.map((n) => (
         <button
           key={n}

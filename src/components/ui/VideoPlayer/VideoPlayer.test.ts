@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatTime, getActiveChapter } from './VideoPlayer';
+import { formatTime, getActiveChapter } from './VideoPlayer.utils';
 
 describe('formatTime', () => {
   it('formats minutes and seconds', () => {

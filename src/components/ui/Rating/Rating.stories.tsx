@@ -8,7 +8,10 @@ const meta = {
   component: Rating,
   args: { value: 4, readOnly: true },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1402' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1402',
+    },
   },
 } satisfies Meta<typeof Rating>;
 
@@ -21,6 +24,8 @@ export const Interactive: Story = {
   args: { readOnly: false },
   render: (args) => {
     const [value, setValue] = useState(3);
-    return <Rating {...args} label="How confident are you?" value={value} onValueChange={setValue} />;
+    return (
+      <Rating {...args} label="How confident are you?" value={value} onValueChange={setValue} />
+    );
   },
 };

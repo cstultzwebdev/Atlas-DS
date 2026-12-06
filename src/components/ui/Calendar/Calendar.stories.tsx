@@ -8,7 +8,10 @@ const meta = {
   component: Calendar,
   args: { defaultValue: new Date(2026, 11, 12) },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=88-1586' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=88-1586',
+    },
   },
 } satisfies Meta<typeof Calendar>;
 
@@ -29,5 +32,7 @@ export const Controlled: Story = {
   },
 };
 
-export const WithMinMax: Story = { args: { min: new Date(2026, 11, 3), max: new Date(2026, 11, 24) } };
+export const WithMinMax: Story = {
+  args: { min: new Date(2026, 11, 3), max: new Date(2026, 11, 24) },
+};
 export const MondayStart: Story = { args: { weekStartsOn: 1 } };

@@ -1,7 +1,10 @@
-import { NavLink, Outlet } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { ThemeToggle } from '@/components/ui';
+import { IntroScreen, useIntroGate } from '@/features/intro';
 import { cn } from '@/lib/cn';
+import { storybookUrl } from '@/lib/env';
 
 /**
  * The four Atlas modules. Rename these when you pick a concept:
@@ -17,57 +20,79 @@ const NAV = [
 ];
 
 export function AppShell() {
+  const location = useLocation();
+  const intro = useIntroGate(location);
+  const mainRef = useRef<HTMLElement>(null);
+
+  // Once the intro closes, hand focus to the page instead of leaving it on <body>.
+  const introOpen = intro.phase === 'shown';
+  const wasOpen = useRef(introOpen);
+  useEffect(() => {
+    if (wasOpen.current && !introOpen) mainRef.current?.focus({ preventScroll: true });
+    wasOpen.current = introOpen;
+  }, [introOpen]);
+
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-md bg-primary px-3 py-2 text-primary-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Skip to content
-      </a>
-
-      <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-          <NavLink to="/" className="flex items-center gap-2 type-heading-md">
-            <img src="/favicon.svg" alt="" className="size-7" />
-            Atlas
-          </NavLink>
-
-          <nav aria-label="Primary" className="flex-1">
-            <ul className="flex items-center gap-1">
-              {NAV.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.end}
-                    className={({ isActive }) =>
-                      cn(
-                        'rounded-md px-3 py-2 type-label text-fg-muted transition-colors hover:text-fg',
-                        isActive && 'bg-surface-sunken text-fg',
-                      )
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
-        <Outlet />
-      </main>
-
-      <footer className="border-t border-border py-6 text-center type-caption text-fg-subtle">
-        Built with React, Tailwind v4 and a token-driven design system ·{' '}
-        <a href="/storybook/" className="underline underline-offset-2 hover:text-fg">
-          Storybook
+    <>
+      {intro.phase !== 'gone' && (
+        <IntroScreen onEnter={intro.dismiss} leaving={intro.phase === 'leaving'} />
+      )}
+      <div className="flex min-h-dvh flex-col" inert={introOpen}>
+        <a
+          href="#main"
+          className="sr-only z-50 rounded-md bg-primary px-3 py-2 text-primary-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
         </a>
-      </footer>
-    </div>
+
+        <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
+          <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
+            <NavLink to="/" className="flex items-center gap-2 type-heading-md">
+              <img src="/favicon.svg" alt="" className="size-7" />
+              Atlas
+            </NavLink>
+
+            <nav aria-label="Primary" className="flex-1">
+              <ul className="flex items-center gap-1">
+                {NAV.map((item) => (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) =>
+                        cn(
+                          'rounded-md px-3 py-2 type-label text-fg-muted transition-colors hover:text-fg',
+                          isActive && 'bg-surface-sunken text-fg',
+                        )
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <ThemeToggle />
+          </div>
+        </header>
+
+        <main
+          id="main"
+          ref={mainRef}
+          tabIndex={-1}
+          className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 outline-none sm:px-6"
+        >
+          <Outlet />
+        </main>
+
+        <footer className="border-t border-border py-6 text-center type-caption text-fg-subtle">
+          Built with React, Tailwind v4 and a token-driven design system ·{' '}
+          <a href={storybookUrl} className="underline underline-offset-2 hover:text-fg">
+            Storybook
+          </a>
+        </footer>
+      </div>
+    </>
   );
 }

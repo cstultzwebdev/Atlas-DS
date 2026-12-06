@@ -17,11 +17,17 @@ const meta = {
     onClick: fn(),
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'danger', 'success', 'warning', 'info'] },
+    variant: {
+      control: 'inline-radio',
+      options: ['primary', 'secondary', 'ghost', 'danger', 'success', 'warning', 'info'],
+    },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=3-77' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=3-77',
+    },
   },
 } satisfies Meta<typeof Button>;
 
@@ -46,11 +52,13 @@ export const AllVariants: Story = {
     <div className="grid gap-4">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <div key={size} className="flex items-center gap-3">
-          {(['primary', 'secondary', 'ghost', 'danger', 'success', 'warning', 'info'] as const).map((variant) => (
-            <Button key={variant} {...args} variant={variant} size={size}>
-              {variant}
-            </Button>
-          ))}
+          {(['primary', 'secondary', 'ghost', 'danger', 'success', 'warning', 'info'] as const).map(
+            (variant) => (
+              <Button key={variant} {...args} variant={variant} size={size}>
+                {variant}
+              </Button>
+            ),
+          )}
         </div>
       ))}
     </div>

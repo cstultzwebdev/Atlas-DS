@@ -27,7 +27,8 @@ const icons = {
   danger: AlertTriangleIcon,
 } as const;
 
-export interface AlertProps extends Omit<ComponentProps<'div'>, 'title'>, VariantProps<typeof alertVariants> {
+export interface AlertProps
+  extends Omit<ComponentProps<'div'>, 'title'>, VariantProps<typeof alertVariants> {
   title?: ReactNode;
   /** Replace the tone icon. Pass `null` to hide it. */
   icon?: ReactNode;
@@ -40,7 +41,11 @@ export function Alert({ className, tone, title, icon, onDismiss, children, ...pr
   const t = tone ?? 'neutral';
   const Icon = icons[t];
   return (
-    <div role={t === 'danger' ? 'alert' : 'status'} className={cn(alertVariants({ tone }), className)} {...props}>
+    <div
+      role={t === 'danger' ? 'alert' : 'status'}
+      className={cn(alertVariants({ tone }), className)}
+      {...props}
+    >
       {icon === undefined ? (
         <Icon className={cn('mt-0.5 size-5 shrink-0', t === 'neutral' && 'text-fg-muted')} />
       ) : (
@@ -48,7 +53,9 @@ export function Alert({ className, tone, title, icon, onDismiss, children, ...pr
       )}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         {title && <p className="type-label">{title}</p>}
-        {children && <div className={cn('type-body-sm', t === 'neutral' && 'text-fg-muted')}>{children}</div>}
+        {children && (
+          <div className={cn('type-body-sm', t === 'neutral' && 'text-fg-muted')}>{children}</div>
+        )}
       </div>
       {onDismiss && (
         <button

@@ -6,7 +6,10 @@ import { cn } from '@/lib/cn';
 export function List({ className, ...props }: ComponentProps<'ul'>) {
   return (
     <ul
-      className={cn('divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface', className)}
+      className={cn(
+        'divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface',
+        className,
+      )}
       {...props}
     />
   );
@@ -41,14 +44,21 @@ export function ListItem({
         <span className="truncate type-label text-fg">{title}</span>
         {description && <span className="truncate type-body-sm text-fg-muted">{description}</span>}
       </span>
-      {meta && <span className="shrink-0 type-caption text-fg-subtle">{meta}</span>}
+      {meta && (
+        <span
+          className={cn('shrink-0 type-caption', selected ? 'text-fg-muted' : 'text-fg-subtle')}
+        >
+          {meta}
+        </span>
+      )}
       {trailing && <span className="shrink-0">{trailing}</span>}
     </>
   );
   const row = cn(
     'flex w-full items-center gap-3 px-4 py-3 text-left',
     selected && 'bg-accent-subtle',
-    onClick && 'transition-colors hover:bg-surface-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+    onClick &&
+      'transition-colors hover:bg-surface-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
   );
   return (
     <li className={className} {...props}>

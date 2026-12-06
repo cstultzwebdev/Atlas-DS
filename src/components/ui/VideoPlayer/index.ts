@@ -1,1 +1,2 @@
-export { VideoPlayer, formatTime, getActiveChapter, type VideoChapter, type VideoPlayerProps } from './VideoPlayer';
+export { VideoPlayer, type VideoPlayerProps } from './VideoPlayer';
+export { formatTime, getActiveChapter, type VideoChapter } from './VideoPlayer.utils';

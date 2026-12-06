@@ -88,7 +88,11 @@ export function Select({
         </BaseSelect.Trigger>
 
         <BaseSelect.Portal>
-          <BaseSelect.Positioner sideOffset={4} alignItemWithTrigger={false} className="z-50 outline-none">
+          <BaseSelect.Positioner
+            sideOffset={4}
+            alignItemWithTrigger={false}
+            className="z-50 outline-none"
+          >
             <BaseSelect.Popup
               className={cn(
                 'max-h-(--available-height) w-(--anchor-width) overflow-y-auto rounded-lg border border-border bg-surface-raised p-1 shadow-lg',

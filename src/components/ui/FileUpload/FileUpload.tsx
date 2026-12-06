@@ -4,17 +4,7 @@ import { cn } from '@/lib/cn';
 
 import { AlertTriangleIcon, CheckCircleIcon, FileIcon, UploadIcon, XIcon } from '../icons';
 
-export function formatBytes(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`;
-  const units = ['KB', 'MB', 'GB'];
-  let v = bytes / 1024;
-  let i = 0;
-  while (v >= 1024 && i < units.length - 1) {
-    v /= 1024;
-    i++;
-  }
-  return `${v.toFixed(v < 10 ? 1 : 0)} ${units[i]}`;
-}
+import { formatBytes } from './FileUpload.utils';
 
 export interface FileUploadProps {
   onFiles: (files: File[]) => void;
@@ -88,7 +78,10 @@ export function FileUpload({
     >
       <span className="inline-flex size-11 items-center justify-center rounded-full bg-surface-sunken">
         <UploadIcon
-          className={cn('size-5', shownError ? 'text-danger' : dragover ? 'text-primary' : 'text-fg-muted')}
+          className={cn(
+            'size-5',
+            shownError ? 'text-danger' : dragover ? 'text-primary' : 'text-fg-muted',
+          )}
         />
       </span>
       <span
@@ -165,7 +158,9 @@ export function FileUploadItem({
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="truncate type-label text-fg">{name}</span>
-        <span className={cn('type-caption', status === 'error' ? 'text-danger' : 'text-fg-subtle')}>{meta}</span>
+        <span className={cn('type-caption', status === 'error' ? 'text-danger' : 'text-fg-subtle')}>
+          {meta}
+        </span>
         <div
           role="progressbar"
           aria-label={`Uploading ${name}`}
@@ -177,7 +172,11 @@ export function FileUploadItem({
           <div
             className={cn(
               'h-full rounded-full transition-[width]',
-              status === 'error' ? 'bg-danger' : status === 'complete' ? 'bg-success' : 'bg-primary',
+              status === 'error'
+                ? 'bg-danger'
+                : status === 'complete'
+                  ? 'bg-success'
+                  : 'bg-primary',
             )}
             style={{ width: `${pct}%` }}
           />

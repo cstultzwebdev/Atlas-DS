@@ -6,4 +6,5 @@ export {
   CardHeader,
   CardTitle,
   type CardProps,
+  type CardTitleProps,
 } from './Card';

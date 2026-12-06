@@ -9,7 +9,10 @@ const meta = {
   component: Chip,
   args: { children: 'Closed guard' },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1328' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1328',
+    },
   },
 } satisfies Meta<typeof Chip>;
 

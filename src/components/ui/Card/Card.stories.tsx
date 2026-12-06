@@ -37,6 +37,25 @@ export const Default: Story = {
 
 export const Raised: Story = { ...Default, args: { elevation: 'raised' } };
 
+/** Content with no header (case-study overrides, Quiz, Train): equal top and bottom padding. */
+export const ContentOnly: Story = {
+  render: (args) => (
+    <Card {...args}>
+      <CardContent className="flex gap-4">
+        <Badge tone="accent" className="h-fit">
+          Override 1
+        </Badge>
+        <div className="flex flex-col gap-1">
+          <h3 className="type-heading-sm">Card title</h3>
+          <p className="type-body-sm text-fg-muted">
+            Body copy sits 20px from the top and the bottom.
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  ),
+};
+
 export const Interactive: Story = {
   render: () => (
     <Card interactive>

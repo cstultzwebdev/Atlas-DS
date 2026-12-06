@@ -127,6 +127,8 @@ const CONTRAST_PAIRS = [
   ['info-fg', 'info-hover', 4.5],
   ['danger', 'surface', 4.5], // error message text
   ['accent-subtle-fg', 'accent-subtle', 4.5],
+  ['fg', 'accent-subtle', 4.5], // text in selected rows (List, Table)
+  ['fg-muted', 'accent-subtle', 4.5],
   ['success-subtle-fg', 'success-subtle', 4.5],
   ['warning-subtle-fg', 'warning-subtle', 4.5],
   ['danger-subtle-fg', 'danger-subtle', 4.5],

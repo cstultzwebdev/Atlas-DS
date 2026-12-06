@@ -19,7 +19,11 @@ export default tseslint.config(
   },
   {
     files: ['**/*.{ts,tsx}'],
-    extends: [js.configs.recommended, ...tseslint.configs.recommended, jsxA11y.flatConfigs.recommended],
+    extends: [
+      js.configs.recommended,
+      ...tseslint.configs.recommended,
+      jsxA11y.flatConfigs.recommended,
+    ],
     languageOptions: {
       ecmaVersion: 2023,
       globals: globals.browser,
@@ -30,7 +34,23 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+      'react-refresh/only-export-components': [
+        'warn',
+        {
+          allowConstantExport: true,
+          // cva variant maps are public API (e.g. a Link styled with buttonVariants).
+          allowExportNames: [
+            'alertVariants',
+            'badgeVariants',
+            'buttonVariants',
+            'chatBubbleVariants',
+            'chipVariants',
+            'progressCircleVariants',
+          ],
+        },
+      ],
+      // Only check real DOM elements: <ChatMessage role="user"> is a prop, not an ARIA role.
+      'jsx-a11y/aria-role': ['error', { ignoreNonDOM: true }],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },

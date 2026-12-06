@@ -2,10 +2,10 @@
   "name": "atlas",
   "private": true,
   "version": "0.1.0",
-  "description": "Atlas \u2014 a token-driven React design system and app starter (Figma \u2192 Tailwind v4 \u2192 React \u2192 Storybook), built with an AI-assisted workflow.",
+  "description": "Atlas — a token-driven React design system and app starter (Figma → Tailwind v4 → React → Storybook), built with an AI-assisted workflow.",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12"
   },
   "scripts": {
     "dev": "npm run tokens && vite",
@@ -27,6 +27,7 @@
     "test:e2e": "playwright test",
     "storybook": "npm run tokens && storybook dev -p 6006",
     "build-storybook": "npm run tokens && storybook build",
+    "screenshots": "node scripts/screenshots.mjs",
     "figma:connect": "figma connect publish",
     "ci": "npm run tokens:check && npm run lint && npm run typecheck && npm run test:run && npm run build",
     "prepare": "husky"
@@ -45,14 +46,14 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
     "@eslint/js": "^9.30.0",
-    "@figma/code-connect": "^1.3.0",
+    "@figma/code-connect": "^2.1.1",
     "@playwright/test": "^1.54.0",
-    "@storybook/addon-a11y": "^9.1.0",
-    "@storybook/addon-designs": "^10.0.0",
-    "@storybook/addon-docs": "^9.1.0",
-    "@storybook/addon-themes": "^9.1.0",
-    "@storybook/addon-vitest": "^9.1.0",
-    "@storybook/react-vite": "^9.1.0",
+    "@storybook/addon-a11y": "^10.6.7",
+    "@storybook/addon-designs": "^11.1.3",
+    "@storybook/addon-docs": "^10.6.7",
+    "@storybook/addon-themes": "^10.6.7",
+    "@storybook/addon-vitest": "^10.6.7",
+    "@storybook/react-vite": "^10.6.7",
     "@tailwindcss/vite": "^4.1.0",
     "@tanstack/react-query-devtools": "^5.80.0",
     "@testing-library/jest-dom": "^6.6.0",
@@ -62,13 +63,14 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^5.0.0",
-    "@vitest/browser": "^3.2.0",
-    "@vitest/coverage-v8": "^3.2.0",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.30.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
-    "eslint-plugin-storybook": "^9.1.0",
+    "eslint-plugin-storybook": "^10.6.7",
     "globals": "^16.3.0",
     "husky": "^9.1.7",
     "jsdom": "^26.1.0",
@@ -78,12 +80,12 @@
     "playwright": "^1.54.0",
     "prettier": "^3.6.0",
     "prettier-plugin-tailwindcss": "^0.6.14",
-    "storybook": "^9.1.0",
+    "storybook": "^10.6.7",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.38.0",
     "vite": "^7.0.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

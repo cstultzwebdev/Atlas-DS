@@ -16,7 +16,8 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: 'bg-primary text-primary-fg shadow-sm hover:bg-primary-hover',
-        secondary: 'border border-border-strong bg-surface text-fg shadow-sm hover:bg-surface-sunken',
+        secondary:
+          'border border-border-strong bg-surface text-fg shadow-sm hover:bg-surface-sunken',
         ghost: 'text-fg hover:bg-surface-sunken',
         danger: 'bg-danger text-danger-fg shadow-sm hover:bg-danger-hover',
         success: 'bg-success text-success-fg shadow-sm hover:bg-success-hover',

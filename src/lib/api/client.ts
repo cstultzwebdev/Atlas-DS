@@ -58,10 +58,9 @@ export async function apiRequest<S extends z.ZodType>(
   const data: unknown = await res.json().catch(() => undefined);
 
   if (!res.ok) {
-    const message =
-      (data && typeof data === 'object' && 'message' in data && String(data.message)) ||
-      res.statusText ||
-      `HTTP ${res.status}`;
+    const fromBody =
+      data && typeof data === 'object' && 'message' in data ? String(data.message) : '';
+    const message = fromBody || res.statusText || `HTTP ${res.status}`;
     throw new ApiError('http', message, { status: res.status, details: data });
   }
 

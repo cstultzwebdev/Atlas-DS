@@ -33,7 +33,7 @@ export function Tooltip({ content, children, side = 'top' }: TooltipProps) {
             <BaseTooltip.Arrow
               className={cn(
                 'size-2 rotate-45 bg-fg',
-                'data-[side=top]:-bottom-1 data-[side=bottom]:-top-1',
+                'data-[side=bottom]:-top-1 data-[side=top]:-bottom-1',
                 'data-[side=left]:-right-1 data-[side=right]:-left-1',
               )}
             />

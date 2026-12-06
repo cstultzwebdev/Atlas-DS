@@ -1,1 +1,2 @@
-export { Calendar, calendarDayClasses, getMonthGrid, type CalendarProps } from './Calendar';
+export { Calendar, calendarDayClasses, type CalendarProps } from './Calendar';
+export { getMonthGrid } from './Calendar.utils';

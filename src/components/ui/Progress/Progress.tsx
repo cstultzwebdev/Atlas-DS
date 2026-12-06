@@ -33,7 +33,12 @@ export function Progress({
 }: ProgressProps) {
   const pct = value === null ? 0 : Math.min(100, Math.max(0, (value / max) * 100));
   return (
-    <BaseProgress.Root value={value} max={max} format={format} className={cn('flex flex-col gap-2', className)}>
+    <BaseProgress.Root
+      value={value}
+      max={max}
+      format={format}
+      className={cn('flex flex-col gap-2', className)}
+    >
       <div className={cn('flex items-baseline justify-between gap-4', hideLabel && 'sr-only')}>
         <BaseProgress.Label className="type-label text-fg">{label}</BaseProgress.Label>
         {showValue && <BaseProgress.Value className="type-body-sm text-fg-muted tabular-nums" />}

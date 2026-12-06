@@ -11,7 +11,10 @@ import { ChevronDownIcon, ChevronUpIcon } from '../icons';
 export function Table({ className, ...props }: ComponentProps<'table'>) {
   return (
     <div className="w-full overflow-x-auto rounded-xl border border-border bg-surface">
-      <table className={cn('w-full border-collapse text-left type-body-sm', className)} {...props} />
+      <table
+        className={cn('w-full border-collapse text-left type-body-sm', className)}
+        {...props}
+      />
     </div>
   );
 }
@@ -33,7 +36,10 @@ export function TableRow({ className, selected, ...props }: TableRowProps) {
     <tr
       data-selected={selected || undefined}
       aria-selected={selected}
-      className={cn('transition-colors hover:bg-surface-sunken data-selected:bg-accent-subtle', className)}
+      className={cn(
+        'transition-colors hover:bg-surface-sunken data-selected:bg-accent-subtle',
+        className,
+      )}
       {...props}
     />
   );
@@ -48,12 +54,16 @@ export interface TableHeadProps extends ComponentProps<'th'> {
 }
 
 export function TableHead({ className, sort, onSort, children, ...props }: TableHeadProps) {
-  const ariaSort = sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : sort ? 'none' : undefined;
+  const ariaSort =
+    sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : sort ? 'none' : undefined;
   return (
     <th
       scope="col"
       aria-sort={ariaSort}
-      className={cn('h-10 border-b border-border px-4 type-caption text-fg-muted whitespace-nowrap', className)}
+      className={cn(
+        'h-10 border-b border-border px-4 type-caption whitespace-nowrap text-fg-muted',
+        className,
+      )}
       {...props}
     >
       {onSort ? (
@@ -66,7 +76,9 @@ export function TableHead({ className, sort, onSort, children, ...props }: Table
           {sort === 'desc' ? (
             <ChevronDownIcon className="size-3.5 text-fg" />
           ) : (
-            <ChevronUpIcon className={cn('size-3.5', sort === 'asc' ? 'text-fg' : 'text-fg-subtle')} />
+            <ChevronUpIcon
+              className={cn('size-3.5', sort === 'asc' ? 'text-fg' : 'text-fg-subtle')}
+            />
           )}
         </button>
       ) : (
@@ -81,5 +93,10 @@ export function TableCell({ className, ...props }: ComponentProps<'td'>) {
 }
 
 export function TableCaption({ className, ...props }: ComponentProps<'caption'>) {
-  return <caption className={cn('px-4 py-3 text-left type-caption text-fg-muted', className)} {...props} />;
+  return (
+    <caption
+      className={cn('px-4 py-3 text-left type-caption text-fg-muted', className)}
+      {...props}
+    />
+  );
 }

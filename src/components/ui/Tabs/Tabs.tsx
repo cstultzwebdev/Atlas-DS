@@ -20,7 +20,10 @@ export function Tabs({ className, ...props }: WithClass<typeof BaseTabs.Root>) {
 
 export function TabsList({ className, children, ...props }: WithClass<typeof BaseTabs.List>) {
   return (
-    <BaseTabs.List className={cn('relative flex gap-1 border-b border-border', className)} {...props}>
+    <BaseTabs.List
+      className={cn('relative flex gap-1 border-b border-border', className)}
+      {...props}
+    >
       {children}
       <BaseTabs.Indicator className="absolute -bottom-px left-(--active-tab-left) h-0.5 w-(--active-tab-width) rounded-full bg-primary transition-[left,width] duration-200" />
     </BaseTabs.List>
@@ -31,7 +34,7 @@ export function TabsTab({ className, ...props }: WithClass<typeof BaseTabs.Tab>)
   return (
     <BaseTabs.Tab
       className={cn(
-        'px-3 pt-2 pb-3 type-label text-fg-muted outline-none transition-colors',
+        'px-3 pt-2 pb-3 type-label text-fg-muted transition-colors outline-none',
         'hover:text-fg data-active:text-fg',
         'focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-ring',
         'data-disabled:opacity-50',
@@ -45,7 +48,10 @@ export function TabsTab({ className, ...props }: WithClass<typeof BaseTabs.Tab>)
 export function TabsPanel({ className, ...props }: WithClass<typeof BaseTabs.Panel>) {
   return (
     <BaseTabs.Panel
-      className={cn('pt-4 outline-none focus-visible:outline-2 focus-visible:outline-ring', className)}
+      className={cn(
+        'pt-4 outline-none focus-visible:outline-2 focus-visible:outline-ring',
+        className,
+      )}
       {...props}
     />
   );

@@ -1,6 +1,6 @@
 {
   "codeConnect": {
-    "include": ["src/components/**/*.figma.tsx"],
-    "parser": "react"
+    "include": ["src/components/**/*.figma.ts"],
+    "language": "jsx"
   }
 }

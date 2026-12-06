@@ -2,7 +2,16 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { Badge } from '../Badge';
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, type SortDirection } from './Table';
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+  type SortDirection,
+} from './Table';
 
 const sessions = [
   { name: 'Armbar from guard', position: 'Closed guard', time: 12, status: 'Mastered' },
@@ -17,7 +26,10 @@ const meta = {
   title: 'UI/Table',
   component: Table,
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=87-1476' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=87-1476',
+    },
   },
 } satisfies Meta<typeof Table>;
 
@@ -27,7 +39,9 @@ type Story = StoryObj<typeof meta>;
 export const Sortable: Story = {
   render: () => {
     const [sort, setSort] = useState<SortDirection>('desc');
-    const rows = [...sessions].sort((a, b) => (sort === 'asc' ? a.time - b.time : sort === 'desc' ? b.time - a.time : 0));
+    const rows = [...sessions].sort((a, b) =>
+      sort === 'asc' ? a.time - b.time : sort === 'desc' ? b.time - a.time : 0,
+    );
     return (
       <Table>
         <TableCaption>Recent sessions</TableCaption>

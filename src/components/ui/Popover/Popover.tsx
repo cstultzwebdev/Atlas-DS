@@ -15,7 +15,14 @@ export interface PopoverProps {
 }
 
 /** Base UI Popover: interactive floating panel (unlike Tooltip it can hold links, inputs, buttons). */
-export function Popover({ trigger, title, description, children, side = 'bottom', showClose = true }: PopoverProps) {
+export function Popover({
+  trigger,
+  title,
+  description,
+  children,
+  side = 'bottom',
+  showClose = true,
+}: PopoverProps) {
   return (
     <BasePopover.Root>
       <BasePopover.Trigger render={trigger} />
@@ -37,7 +44,9 @@ export function Popover({ trigger, title, description, children, side = 'bottom'
               )}
             />
             <div className="flex items-start gap-2">
-              <BasePopover.Title className="flex-1 type-heading-sm text-fg">{title}</BasePopover.Title>
+              <BasePopover.Title className="flex-1 type-heading-sm text-fg">
+                {title}
+              </BasePopover.Title>
               {showClose && (
                 <BasePopover.Close
                   aria-label="Close"
@@ -48,7 +57,9 @@ export function Popover({ trigger, title, description, children, side = 'bottom'
               )}
             </div>
             {description && (
-              <BasePopover.Description className="mt-1.5 type-body-sm text-fg-muted">{description}</BasePopover.Description>
+              <BasePopover.Description className="mt-1.5 type-body-sm text-fg-muted">
+                {description}
+              </BasePopover.Description>
             )}
             {children}
           </BasePopover.Popup>

@@ -29,7 +29,16 @@ export interface ChipProps extends Omit<ComponentProps<'button'>, 'onChange'> {
   onRemove?: () => void;
 }
 
-export function Chip({ selected, onSelectedChange, leadingIcon, onRemove, className, children, onClick, ...props }: ChipProps) {
+export function Chip({
+  selected,
+  onSelectedChange,
+  leadingIcon,
+  onRemove,
+  className,
+  children,
+  onClick,
+  ...props
+}: ChipProps) {
   const toggle = selected !== undefined;
   return (
     <span className={cn(chipVariants({ selected: !!selected, removable: !!onRemove }), className)}>

@@ -45,11 +45,7 @@ export function Checkbox({ label, hideLabel, className, indeterminate, ...props 
           keepMounted
           className="hidden data-checked:flex data-indeterminate:flex"
         >
-          {indeterminate ? (
-            <MinusIcon className="size-3.5" />
-          ) : (
-            <CheckIcon className="size-3.5" />
-          )}
+          {indeterminate ? <MinusIcon className="size-3.5" /> : <CheckIcon className="size-3.5" />}
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>
       <span id={labelId} className={cn(hideLabel && 'sr-only')}>

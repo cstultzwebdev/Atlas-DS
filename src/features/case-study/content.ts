@@ -1,3 +1,5 @@
+import { storybookUrl } from '@/lib/env';
+
 /**
  * All case-study copy lives here, so you can edit words without touching layout.
  * Anything marked `null` renders as a clearly-labelled placeholder until you fill it in.
@@ -5,14 +7,16 @@
 
 export const links = {
   liveApp: '/',
-  storybook: '/storybook/',
+  storybook: storybookUrl,
   figma: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf',
   /** Figma embed. Set the file's sharing to "Anyone with the link can view" or the embed shows a login wall. */
   figmaEmbed:
     'https://embed.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=3-91&embed-host=atlas',
-  repo: null as string | null, // e.g. 'https://github.com/<you>/atlas'
+  repo: 'https://github.com/cstultzwebdev/Atlas-DS' as string | null,
   /** Loom / YouTube embed URL or a direct .mp4 (Screen Studio export). */
   video: null as string | null,
+  /** WebVTT captions for a direct .mp4 video (WCAG 1.2.2). */
+  videoCaptions: null as string | null,
 };
 
 export const hero = {
@@ -60,11 +64,22 @@ export const aiWorkflow = {
   intro:
     'AI did a lot of the typing. The interesting part is the guardrails that make its output safe to ship, and the moments I overrode it.',
   guardrails: [
-    { name: 'CLAUDE.md rules', catches: 'Hard-coded colors, missing stories, fetch in components, client-side keys' },
-    { name: 'Custom commands', catches: 'Inconsistent scaffolding. /new-component builds every component the same way' },
+    {
+      name: 'CLAUDE.md rules',
+      catches: 'Hard-coded colors, missing stories, fetch in components, client-side keys',
+    },
+    {
+      name: 'Custom commands',
+      catches: 'Inconsistent scaffolding. /new-component builds every component the same way',
+    },
     { name: 'Contrast gate', catches: 'A “nice-looking” color tweak that fails WCAG' },
     { name: 'Zod at the boundary', catches: 'Hallucinated or changed API response shapes' },
     { name: 'Story tests + axe', catches: 'Inaccessible markup that looks right' },
+    {
+      name: 'ESLint jsx-a11y',
+      catches:
+        'Widgets that can’t take focus, tabIndex on the wrong element, video without a captions track',
+    },
   ],
   overrides: [
     {

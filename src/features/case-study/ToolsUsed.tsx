@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn';
 
-import { CATEGORIES, TOOLS, type Tool } from './tools';
+import { CATEGORIES, onBrand, TOOLS, type Tool } from './tools';
 
 /**
  * Logos are user-supplied files in src/assets/logos/ (see the README there).
@@ -16,21 +16,33 @@ const logoUrl = (file: string) => LOGO_URLS[`/src/assets/logos/${file}`];
 
 function Mark({ tool, size = 'md' }: { tool: Tool; size?: 'sm' | 'md' }) {
   const url = logoUrl(tool.logo);
-  const box = size === 'md' ? 'size-10' : 'size-7';
+  const box = size === 'md' ? 'size-10 rounded-md' : 'size-7 rounded-full';
+  // Brand tile: the tool's own color behind its mark; the mark color is picked for contrast.
+  // Brand hex values are third-party data from tools.ts, never Atlas tokens.
+  const brandStyle = tool.brand
+    ? { backgroundColor: tool.brand, color: onBrand(tool.brand) }
+    : undefined;
+  const tile = cn(
+    box,
+    'grid shrink-0 place-items-center ring-1 ring-border ring-inset',
+    !tool.brand && 'bg-surface-sunken text-fg-muted',
+  );
+
   if (url) {
-    // CSS mask renders any monochrome SVG in currentColor, so logos follow light/dark mode.
+    // CSS mask renders any monochrome SVG in currentColor.
     return (
-      <span
-        aria-hidden="true"
-        className={cn(box, 'shrink-0 bg-current')}
-        style={{
-          maskImage: `url(${url})`,
-          WebkitMaskImage: `url(${url})`,
-          maskSize: 'contain',
-          maskRepeat: 'no-repeat',
-          maskPosition: 'center',
-        }}
-      />
+      <span aria-hidden="true" className={tile} style={brandStyle}>
+        <span
+          className={cn(size === 'md' ? 'size-6' : 'size-4', 'bg-current')}
+          style={{
+            maskImage: `url(${url})`,
+            WebkitMaskImage: `url(${url})`,
+            maskSize: 'contain',
+            maskRepeat: 'no-repeat',
+            maskPosition: 'center',
+          }}
+        />
+      </span>
     );
   }
   const initials = tool.name
@@ -42,11 +54,8 @@ function Mark({ tool, size = 'md' }: { tool: Tool; size?: 'sm' | 'md' }) {
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        box,
-        'grid shrink-0 place-items-center rounded-md bg-surface-sunken font-display text-fg-muted',
-        size === 'md' ? 'text-sm font-bold' : 'text-xs font-bold',
-      )}
+      className={cn(tile, 'font-display font-bold', size === 'md' ? 'text-sm' : 'text-xs')}
+      style={brandStyle}
     >
       {initials}
     </span>
@@ -66,7 +75,9 @@ export function ToolsUsed() {
           if (!tools.length) return null;
           return (
             <div key={cat} className="grid gap-3 sm:grid-cols-[9rem_1fr] sm:items-start">
-              <h3 className="type-caption tracking-widest text-fg-subtle uppercase sm:pt-3">{cat}</h3>
+              <h3 className="type-caption tracking-widest text-fg-subtle uppercase sm:pt-3">
+                {cat}
+              </h3>
               <ul className="flex flex-wrap gap-3">
                 {tools.map((t) => (
                   <li key={t.name}>
@@ -120,8 +131,8 @@ export function ToolsUsed() {
       </div>
 
       <p className="type-caption text-fg-subtle">
-        Product names and logos belong to their owners and are shown only to identify the tools used.
-        Full list with docs links: docs/TOOLS.md.
+        Product names and logos belong to their owners and are shown only to identify the tools
+        used. Full list with docs links: docs/TOOLS.md.
       </p>
     </div>
   );

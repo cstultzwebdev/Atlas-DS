@@ -20,7 +20,7 @@ export function EntryCard({ entry }: { entry: Entry }) {
           </Badge>
           <span className="type-caption text-fg-subtle">{entry.tags.length} tags</span>
         </div>
-        <CardTitle className="mt-2">
+        <CardTitle as="h2" className="mt-2">
           <Link
             to={`/explore/${entry.id}`}
             className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"

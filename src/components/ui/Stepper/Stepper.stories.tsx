@@ -16,7 +16,10 @@ const meta = {
   },
   argTypes: { current: { control: { type: 'range', min: 0, max: 4 } } },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=89-1673' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=89-1673',
+    },
   },
 } satisfies Meta<typeof Stepper>;
 

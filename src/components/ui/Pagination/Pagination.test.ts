@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getPageRange } from './Pagination';
+import { getPageRange } from './Pagination.utils';
 
 describe('getPageRange', () => {
   it('lists every page when they all fit', () => {

@@ -520,6 +520,22 @@ export const tokens = {
     },
     {
       "mode": "light",
+      "fg": "fg",
+      "bg": "accent-subtle",
+      "ratio": 15.87,
+      "min": 4.5,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "fg-muted",
+      "bg": "accent-subtle",
+      "ratio": 6.76,
+      "min": 4.5,
+      "ok": true
+    },
+    {
+      "mode": "light",
       "fg": "success-subtle-fg",
       "bg": "success-subtle",
       "ratio": 6.49,
@@ -731,6 +747,22 @@ export const tokens = {
       "fg": "accent-subtle-fg",
       "bg": "accent-subtle",
       "ratio": 7.98,
+      "min": 4.5,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "fg",
+      "bg": "accent-subtle",
+      "ratio": 16.03,
+      "min": 4.5,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "fg-muted",
+      "bg": "accent-subtle",
+      "ratio": 6.16,
       "min": 4.5,
       "ok": true
     },

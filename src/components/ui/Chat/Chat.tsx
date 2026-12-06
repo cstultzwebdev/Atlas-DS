@@ -14,7 +14,14 @@ import { cn } from '@/lib/cn';
 
 import { Button } from '../Button';
 import { Chip } from '../Chip';
-import { AlertTriangleIcon, MessageCircleIcon, PaperclipIcon, SendIcon, SparklesIcon, XIcon } from '../icons';
+import {
+  AlertTriangleIcon,
+  MessageCircleIcon,
+  PaperclipIcon,
+  SendIcon,
+  SparklesIcon,
+  XIcon,
+} from '../icons';
 
 /* ──────────────────────────────── Avatar ──────────────────────────────── */
 
@@ -22,7 +29,10 @@ export function ChatBotAvatar({ className }: { className?: string }) {
   return (
     <span
       aria-hidden
-      className={cn('inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-fg', className)}
+      className={cn(
+        'inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-fg',
+        className,
+      )}
     >
       <SparklesIcon className="size-4" />
     </span>
@@ -34,20 +44,23 @@ export function ChatBotAvatar({ className }: { className?: string }) {
 export type ChatRole = 'assistant' | 'user';
 export type ChatMessageStatus = 'sent' | 'error';
 
-export const chatBubbleVariants = cva('max-w-[80%] px-3 py-2 type-body-sm whitespace-pre-wrap break-words', {
-  variants: {
-    role: {
-      assistant: 'rounded-xl rounded-bl-sm bg-surface-sunken text-fg',
-      user: 'rounded-xl rounded-br-sm bg-primary text-primary-fg',
+export const chatBubbleVariants = cva(
+  'max-w-[80%] px-3 py-2 type-body-sm break-words whitespace-pre-wrap',
+  {
+    variants: {
+      role: {
+        assistant: 'rounded-xl rounded-bl-sm bg-surface-sunken text-fg',
+        user: 'rounded-xl rounded-br-sm bg-primary text-primary-fg',
+      },
+      status: { sent: '', error: '' },
     },
-    status: { sent: '', error: '' },
+    compoundVariants: [
+      { role: 'assistant', status: 'error', className: 'bg-danger-subtle text-danger-subtle-fg' },
+      { role: 'user', status: 'error', className: 'outline-2 outline-offset-2 outline-danger' },
+    ],
+    defaultVariants: { role: 'assistant', status: 'sent' },
   },
-  compoundVariants: [
-    { role: 'assistant', status: 'error', className: 'bg-danger-subtle text-danger-subtle-fg' },
-    { role: 'user', status: 'error', className: 'opacity-70' },
-  ],
-  defaultVariants: { role: 'assistant', status: 'sent' },
-});
+);
 
 export interface ChatMessageProps extends Omit<ComponentProps<'div'>, 'role'> {
   /** Who sent it. Named `role` to match the Figma property and common chat APIs (not the ARIA role). */
@@ -108,7 +121,13 @@ export function ChatMessage({
 
 /* ──────────────────────────────── Typing ──────────────────────────────── */
 
-export function ChatTyping({ label = 'Atlas is typing', className }: { label?: string; className?: string }) {
+export function ChatTyping({
+  label = 'Atlas is typing',
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
   return (
     <div className={cn('flex items-end gap-2', className)}>
       <ChatBotAvatar />
@@ -173,7 +192,14 @@ export function ChatComposer({
       )}
     >
       {onAttach && (
-        <Button variant="ghost" size="icon" className="size-8" aria-label="Attach a file" onClick={onAttach} disabled={disabled}>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-8"
+          aria-label="Attach a file"
+          onClick={onAttach}
+          disabled={disabled}
+        >
           <PaperclipIcon className="size-4" />
         </Button>
       )}
@@ -185,9 +211,15 @@ export function ChatComposer({
         aria-label={label}
         disabled={disabled}
         rows={1}
-        className="max-h-36 min-h-8 flex-1 resize-none bg-transparent px-2 py-1.5 type-body-sm text-fg outline-none [field-sizing:content] placeholder:text-fg-subtle"
+        className="[field-sizing:content] max-h-36 min-h-8 flex-1 resize-none bg-transparent px-2 py-1.5 type-body-sm text-fg outline-none placeholder:text-fg-subtle"
       />
-      <Button type="submit" size="icon" className="size-8" aria-label="Send" disabled={disabled || empty}>
+      <Button
+        type="submit"
+        size="icon"
+        className="size-8"
+        aria-label="Send"
+        disabled={disabled || empty}
+      >
         <SendIcon className="size-4" />
       </Button>
     </form>
@@ -268,7 +300,13 @@ export function Chat({
           </p>
         </div>
         {onClose && (
-          <Button variant="ghost" size="icon" className="size-8" aria-label="Close chat" onClick={onClose}>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="size-8"
+            aria-label="Close chat"
+            onClick={onClose}
+          >
             <XIcon className="size-4" />
           </Button>
         )}
@@ -279,11 +317,18 @@ export function Chat({
         role="log"
         aria-live="polite"
         aria-label="Conversation"
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the log scrolls; keyboard users must be able to focus it to scroll (WCAG 2.1.1, axe scrollable-region-focusable)
         tabIndex={0}
         className="flex flex-1 flex-col gap-4 overflow-y-auto bg-surface p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         {messages.map((m) => (
-          <ChatMessage key={m.id} role={m.role} status={m.status} time={m.time} onRetry={onRetry && (() => onRetry(m.id))}>
+          <ChatMessage
+            key={m.id}
+            role={m.role}
+            status={m.status}
+            time={m.time}
+            onRetry={onRetry && (() => onRetry(m.id))}
+          >
             {m.content}
           </ChatMessage>
         ))}
@@ -291,7 +336,11 @@ export function Chat({
       </div>
 
       {suggestions && suggestions.length > 0 && (
-        <div className="flex flex-wrap gap-2 px-4 pt-3" role="group" aria-label="Suggested questions">
+        <div
+          className="flex flex-wrap gap-2 px-4 pt-3"
+          role="group"
+          aria-label="Suggested questions"
+        >
           {suggestions.map((s) => (
             <Chip key={s} onClick={() => onSend(s)} disabled={typing}>
               {s}
@@ -318,7 +367,13 @@ export interface ChatLauncherProps extends Omit<ComponentProps<'button'>, 'onCli
 }
 
 /** Floating button that opens the chat. Pass the panel's id as aria-controls. */
-export function ChatLauncher({ open, onOpenChange, unread = 0, className, ...props }: ChatLauncherProps) {
+export function ChatLauncher({
+  open,
+  onOpenChange,
+  unread = 0,
+  className,
+  ...props
+}: ChatLauncherProps) {
   const label = open ? 'Close chat' : unread > 0 ? `Open chat, ${unread} unread` : 'Open chat';
   return (
     <button

@@ -8,7 +8,10 @@ const meta = {
   component: Pagination,
   args: { page: 3, pageCount: 12, onPageChange: () => {} },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=89-1605' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=89-1605',
+    },
   },
 } satisfies Meta<typeof Pagination>;
 

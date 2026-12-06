@@ -1,18 +1,32 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useId, useRef, useState } from 'react';
 
-import { Chat, ChatComposer, ChatLauncher, ChatMessage, ChatTyping, type ChatMessageData } from './Chat';
+import {
+  Chat,
+  ChatComposer,
+  ChatLauncher,
+  ChatMessage,
+  ChatTyping,
+  type ChatMessageData,
+} from './Chat';
 
 const now = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
 const seed: ChatMessageData[] = [
-  { id: '1', role: 'assistant', time: '10:14 AM', content: 'Hi Chris! I’m your Atlas coach. Ask me about a position, a technique or what to drill next.' },
+  {
+    id: '1',
+    role: 'assistant',
+    time: '10:14 AM',
+    content:
+      'Hi Chris! I’m your Atlas coach. Ask me about a position, a technique or what to drill next.',
+  },
   { id: '2', role: 'user', time: '10:16 AM', content: 'How do I escape side control?' },
   {
     id: '3',
     role: 'assistant',
     time: '10:16 AM',
-    content: 'Frame first: forearm across their neck, other hand on the hip. Then shrimp away and bring your knee in to recover guard.',
+    content:
+      'Frame first: forearm across their neck, other hand on the hip. Then shrimp away and bring your knee in to recover guard.',
   },
 ];
 
@@ -29,11 +43,17 @@ function useFakeChat(initial: ChatMessageData[]) {
   const [typing, setTyping] = useState(false);
   const n = useRef(initial.length);
   const send = (text: string) => {
-    setMessages((m) => [...m, { id: String(++n.current), role: 'user', content: text, time: now() }]);
+    setMessages((m) => [
+      ...m,
+      { id: String(++n.current), role: 'user', content: text, time: now() },
+    ]);
     setTyping(true);
     window.setTimeout(() => {
       setTyping(false);
-      setMessages((m) => [...m, { id: String(++n.current), role: 'assistant', content: reply(text), time: now() }]);
+      setMessages((m) => [
+        ...m,
+        { id: String(++n.current), role: 'assistant', content: reply(text), time: now() },
+      ]);
     }, 1200);
   };
   return { messages, typing, send };
@@ -42,9 +62,16 @@ function useFakeChat(initial: ChatMessageData[]) {
 const meta = {
   title: 'UI/Chat',
   component: Chat,
-  args: { messages: seed, onSend: () => {}, suggestions: ['Show me the drill', 'Common mistakes', 'What’s next?'] },
+  args: {
+    messages: seed,
+    onSend: () => {},
+    suggestions: ['Show me the drill', 'Common mistakes', 'What’s next?'],
+  },
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=165-2673' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=165-2673',
+    },
   },
 } satisfies Meta<typeof Chat>;
 
@@ -54,7 +81,15 @@ type Story = StoryObj<typeof meta>;
 export const Conversation: Story = {
   render: (args) => {
     const chat = useFakeChat(args.messages);
-    return <Chat {...args} messages={chat.messages} typing={chat.typing} onSend={chat.send} onClose={() => {}} />;
+    return (
+      <Chat
+        {...args}
+        messages={chat.messages}
+        typing={chat.typing}
+        onSend={chat.send}
+        onClose={() => {}}
+      />
+    );
   },
 };
 
@@ -62,7 +97,16 @@ export const Typing: Story = { args: { typing: true } };
 
 export const SendFailed: Story = {
   args: {
-    messages: [...seed, { id: '4', role: 'user', content: 'What about from mount?', time: '10:18 AM', status: 'error' }],
+    messages: [
+      ...seed,
+      {
+        id: '4',
+        role: 'user',
+        content: 'What about from mount?',
+        time: '10:18 AM',
+        status: 'error',
+      },
+    ],
     onRetry: () => {},
   },
 };

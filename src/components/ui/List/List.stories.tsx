@@ -9,7 +9,10 @@ const meta = {
   title: 'UI/List',
   component: List,
   parameters: {
-    design: { type: 'figma', url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1444' },
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=86-1444',
+    },
   },
 } satisfies Meta<typeof List>;
 
@@ -17,7 +20,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const items = [
-  { id: 'armbar', title: 'Armbar from guard', description: 'Closed guard · Submission', meta: '12 min' },
+  {
+    id: 'armbar',
+    title: 'Armbar from guard',
+    description: 'Closed guard · Submission',
+    meta: '12 min',
+  },
   { id: 'scissor', title: 'Scissor sweep', description: 'Closed guard · Sweep', meta: '8 min' },
   { id: 'kimura', title: 'Kimura', description: 'Side control · Submission', meta: '15 min' },
 ];
@@ -47,7 +55,12 @@ export const Static: Story = {
   render: () => (
     <List className="max-w-md">
       {items.map((it) => (
-        <ListItem key={it.id} title={it.title} description={it.description} trailing={<Badge>{it.meta}</Badge>} />
+        <ListItem
+          key={it.id}
+          title={it.title}
+          description={it.description}
+          trailing={<Badge>{it.meta}</Badge>}
+        />
       ))}
     </List>
   ),

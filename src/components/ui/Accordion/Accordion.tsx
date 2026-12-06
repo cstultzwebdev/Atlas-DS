@@ -24,9 +24,18 @@ export interface AccordionProps {
 /** Base UI Accordion: Header › Trigger (button + aria-expanded) and an animated Panel. */
 export function Accordion({ items, defaultValue, multiple, className }: AccordionProps) {
   return (
-    <BaseAccordion.Root defaultValue={defaultValue} multiple={multiple} className={cn('flex flex-col', className)}>
+    <BaseAccordion.Root
+      defaultValue={defaultValue}
+      multiple={multiple}
+      className={cn('flex flex-col', className)}
+    >
       {items.map((item) => (
-        <BaseAccordion.Item key={item.value} value={item.value} disabled={item.disabled} className="border-b border-border">
+        <BaseAccordion.Item
+          key={item.value}
+          value={item.value}
+          disabled={item.disabled}
+          className="border-b border-border"
+        >
           <BaseAccordion.Header>
             <BaseAccordion.Trigger
               className={cn(
@@ -42,7 +51,7 @@ export function Accordion({ items, defaultValue, multiple, className }: Accordio
           <BaseAccordion.Panel
             className={cn(
               'h-(--accordion-panel-height) overflow-hidden transition-[height] duration-200',
-              'data-starting-style:h-0 data-ending-style:h-0',
+              'data-ending-style:h-0 data-starting-style:h-0',
             )}
           >
             <div className="pb-4 type-body-sm text-fg-muted">{item.content}</div>

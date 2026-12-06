@@ -2,32 +2,32 @@
 
 # How to use Atlas
 
-*A plain-language guide to this Figma file and how it connects to the code. Updated as the project changes. Check the changelog at the bottom.*
+_A plain-language guide to this Figma file and how it connects to the code. Updated as the project changes. Check the changelog at the bottom._
 
 **Last updated:** Dec 6, 2026
 
 ## 1. What’s in this file
 
-| Where | What you’ll find |
-| --- | --- |
-| Cover page | The cover artboard and this guide. |
-| Foundations page | Every color role in light and dark, the Tailwind palette, text styles, radius and shadows. |
-| Components → Review | Every component in light and dark. Start here to see the whole system at a glance. |
-| Use cases page | Landing, About, Contact and Dashboard pages built only from our components and tokens, plus shared Patterns (header, footer, sidebar, stat tile). |
-| Playground page | One instance of every real component, in a Light section and a Dark section. One click selects the component; test properties here. |
-| Components → sections | Icons · Actions · Display · Forms · Navigation · Overlays & feedback. 36 component sets + 12 single components. |
+| Where                 | What you’ll find                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cover page            | The cover artboard and this guide.                                                                                                                |
+| Foundations page      | Every color role in light and dark, the Tailwind palette, text styles, radius and shadows.                                                        |
+| Components → Review   | Every component in light and dark. Start here to see the whole system at a glance.                                                                |
+| Use cases page        | Landing, About, Contact and Dashboard pages built only from our components and tokens, plus shared Patterns (header, footer, sidebar, stat tile). |
+| Playground page       | One instance of every real component, in a Light section and a Dark section. One click selects the component; test properties here.               |
+| Components → sections | Icons · Actions · Display · Forms · Navigation · Overlays & feedback. 36 component sets + 12 single components.                                   |
 
 ## 2. Names match Tailwind
 
 Take any variable or style name, replace “/” with “-”, and you have the Tailwind name. Nothing to translate.
 
-| In Figma | In code |
-| --- | --- |
-| color/surface-raised | bg-surface-raised (var(--color-surface-raised)) |
-| spacing/4 · spacing/0_5 | p-4 · p-0.5 (Figma doesn’t allow “.” in names) |
-| radius/lg · shadow/md | rounded-lg · shadow-md |
-| type/body-sm | type-body-sm |
-| variant · size=sm\|md\|lg · tone | The same props on the React component |
+| In Figma                         | In code                                         |
+| -------------------------------- | ----------------------------------------------- |
+| color/surface-raised             | bg-surface-raised (var(--color-surface-raised)) |
+| spacing/4 · spacing/0_5          | p-4 · p-0.5 (Figma doesn’t allow “.” in names)  |
+| radius/lg · shadow/md            | rounded-lg · shadow-md                          |
+| type/body-sm                     | type-body-sm                                    |
+| variant · size=sm\|md\|lg · tone | The same props on the React component           |
 
 ## 3. Using components
 
@@ -96,28 +96,32 @@ The repo’s tokens are the source of truth. Both directions are free, with no p
 
 The file is on a Pro plan, so Light/Dark are real variable modes. A few limits remain:
 
-| Limit | What we do instead |
-| --- | --- |
-| No “.” in variable names | Half steps are spacing/0_5 |
-| Code Connect publishing (Organization+) | Mappings ready in the repo (*.figma.tsx); Storybook shows Figma frames meanwhile |
-| Variables REST API (Enterprise) | Own free plugin + npm run tokens:pull |
-| Back on Starter? | FIGMA_MODES=false npm run tokens ships Dark as its own collection |
+| Limit                                   | What we do instead                                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| No “.” in variable names                | Half steps are spacing/0_5                                                                       |
+| Code Connect publishing (Organization+) | Templates ready in the repo (*.figma.ts, Code Connect 2); Storybook shows Figma frames meanwhile |
+| Variables REST API (Enterprise)         | Own free plugin + npm run tokens:pull                                                            |
+| Back on Starter?                        | FIGMA_MODES=false npm run tokens ships Dark as its own collection                                |
 
 ## 10. Where things live in the repo
 
-| Path | What |
-| --- | --- |
-| tokens/ | Source of truth for colors, type, radius, shadow |
-| src/components/ui/ | Components (Base UI + our classes), stories, tests |
-| figma/plugin/ | Atlas Tokens: free sync plugin (tokens + guide) |
-| figma/scripts/ | build-playground.js: rebuilds the Playground from the Components page |
-| figma/guide.json | This guide's content |
-| docs/COMPONENT-SPECS.md | Every component → its Tailwind classes and node IDs |
-| docs/CASE-STUDY-NOTES.md | Running log of decisions for the portfolio write-up |
-| docs/TOOLS.md | Every tool used, with docs links |
+| Path                     | What                                                                  |
+| ------------------------ | --------------------------------------------------------------------- |
+| tokens/                  | Source of truth for colors, type, radius, shadow                      |
+| src/components/ui/       | Components (Base UI + our classes), stories, tests                    |
+| figma/plugin/            | Atlas Tokens: free sync plugin (tokens + guide)                       |
+| figma/scripts/           | build-playground.js: rebuilds the Playground from the Components page |
+| figma/guide.json         | This guide's content                                                  |
+| docs/COMPONENT-SPECS.md  | Every component → its Tailwind classes and node IDs                   |
+| docs/CASE-STUDY-NOTES.md | Running log of decisions for the portfolio write-up                   |
+| docs/TOOLS.md            | Every tool used, with docs links                                      |
 
 ## 11. Changelog
 
+- Dec 6, 2026: Lint is clean (0 errors, 0 warnings). Pure helpers now live in <Name>.utils.ts next to each component (Calendar, Pagination, FileUpload, VideoPlayer), useToast has its own file, and the case-study video uses the VideoPlayer component so it can carry captions.
+- Dec 6, 2026: The Cover is now the site's intro screen. It appears at the root URL once per browser session (add ?intro to see it again), with the Atlas Swirl shader ported to WebGL and three ways in: the app, the case study and Storybook. Two Cover colors changed to pass WCAG AA on the dark background: the pipeline line is now accent-subtle-fg (primary text was 4.40:1) and the photo credit is fg-muted at full opacity.
+- Dec 6, 2026: Card has a new showHeader toggle. Turn it off for a content-only card (like the case-study override cards): Content now pads 20 on all four sides instead of starting flush with the top border. Code matches with CardContent first:pt-5.
+- Dec 6, 2026: Dev tooling upgraded to clear npm audit (Vitest 5, Storybook 10.6, Code Connect 2). Code Connect mappings migrated from React parser files (.figma.tsx) to template files (.figma.ts). New `npm run screenshots` captures case-study images of real stories, light and dark.
 - Dec 6, 2026: Ask Atlas chatbot kit (Chat panel, Chat.Message, Chat.Typing, Chat.Composer, ChatLauncher) and a VideoPlayer with chapters, speed control and captions. New media color roles (media, media-fg, media-muted, media-track) keep the player dark in both modes. A new Technique use-case page combines the player, chapters and a docked chat.
 - Dec 4, 2026: Eleven framework-parity components (patterns from Bootstrap, PrimeNG and Material, named the Tailwind way): Table, List, Chip, Rating, ProgressCircle, FileUpload, Calendar, Breadcrumb, Pagination, Stepper and Alert, plus 7 icons. Each is in Figma, in code with stories and Code Connect, in the Playground and Review sheets, and used on the Dashboard, Contact and About pages.
 - Dec 3, 2026: New Use cases page: Landing, About, Contact and Dashboard built from library instances and tokens, with shared Site/Header, Site/Footer, App/Sidebar and App/Stat patterns. Card now keeps its bottom padding when content and footer are hidden.
@@ -137,4 +141,3 @@ The file is on a Pro plan, so Light/Dark are real variable modes. A few limits r
 - Nov 24, 2026: Retheme to Tailwind v4 gray + indigo; new overlay role.
 - Nov 24, 2026: Tailwind naming, spacing and type scales, 19 components, light/dark review sheets.
 - Nov 24, 2026: File created: variables, text and effect styles, Button and Badge.
-
