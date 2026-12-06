@@ -226,6 +226,7 @@
     }
   ],
   "changelog": [
+    "Dec 6, 2026: Clicking the Atlas logo in the site header reopens the intro (the Figma Cover) at any time.",
     "Dec 6, 2026: Lint is clean (0 errors, 0 warnings). Pure helpers now live in <Name>.utils.ts next to each component (Calendar, Pagination, FileUpload, VideoPlayer), useToast has its own file, and the case-study video uses the VideoPlayer component so it can carry captions.",
     "Dec 6, 2026: The Cover is now the site's intro screen. It appears at the root URL once per browser session (add ?intro to see it again), with the Atlas Swirl shader ported to WebGL and three ways in: the app, the case study and Storybook. Two Cover colors changed to pass WCAG AA on the dark background: the pipeline line is now accent-subtle-fg (primary text was 4.40:1) and the photo credit is fg-muted at full opacity.",
     "Dec 6, 2026: Card has a new showHeader toggle. Turn it off for a content-only card (like the case-study override cards): Content now pads 20 on all four sides instead of starting flush with the top border. Code matches with CardContent first:pt-5.",

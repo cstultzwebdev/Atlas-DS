@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -21,6 +21,8 @@ export interface IntroScreenProps {
   onEnter: () => void;
   /** True while fading out. */
   leaving?: boolean;
+  /** Fade in on mount (when reopened from the header logo). */
+  entering?: boolean;
 }
 
 /**
@@ -28,8 +30,14 @@ export interface IntroScreenProps {
  * the Farnese Atlas photo faded in from the right, and the Atlas mark, title and pipeline.
  * Always dark, like the Cover: it sets `data-theme="dark"` on itself.
  */
-export function IntroScreen({ onEnter, leaving = false }: IntroScreenProps) {
+export function IntroScreen({ onEnter, leaving = false, entering = false }: IntroScreenProps) {
   const [artFailed, setArtFailed] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // The page behind is inert, so move focus in here (screen readers announce the title).
+  useEffect(() => {
+    sectionRef.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -44,6 +52,8 @@ export function IntroScreen({ onEnter, leaving = false }: IntroScreenProps) {
       data-theme="dark"
       className={cn(
         'fixed inset-0 isolate z-50 bg-bg text-fg transition-opacity duration-300 ease-out motion-reduce:transition-none',
+        // @starting-style: fades in from 0 when inserted, same 300ms curve as the exit.
+        entering && 'starting:opacity-0',
         leaving && 'pointer-events-none opacity-0',
       )}
     >
@@ -64,8 +74,10 @@ export function IntroScreen({ onEnter, leaving = false }: IntroScreenProps) {
 
       <div className="absolute inset-0 overflow-y-auto">
         <section
+          ref={sectionRef}
+          tabIndex={-1}
           aria-labelledby="intro-title"
-          className="mx-auto flex min-h-full max-w-360 flex-col gap-6 px-6 pt-20 pb-10 sm:px-12 md:px-30 md:pt-40"
+          className="mx-auto flex min-h-full max-w-360 flex-col gap-6 px-6 pt-20 pb-10 outline-none sm:px-12 md:px-30 md:pt-40"
         >
           <p className="flex items-center gap-3 type-caption text-fg-muted">
             <span aria-hidden="true" className="size-5 rounded-full bg-primary" />

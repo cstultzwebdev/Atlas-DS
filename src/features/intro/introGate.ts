@@ -38,12 +38,14 @@ export type IntroPhase = 'shown' | 'leaving' | 'gone';
 
 /**
  * Intro lifecycle. Decided once, on first render, from the URL the visitor landed on,
- * so navigating back to "/" later in the session never re-opens it.
+ * so navigating back to "/" later in the session never re-opens it by itself; `open()` does.
  */
 export function useIntroGate(location: { pathname: string; search: string }) {
   const [phase, setPhase] = useState<IntroPhase>(() =>
     shouldShowIntro({ ...location, storage: sessionStore() }) ? 'shown' : 'gone',
   );
+  /** True when opened on demand (the logo), so it fades in; on first load it's simply there. */
+  const [reopened, setReopened] = useState(false);
 
   const dismiss = useCallback(() => {
     try {
@@ -72,5 +74,11 @@ export function useIntroGate(location: { pathname: string; search: string }) {
     };
   }, [phase]);
 
-  return { phase, dismiss };
+  /** Show the intro again (the header logo). Doesn't touch the session flag. */
+  const open = useCallback(() => {
+    setReopened(true);
+    setPhase('shown');
+  }, []);
+
+  return { phase, dismiss, open, reopened };
 }

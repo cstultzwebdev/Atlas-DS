@@ -72,6 +72,16 @@ describe('useIntroGate', () => {
     expect(document.documentElement.style.overflow).toBe('');
   });
 
+  it('open() brings the intro back after it was dismissed', () => {
+    matchMedia(true);
+    const { result } = renderHook(() => useIntroGate({ pathname: '/explore', search: '' }));
+    expect(result.current.phase).toBe('gone');
+    act(() => result.current.open());
+    expect(result.current.phase).toBe('shown');
+    act(() => result.current.dismiss());
+    expect(result.current.phase).toBe('gone');
+  });
+
   it('skips the fade with reduced motion', () => {
     matchMedia(true);
     const { result } = renderHook(() => useIntroGate({ pathname: '/', search: '' }));

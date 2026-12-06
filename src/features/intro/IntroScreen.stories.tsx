@@ -38,5 +38,8 @@ export const EscapeEnters: Story = {
   },
 };
 
+/** Reopened from the header logo: fades in (CSS @starting-style). */
+export const Reopened: Story = { args: { entering: true } };
+
 /** Mid fade-out, after a way in was chosen. */
 export const Leaving: Story = { args: { leaving: true } };

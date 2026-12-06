@@ -35,7 +35,11 @@ export function AppShell() {
   return (
     <>
       {intro.phase !== 'gone' && (
-        <IntroScreen onEnter={intro.dismiss} leaving={intro.phase === 'leaving'} />
+        <IntroScreen
+          onEnter={intro.dismiss}
+          leaving={intro.phase === 'leaving'}
+          entering={intro.reopened}
+        />
       )}
       <div className="flex min-h-dvh flex-col" inert={introOpen}>
         <a
@@ -47,7 +51,12 @@ export function AppShell() {
 
         <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-            <NavLink to="/" className="flex items-center gap-2 type-heading-md">
+            <NavLink
+              to="/"
+              onClick={intro.open}
+              title="Show the Atlas intro"
+              className="flex items-center gap-2 type-heading-md"
+            >
               <img src="/favicon.svg" alt="" className="size-7" />
               Atlas
             </NavLink>
