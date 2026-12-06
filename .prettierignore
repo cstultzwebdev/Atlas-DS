@@ -1,0 +1,8 @@
+dist
+storybook-static
+coverage
+playwright-report
+public/mockServiceWorker.js
+src/styles/tokens.css
+src/styles/tokens.generated.ts
+figma/variables.json

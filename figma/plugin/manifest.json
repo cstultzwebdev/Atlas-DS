@@ -1,0 +1,13 @@
+{
+  "name": "Atlas Tokens (local)",
+  "id": "atlas-tokens-local-dev",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Works entirely on the open file and on JSON you paste or pick. Nothing leaves your machine."
+  }
+}

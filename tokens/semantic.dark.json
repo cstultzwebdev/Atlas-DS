@@ -1,0 +1,190 @@
+{
+  "$description": "Semantic color roles — Dark mode, on Tailwind gray + indigo. Components use ONLY these.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.gray.950}",
+      "$description": "Page background"
+    },
+    "surface": {
+      "default": {
+        "$value": "{color.gray.900}",
+        "$description": "Cards, panels"
+      },
+      "raised": {
+        "$value": "{color.gray.800}",
+        "$description": "Popovers, menus, dialogs"
+      },
+      "sunken": {
+        "$value": "{color.gray.800}",
+        "$description": "Wells, skeletons, hover fills"
+      }
+    },
+    "fg": {
+      "default": {
+        "$value": "{color.white}",
+        "$description": "Primary text"
+      },
+      "muted": {
+        "$value": "{color.gray.400}",
+        "$description": "Secondary text"
+      },
+      "subtle": {
+        "$value": "{color.gray.500}",
+        "$description": "Placeholder, meta"
+      },
+      "inverse": {
+        "$value": "{color.gray.900}",
+        "$description": "Text on inverse surfaces"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.gray.800}",
+        "$description": "Dividers, card edges"
+      },
+      "strong": {
+        "$value": "{color.gray.700}"
+      },
+      "input": {
+        "$value": "{color.gray.500}",
+        "$description": "Form control edges (≥3:1)"
+      }
+    },
+    "primary": {
+      "default": {
+        "$value": "{color.indigo.500}"
+      },
+      "hover": {
+        "$value": "{color.indigo.600}"
+      },
+      "fg": {
+        "$value": "{color.white}"
+      }
+    },
+    "accent": {
+      "subtle": {
+        "$value": "{color.indigo.950}"
+      },
+      "subtle-fg": {
+        "$value": "{color.indigo.300}"
+      }
+    },
+    "success": {
+      "default": {
+        "$value": "{color.green.400}"
+      },
+      "hover": {
+        "$value": "{color.green.300}",
+        "$description": "Hover for solid success buttons"
+      },
+      "fg": {
+        "$value": "{color.gray.950}",
+        "$description": "Text/icons on solid success"
+      },
+      "subtle": {
+        "$value": "{color.green.950}"
+      },
+      "subtle-fg": {
+        "$value": "{color.green.300}"
+      }
+    },
+    "warning": {
+      "default": {
+        "$value": "{color.amber.400}"
+      },
+      "hover": {
+        "$value": "{color.amber.300}",
+        "$description": "Hover for solid warning buttons"
+      },
+      "fg": {
+        "$value": "{color.gray.950}",
+        "$description": "Text/icons on solid warning"
+      },
+      "subtle": {
+        "$value": "{color.amber.950}"
+      },
+      "subtle-fg": {
+        "$value": "{color.amber.300}"
+      }
+    },
+    "danger": {
+      "default": {
+        "$value": "{color.red.500}"
+      },
+      "hover": {
+        "$value": "{color.red.400}"
+      },
+      "fg": {
+        "$value": "{color.gray.950}"
+      },
+      "subtle": {
+        "$value": "{color.red.950}"
+      },
+      "subtle-fg": {
+        "$value": "{color.red.300}"
+      }
+    },
+    "info": {
+      "default": {
+        "$value": "{color.blue.400}"
+      },
+      "hover": {
+        "$value": "{color.blue.300}",
+        "$description": "Hover for solid info buttons"
+      },
+      "fg": {
+        "$value": "{color.gray.950}",
+        "$description": "Text/icons on solid info"
+      },
+      "subtle": {
+        "$value": "{color.blue.950}"
+      },
+      "subtle-fg": {
+        "$value": "{color.blue.300}"
+      }
+    },
+    "ring": {
+      "default": {
+        "$value": "{color.indigo.400}",
+        "$description": "Focus ring"
+      },
+      "subtle": {
+        "$value": "{color.indigo.400}",
+        "$description": "Focus halo around text fields: the ring color at 40% (outline-ring-subtle)",
+        "$extensions": {
+          "atlas": {
+            "alpha": 0.4
+          }
+        }
+      }
+    },
+    "overlay": {
+      "$value": "{color.black}",
+      "$description": "Modal backdrop — use with opacity, e.g. bg-overlay/60"
+    },
+    "media": {
+      "default": {
+        "$value": "{color.black}",
+        "$description": "Video and image letterbox (VideoPlayer). Same in both modes."
+      },
+      "fg": {
+        "$value": "{color.white}",
+        "$description": "Text and icons on media, e.g. player controls"
+      },
+      "muted": {
+        "$value": "{color.gray.300}",
+        "$description": "Secondary text on media (time, captions meta)"
+      },
+      "track": {
+        "$value": "{color.white}",
+        "$description": "Unfilled seek/volume track on media: white at 30%",
+        "$extensions": {
+          "atlas": {
+            "alpha": 0.3
+          }
+        }
+      }
+    }
+  }
+}

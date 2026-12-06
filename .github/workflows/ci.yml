@@ -1,0 +1,108 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Every job below needs package-lock.json (npm ci + npm cache). Until the first
+  # `npm install` is committed they are skipped instead of failing.
+  lockfile:
+    name: Lockfile present?
+    runs-on: ubuntu-latest
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ -f package-lock.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else
+          echo "present=false" >> "$GITHUB_OUTPUT"
+          echo "::notice::No package-lock.json yet. Run npm install and commit the lockfile to enable CI."; fi
+
+  quality:
+    needs: lockfile
+    if: needs.lockfile.outputs.present == 'true'
+    name: Lint · Types · Unit tests · Tokens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Tokens are in sync and pass WCAG contrast
+        run: npm run tokens:check
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage
+          retention-days: 7
+
+  storybook:
+    needs: lockfile
+    if: needs.lockfile.outputs.present == 'true'
+    name: Storybook tests (interactions + axe)
+    runs-on: ubuntu-latest
+    env:
+      CHROMATIC_PROJECT_TOKEN: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:storybook
+      - run: npm run build-storybook
+      # Optional visual regression: add a CHROMATIC_PROJECT_TOKEN repo secret to enable.
+      - name: Chromatic
+        if: ${{ env.CHROMATIC_PROJECT_TOKEN != '' }}
+        run: npx chromatic --storybook-build-dir storybook-static --exit-zero-on-changes
+
+  e2e:
+    needs: lockfile
+    if: needs.lockfile.outputs.present == 'true'
+    name: E2E (Playwright + axe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse budget
+    runs-on: ubuntu-latest
+    needs: [lockfile, quality]
+    if: needs.lockfile.outputs.present == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx @lhci/cli autorun

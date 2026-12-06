@@ -1,0 +1,63 @@
+{
+  "$description": "Mode-independent tokens: type, radius, shadow.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+      "display": { "$value": ["Space Grotesk", "Inter", "ui-sans-serif", "sans-serif"] },
+      "mono": { "$value": ["JetBrains Mono", "ui-monospace", "monospace"] }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "$description": "Composite text styles. Generated as Tailwind `text-*` utilities and as Figma text styles.",
+    "display-lg": {
+      "$value": { "fontFamily": "display", "fontSize": 48, "lineHeight": 56, "fontWeight": 700, "letterSpacing": -0.96 }
+    },
+    "display-md": {
+      "$value": { "fontFamily": "display", "fontSize": 36, "lineHeight": 44, "fontWeight": 700, "letterSpacing": -0.54 }
+    },
+    "heading-lg": {
+      "$value": { "fontFamily": "display", "fontSize": 24, "lineHeight": 32, "fontWeight": 500, "letterSpacing": -0.24 }
+    },
+    "heading-md": {
+      "$value": { "fontFamily": "display", "fontSize": 20, "lineHeight": 28, "fontWeight": 500, "letterSpacing": 0 }
+    },
+    "heading-sm": {
+      "$value": { "fontFamily": "sans", "fontSize": 16, "lineHeight": 24, "fontWeight": 600, "letterSpacing": 0 }
+    },
+    "body-lg": {
+      "$value": { "fontFamily": "sans", "fontSize": 18, "lineHeight": 28, "fontWeight": 400, "letterSpacing": 0 }
+    },
+    "body-md": {
+      "$value": { "fontFamily": "sans", "fontSize": 16, "lineHeight": 24, "fontWeight": 400, "letterSpacing": 0 }
+    },
+    "body-sm": {
+      "$value": { "fontFamily": "sans", "fontSize": 14, "lineHeight": 20, "fontWeight": 400, "letterSpacing": 0 }
+    },
+    "label": {
+      "$value": { "fontFamily": "sans", "fontSize": 14, "lineHeight": 20, "fontWeight": 500, "letterSpacing": 0 }
+    },
+    "caption": {
+      "$value": { "fontFamily": "sans", "fontSize": 12, "lineHeight": 16, "fontWeight": 500, "letterSpacing": 0.24 }
+    },
+    "code": {
+      "$value": { "fontFamily": "mono", "fontSize": 14, "lineHeight": 20, "fontWeight": 400, "letterSpacing": 0 }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": { "$value": 4 },
+    "md": { "$value": 8 },
+    "lg": { "$value": 12 },
+    "xl": { "$value": 16 },
+    "2xl": { "$value": 24 },
+    "full": { "$value": 9999 }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "sm": { "$value": "0 1px 2px 0 rgb(11 15 26 / 0.06)" },
+    "md": { "$value": "0 4px 12px -2px rgb(11 15 26 / 0.10), 0 2px 4px -2px rgb(11 15 26 / 0.06)" },
+    "lg": { "$value": "0 16px 32px -8px rgb(11 15 26 / 0.18), 0 4px 8px -4px rgb(11 15 26 / 0.08)" }
+  }
+}

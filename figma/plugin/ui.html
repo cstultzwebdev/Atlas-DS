@@ -1,0 +1,111 @@
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 12px/1.45 Inter, system-ui, sans-serif; margin: 0; padding: 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  h1 { font-size: 13px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; color: var(--figma-color-text-secondary); }
+  .row { display: flex; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
+  button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--figma-color-border); background: var(--figma-color-bg); color: var(--figma-color-text); cursor: pointer; }
+  button.primary { background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); border-color: transparent; }
+  button:disabled { opacity: .5; cursor: default; }
+  textarea { width: 100%; box-sizing: border-box; height: 150px; font: 11px/1.4 ui-monospace, monospace; border-radius: 6px; border: 1px solid var(--figma-color-border); background: var(--figma-color-bg-secondary); color: var(--figma-color-text); padding: 8px; }
+  pre { white-space: pre-wrap; font: 11px/1.45 ui-monospace, monospace; background: var(--figma-color-bg-secondary); border-radius: 6px; padding: 8px; max-height: 220px; overflow: auto; margin: 0; }
+  .k-create { color: var(--figma-color-text-success); }
+  .k-update { color: var(--figma-color-text-warning); }
+  .k-warn { color: var(--figma-color-text-danger); }
+  hr { border: 0; border-top: 1px solid var(--figma-color-border); margin: 16px 0; }
+  label { font-weight: 600; }
+</style>
+
+<h1>Atlas Tokens</h1>
+<p>Local sync between the repo and this file (tokens + the living guide). Free; nothing leaves your machine.</p>
+
+<label>Push: code → Figma</label>
+<p>Pick <code>figma/variables.json</code> (from <code>npm run tokens</code>), preview the changes, then apply.</p>
+<div class="row">
+  <input type="file" id="file" accept=".json,application/json" />
+</div>
+<textarea id="json" placeholder="…or paste figma/variables.json here"></textarea>
+<div class="row">
+  <button id="preview">Preview changes</button>
+  <button id="apply" class="primary" disabled>Apply to Figma</button>
+</div>
+
+<hr />
+
+<label>Pull: Figma → code</label>
+<p>Export this file's variables + styles, save it as <code>figma/variables.figma.json</code>, then run <code>npm run tokens:pull</code>.</p>
+<div class="row">
+  <button id="export">Export JSON</button>
+  <a id="download" style="display:none">Download variables.figma.json</a>
+</div>
+
+<hr />
+
+<label>How-to Guide</label>
+<p>Pick <code>figma/guide.json</code> to rebuild the living guide on the Cover page.</p>
+<div class="row">
+  <input type="file" id="guideFile" accept=".json,application/json" />
+  <button id="guide" disabled>Update guide</button>
+</div>
+
+<hr />
+
+<label>Playground</label>
+<p>Rebuild the Playground page with one instance of every component on the Components page (Light + Dark).</p>
+<div class="row"><button id="playground">Rebuild Playground</button></div>
+
+<hr />
+<pre id="out">Ready.</pre>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const out = $('out');
+  let previewed = '';
+
+  $('file').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (f) { $('json').value = await f.text(); $('apply').disabled = true; out.textContent = 'Loaded ' + f.name + '. Preview first.'; }
+  });
+  $('json').addEventListener('input', () => { $('apply').disabled = true; });
+  $('preview').onclick = () => { previewed = $('json').value; parent.postMessage({ pluginMessage: { type: 'preview', json: previewed } }, '*'); };
+  $('apply').onclick = () => parent.postMessage({ pluginMessage: { type: 'apply', json: previewed } }, '*');
+  let guideJson = '';
+  $('guideFile').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (f) { guideJson = await f.text(); $('guide').disabled = false; out.textContent = 'Loaded ' + f.name + '.'; }
+  });
+  $('guide').onclick = () => { out.textContent = 'Building guide…'; parent.postMessage({ pluginMessage: { type: 'guide', json: guideJson } }, '*'); };
+  $('playground').onclick = () => { out.textContent = 'Rebuilding Playground…'; parent.postMessage({ pluginMessage: { type: 'playground' } }, '*'); };
+  $('export').onclick = () => parent.postMessage({ pluginMessage: { type: 'export' } }, '*');
+
+  const render = (log) => {
+    if (!log.length) return 'No changes. Figma already matches.';
+    const counts = log.reduce((a, l) => ((a[l.kind] = (a[l.kind] || 0) + 1), a), {});
+    const head = Object.entries(counts).map(([k, n]) => n + ' ' + k).join(' · ');
+    return head + '\n\n' + log.map((l) => (l.kind === 'create' ? '+ ' : l.kind === 'update' ? '~ ' : '! ') + l.what).join('\n');
+  };
+
+  onmessage = (event) => {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+    if (msg.type === 'log') {
+      out.textContent = (msg.mode === 'preview' ? 'PREVIEW (nothing written)\n' : 'APPLIED\n') + render(msg.log);
+      $('apply').disabled = msg.mode !== 'preview' || !msg.log.some((l) => l.kind !== 'warn');
+    } else if (msg.type === 'exported') {
+      const blob = new Blob([msg.json], { type: 'application/json' });
+      const a = $('download');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'variables.figma.json';
+      a.style.display = 'inline-block';
+      a.textContent = 'Download variables.figma.json';
+      $('json').value = msg.json;
+      out.textContent = 'Exported. Download the file (or copy it from the box above) into figma/, then run npm run tokens:pull.';
+    } else if (msg.type === 'playground-done') {
+      out.textContent = 'Playground rebuilt: ' + msg.instances + ' components in Light and Dark.';
+    } else if (msg.type === 'guide-done') {
+      out.textContent = 'How-to Guide rebuilt (' + msg.sections + ' sections) on the Cover page.';
+    } else if (msg.type === 'error') {
+      out.textContent = 'Error: ' + msg.message;
+    }
+  };
+</script>

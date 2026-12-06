@@ -1,0 +1,73 @@
+import { NavLink, Outlet } from 'react-router';
+
+import { ThemeToggle } from '@/components/ui';
+import { cn } from '@/lib/cn';
+
+/**
+ * The four Atlas modules. Rename these when you pick a concept:
+ *   Guitar: Fretboard / Keys / Quiz / Ear trainer
+ *   BJJ:    Positions / Transitions / Quiz / Drill timer
+ */
+const NAV = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/explore', label: 'Explore' },
+  { to: '/quiz', label: 'Quiz' },
+  { to: '/train', label: 'Train' },
+  { to: '/case-study', label: 'Case study' },
+];
+
+export function AppShell() {
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-md bg-primary px-3 py-2 text-primary-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
+
+      <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
+          <NavLink to="/" className="flex items-center gap-2 type-heading-md">
+            <img src="/favicon.svg" alt="" className="size-7" />
+            Atlas
+          </NavLink>
+
+          <nav aria-label="Primary" className="flex-1">
+            <ul className="flex items-center gap-1">
+              {NAV.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      cn(
+                        'rounded-md px-3 py-2 type-label text-fg-muted transition-colors hover:text-fg',
+                        isActive && 'bg-surface-sunken text-fg',
+                      )
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+        <Outlet />
+      </main>
+
+      <footer className="border-t border-border py-6 text-center type-caption text-fg-subtle">
+        Built with React, Tailwind v4 and a token-driven design system ·{' '}
+        <a href="/storybook/" className="underline underline-offset-2 hover:text-fg">
+          Storybook
+        </a>
+      </footer>
+    </div>
+  );
+}

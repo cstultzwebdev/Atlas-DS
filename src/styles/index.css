@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* Theme is driven by data-theme on <html> (set by useTheme / Storybook toolbar). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg text-fg min-h-dvh;
+    /* Base UI: lets backdrops use position:absolute on iOS Safari after scrolling */
+    position: relative;
+  }
+
+  /* Base UI: app root gets its own stacking context so portaled popups sit above the page */
+  .root {
+    isolation: isolate;
+  }
+
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

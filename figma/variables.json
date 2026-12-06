@@ -1,0 +1,2667 @@
+{
+  "$schema": "Atlas Figma variables. Figma names map 1:1 to Tailwind theme variables (\"/\" → \"-\"). Apply with the local plugin in figma/plugin (no premium tools needed).",
+  "collections": [
+    {
+      "name": "Primitives",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "color/white",
+          "codeSyntax": {
+            "WEB": "var(--color-white)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FFFFFF"
+          },
+          "oklch": "#FFFFFF",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/black",
+          "codeSyntax": {
+            "WEB": "var(--color-black)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#000000"
+          },
+          "oklch": "#000000",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/50",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-50)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#F9FAFB"
+          },
+          "oklch": "oklch(98.5% 0.002 247.839)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/100",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-100)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#F3F4F6"
+          },
+          "oklch": "oklch(96.7% 0.003 264.542)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/200",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-200)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#E5E7EB"
+          },
+          "oklch": "oklch(92.8% 0.006 264.531)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/300",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-300)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#D1D5DC"
+          },
+          "oklch": "oklch(87.2% 0.01 258.338)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/400",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-400)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#99A1AF"
+          },
+          "oklch": "oklch(70.7% 0.022 261.325)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/500",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-500)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#6A7282"
+          },
+          "oklch": "oklch(55.1% 0.027 264.364)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/600",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-600)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#4A5565"
+          },
+          "oklch": "oklch(44.6% 0.03 256.802)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/700",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-700)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#364153"
+          },
+          "oklch": "oklch(37.3% 0.034 259.733)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/800",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-800)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#1E2939"
+          },
+          "oklch": "oklch(27.8% 0.033 256.848)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/900",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-900)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#101828"
+          },
+          "oklch": "oklch(21% 0.034 264.665)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/gray/950",
+          "codeSyntax": {
+            "WEB": "var(--color-gray-950)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#030712"
+          },
+          "oklch": "oklch(13% 0.028 261.692)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/50",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-50)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#EEF2FF"
+          },
+          "oklch": "oklch(96.2% 0.018 272.314)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/100",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-100)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#E0E7FF"
+          },
+          "oklch": "oklch(93% 0.034 272.788)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/200",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-200)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#C6D2FF"
+          },
+          "oklch": "oklch(87% 0.065 274.039)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/300",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-300)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#A3B3FF"
+          },
+          "oklch": "oklch(78.5% 0.115 274.713)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/400",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-400)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#7C86FF"
+          },
+          "oklch": "oklch(67.3% 0.182 276.935)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/500",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-500)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#615FFF"
+          },
+          "oklch": "oklch(58.5% 0.233 277.117)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/600",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-600)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#4F39F6"
+          },
+          "oklch": "oklch(51.1% 0.262 276.966)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/700",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-700)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#432DD7"
+          },
+          "oklch": "oklch(45.7% 0.24 277.023)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/800",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-800)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#372AAC"
+          },
+          "oklch": "oklch(39.8% 0.195 277.366)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/900",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-900)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#312C85"
+          },
+          "oklch": "oklch(35.9% 0.144 278.697)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/indigo/950",
+          "codeSyntax": {
+            "WEB": "var(--color-indigo-950)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#1E1A4D"
+          },
+          "oklch": "oklch(25.7% 0.09 281.288)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/50",
+          "codeSyntax": {
+            "WEB": "var(--color-green-50)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#F0FDF4"
+          },
+          "oklch": "oklch(98.2% 0.018 155.826)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/100",
+          "codeSyntax": {
+            "WEB": "var(--color-green-100)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#DCFCE7"
+          },
+          "oklch": "oklch(96.2% 0.044 156.743)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/200",
+          "codeSyntax": {
+            "WEB": "var(--color-green-200)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#B9F8CF"
+          },
+          "oklch": "oklch(92.5% 0.084 155.995)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/300",
+          "codeSyntax": {
+            "WEB": "var(--color-green-300)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#7BF1A8"
+          },
+          "oklch": "oklch(87.1% 0.15 154.449)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/400",
+          "codeSyntax": {
+            "WEB": "var(--color-green-400)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#05DF72"
+          },
+          "oklch": "oklch(79.2% 0.209 151.711)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/500",
+          "codeSyntax": {
+            "WEB": "var(--color-green-500)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#00C950"
+          },
+          "oklch": "oklch(72.3% 0.219 149.579)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/600",
+          "codeSyntax": {
+            "WEB": "var(--color-green-600)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#00A63E"
+          },
+          "oklch": "oklch(62.7% 0.194 149.214)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/700",
+          "codeSyntax": {
+            "WEB": "var(--color-green-700)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#008236"
+          },
+          "oklch": "oklch(52.7% 0.154 150.069)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/800",
+          "codeSyntax": {
+            "WEB": "var(--color-green-800)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#016630"
+          },
+          "oklch": "oklch(44.8% 0.119 151.328)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/900",
+          "codeSyntax": {
+            "WEB": "var(--color-green-900)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#0D542B"
+          },
+          "oklch": "oklch(39.3% 0.095 152.535)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/green/950",
+          "codeSyntax": {
+            "WEB": "var(--color-green-950)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#032E15"
+          },
+          "oklch": "oklch(26.6% 0.065 152.934)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/50",
+          "codeSyntax": {
+            "WEB": "var(--color-red-50)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FEF2F2"
+          },
+          "oklch": "oklch(97.1% 0.013 17.38)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/100",
+          "codeSyntax": {
+            "WEB": "var(--color-red-100)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FFE2E2"
+          },
+          "oklch": "oklch(93.6% 0.032 17.717)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/200",
+          "codeSyntax": {
+            "WEB": "var(--color-red-200)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FFC9C9"
+          },
+          "oklch": "oklch(88.5% 0.062 18.334)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/300",
+          "codeSyntax": {
+            "WEB": "var(--color-red-300)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FFA2A2"
+          },
+          "oklch": "oklch(80.8% 0.114 19.571)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/400",
+          "codeSyntax": {
+            "WEB": "var(--color-red-400)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FF6467"
+          },
+          "oklch": "oklch(70.4% 0.191 22.216)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/500",
+          "codeSyntax": {
+            "WEB": "var(--color-red-500)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FB2C36"
+          },
+          "oklch": "oklch(63.7% 0.237 25.331)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/600",
+          "codeSyntax": {
+            "WEB": "var(--color-red-600)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#E7000B"
+          },
+          "oklch": "oklch(57.7% 0.245 27.325)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/700",
+          "codeSyntax": {
+            "WEB": "var(--color-red-700)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#C10007"
+          },
+          "oklch": "oklch(50.5% 0.213 27.518)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/800",
+          "codeSyntax": {
+            "WEB": "var(--color-red-800)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#9F0712"
+          },
+          "oklch": "oklch(44.4% 0.177 26.899)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/900",
+          "codeSyntax": {
+            "WEB": "var(--color-red-900)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#82181A"
+          },
+          "oklch": "oklch(39.6% 0.141 25.723)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/red/950",
+          "codeSyntax": {
+            "WEB": "var(--color-red-950)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#460809"
+          },
+          "oklch": "oklch(25.8% 0.092 26.042)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/50",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-50)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FFFBEB"
+          },
+          "oklch": "oklch(98.7% 0.022 95.277)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/100",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-100)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FEF3C6"
+          },
+          "oklch": "oklch(96.2% 0.059 95.617)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/200",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-200)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FEE685"
+          },
+          "oklch": "oklch(92.4% 0.12 95.746)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/300",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-300)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FFD230"
+          },
+          "oklch": "oklch(87.9% 0.169 91.605)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/400",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-400)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FFB900"
+          },
+          "oklch": "oklch(82.8% 0.189 84.429)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/500",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-500)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#FE9A00"
+          },
+          "oklch": "oklch(76.9% 0.188 70.08)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/600",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-600)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#E17100"
+          },
+          "oklch": "oklch(66.6% 0.179 58.318)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/700",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-700)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#BB4D00"
+          },
+          "oklch": "oklch(55.5% 0.163 48.998)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/800",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-800)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#973C00"
+          },
+          "oklch": "oklch(47.3% 0.137 46.201)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/900",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-900)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#7B3306"
+          },
+          "oklch": "oklch(41.4% 0.112 45.904)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/amber/950",
+          "codeSyntax": {
+            "WEB": "var(--color-amber-950)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#461901"
+          },
+          "oklch": "oklch(27.9% 0.077 45.635)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/50",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-50)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#EFF6FF"
+          },
+          "oklch": "oklch(97% 0.014 254.604)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/100",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-100)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#DBEAFE"
+          },
+          "oklch": "oklch(93.2% 0.032 255.585)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/200",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-200)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#BEDBFF"
+          },
+          "oklch": "oklch(88.2% 0.059 254.128)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/300",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-300)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#8EC5FF"
+          },
+          "oklch": "oklch(80.9% 0.105 251.813)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/400",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-400)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#51A2FF"
+          },
+          "oklch": "oklch(70.7% 0.165 254.624)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/500",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-500)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#2B7FFF"
+          },
+          "oklch": "oklch(62.3% 0.214 259.815)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/600",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-600)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#155DFC"
+          },
+          "oklch": "oklch(54.6% 0.245 262.881)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/700",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-700)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#1447E6"
+          },
+          "oklch": "oklch(48.8% 0.243 264.376)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/800",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-800)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#193CB8"
+          },
+          "oklch": "oklch(42.4% 0.199 265.638)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/900",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-900)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#1C398E"
+          },
+          "oklch": "oklch(37.9% 0.146 265.522)",
+          "hiddenFromPublishing": true
+        },
+        {
+          "name": "color/blue/950",
+          "codeSyntax": {
+            "WEB": "var(--color-blue-950)"
+          },
+          "type": "COLOR",
+          "scopes": [],
+          "values": {
+            "Value": "#162456"
+          },
+          "oklch": "oklch(28.2% 0.091 267.935)",
+          "hiddenFromPublishing": true
+        }
+      ]
+    },
+    {
+      "name": "Semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "variables": [
+        {
+          "name": "color/bg",
+          "codeSyntax": {
+            "WEB": "var(--color-bg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Page background",
+          "values": {
+            "Light": {
+              "alias": "color/gray/50"
+            },
+            "Dark": {
+              "alias": "color/gray/950"
+            }
+          }
+        },
+        {
+          "name": "color/surface",
+          "codeSyntax": {
+            "WEB": "var(--color-surface)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Cards, panels",
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/gray/900"
+            }
+          }
+        },
+        {
+          "name": "color/surface-raised",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-raised)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Popovers, menus, dialogs",
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/gray/800"
+            }
+          }
+        },
+        {
+          "name": "color/surface-sunken",
+          "codeSyntax": {
+            "WEB": "var(--color-surface-sunken)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Wells, skeletons, hover fills",
+          "values": {
+            "Light": {
+              "alias": "color/gray/100"
+            },
+            "Dark": {
+              "alias": "color/gray/800"
+            }
+          }
+        },
+        {
+          "name": "color/fg",
+          "codeSyntax": {
+            "WEB": "var(--color-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Primary text",
+          "values": {
+            "Light": {
+              "alias": "color/gray/900"
+            },
+            "Dark": {
+              "alias": "color/white"
+            }
+          }
+        },
+        {
+          "name": "color/fg-muted",
+          "codeSyntax": {
+            "WEB": "var(--color-fg-muted)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Secondary text",
+          "values": {
+            "Light": {
+              "alias": "color/gray/600"
+            },
+            "Dark": {
+              "alias": "color/gray/400"
+            }
+          }
+        },
+        {
+          "name": "color/fg-subtle",
+          "codeSyntax": {
+            "WEB": "var(--color-fg-subtle)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Placeholder, meta",
+          "values": {
+            "Light": {
+              "alias": "color/gray/500"
+            },
+            "Dark": {
+              "alias": "color/gray/500"
+            }
+          }
+        },
+        {
+          "name": "color/fg-inverse",
+          "codeSyntax": {
+            "WEB": "var(--color-fg-inverse)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Text on inverse surfaces",
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/gray/900"
+            }
+          }
+        },
+        {
+          "name": "color/border",
+          "codeSyntax": {
+            "WEB": "var(--color-border)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "description": "Dividers, card edges",
+          "values": {
+            "Light": {
+              "alias": "color/gray/200"
+            },
+            "Dark": {
+              "alias": "color/gray/800"
+            }
+          }
+        },
+        {
+          "name": "color/border-strong",
+          "codeSyntax": {
+            "WEB": "var(--color-border-strong)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/gray/300"
+            },
+            "Dark": {
+              "alias": "color/gray/700"
+            }
+          }
+        },
+        {
+          "name": "color/border-input",
+          "codeSyntax": {
+            "WEB": "var(--color-border-input)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "description": "Form control edges (≥3:1)",
+          "values": {
+            "Light": {
+              "alias": "color/gray/500"
+            },
+            "Dark": {
+              "alias": "color/gray/500"
+            }
+          }
+        },
+        {
+          "name": "color/primary",
+          "codeSyntax": {
+            "WEB": "var(--color-primary)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/indigo/600"
+            },
+            "Dark": {
+              "alias": "color/indigo/500"
+            }
+          }
+        },
+        {
+          "name": "color/primary-hover",
+          "codeSyntax": {
+            "WEB": "var(--color-primary-hover)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/indigo/700"
+            },
+            "Dark": {
+              "alias": "color/indigo/600"
+            }
+          }
+        },
+        {
+          "name": "color/primary-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-primary-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/white"
+            }
+          }
+        },
+        {
+          "name": "color/accent-subtle",
+          "codeSyntax": {
+            "WEB": "var(--color-accent-subtle)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/indigo/50"
+            },
+            "Dark": {
+              "alias": "color/indigo/950"
+            }
+          }
+        },
+        {
+          "name": "color/accent-subtle-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-accent-subtle-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/indigo/700"
+            },
+            "Dark": {
+              "alias": "color/indigo/300"
+            }
+          }
+        },
+        {
+          "name": "color/success",
+          "codeSyntax": {
+            "WEB": "var(--color-success)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/green/700"
+            },
+            "Dark": {
+              "alias": "color/green/400"
+            }
+          }
+        },
+        {
+          "name": "color/success-hover",
+          "codeSyntax": {
+            "WEB": "var(--color-success-hover)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Hover for solid success buttons",
+          "values": {
+            "Light": {
+              "alias": "color/green/800"
+            },
+            "Dark": {
+              "alias": "color/green/300"
+            }
+          }
+        },
+        {
+          "name": "color/success-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-success-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Text/icons on solid success",
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/gray/950"
+            }
+          }
+        },
+        {
+          "name": "color/success-subtle",
+          "codeSyntax": {
+            "WEB": "var(--color-success-subtle)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/green/100"
+            },
+            "Dark": {
+              "alias": "color/green/950"
+            }
+          }
+        },
+        {
+          "name": "color/success-subtle-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-success-subtle-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/green/800"
+            },
+            "Dark": {
+              "alias": "color/green/300"
+            }
+          }
+        },
+        {
+          "name": "color/warning",
+          "codeSyntax": {
+            "WEB": "var(--color-warning)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/amber/700"
+            },
+            "Dark": {
+              "alias": "color/amber/400"
+            }
+          }
+        },
+        {
+          "name": "color/warning-hover",
+          "codeSyntax": {
+            "WEB": "var(--color-warning-hover)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Hover for solid warning buttons",
+          "values": {
+            "Light": {
+              "alias": "color/amber/800"
+            },
+            "Dark": {
+              "alias": "color/amber/300"
+            }
+          }
+        },
+        {
+          "name": "color/warning-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-warning-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Text/icons on solid warning",
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/gray/950"
+            }
+          }
+        },
+        {
+          "name": "color/warning-subtle",
+          "codeSyntax": {
+            "WEB": "var(--color-warning-subtle)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/amber/100"
+            },
+            "Dark": {
+              "alias": "color/amber/950"
+            }
+          }
+        },
+        {
+          "name": "color/warning-subtle-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-warning-subtle-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/amber/800"
+            },
+            "Dark": {
+              "alias": "color/amber/300"
+            }
+          }
+        },
+        {
+          "name": "color/danger",
+          "codeSyntax": {
+            "WEB": "var(--color-danger)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/red/600"
+            },
+            "Dark": {
+              "alias": "color/red/500"
+            }
+          }
+        },
+        {
+          "name": "color/danger-hover",
+          "codeSyntax": {
+            "WEB": "var(--color-danger-hover)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/red/700"
+            },
+            "Dark": {
+              "alias": "color/red/400"
+            }
+          }
+        },
+        {
+          "name": "color/danger-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-danger-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/gray/950"
+            }
+          }
+        },
+        {
+          "name": "color/danger-subtle",
+          "codeSyntax": {
+            "WEB": "var(--color-danger-subtle)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/red/100"
+            },
+            "Dark": {
+              "alias": "color/red/950"
+            }
+          }
+        },
+        {
+          "name": "color/danger-subtle-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-danger-subtle-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/red/800"
+            },
+            "Dark": {
+              "alias": "color/red/300"
+            }
+          }
+        },
+        {
+          "name": "color/info",
+          "codeSyntax": {
+            "WEB": "var(--color-info)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/blue/700"
+            },
+            "Dark": {
+              "alias": "color/blue/400"
+            }
+          }
+        },
+        {
+          "name": "color/info-hover",
+          "codeSyntax": {
+            "WEB": "var(--color-info-hover)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Hover for solid info buttons",
+          "values": {
+            "Light": {
+              "alias": "color/blue/800"
+            },
+            "Dark": {
+              "alias": "color/blue/300"
+            }
+          }
+        },
+        {
+          "name": "color/info-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-info-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Text/icons on solid info",
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/gray/950"
+            }
+          }
+        },
+        {
+          "name": "color/info-subtle",
+          "codeSyntax": {
+            "WEB": "var(--color-info-subtle)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/blue/100"
+            },
+            "Dark": {
+              "alias": "color/blue/950"
+            }
+          }
+        },
+        {
+          "name": "color/info-subtle-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-info-subtle-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "values": {
+            "Light": {
+              "alias": "color/blue/800"
+            },
+            "Dark": {
+              "alias": "color/blue/300"
+            }
+          }
+        },
+        {
+          "name": "color/ring",
+          "codeSyntax": {
+            "WEB": "var(--color-ring)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "description": "Focus ring",
+          "values": {
+            "Light": {
+              "alias": "color/indigo/500"
+            },
+            "Dark": {
+              "alias": "color/indigo/400"
+            }
+          }
+        },
+        {
+          "name": "color/ring-subtle",
+          "codeSyntax": {
+            "WEB": "var(--color-ring-subtle)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "description": "Focus halo around text fields: the ring color at 40% (outline-ring-subtle)",
+          "values": {
+            "Light": {
+              "value": "#615FFF66",
+              "ref": "{color.indigo.500}",
+              "alpha": 0.4
+            },
+            "Dark": {
+              "value": "#7C86FF66",
+              "ref": "{color.indigo.400}",
+              "alpha": 0.4
+            }
+          }
+        },
+        {
+          "name": "color/overlay",
+          "codeSyntax": {
+            "WEB": "var(--color-overlay)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Modal backdrop — use with opacity, e.g. bg-overlay/60",
+          "values": {
+            "Light": {
+              "alias": "color/black"
+            },
+            "Dark": {
+              "alias": "color/black"
+            }
+          }
+        },
+        {
+          "name": "color/media",
+          "codeSyntax": {
+            "WEB": "var(--color-media)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Video and image letterbox (VideoPlayer). Same in both modes.",
+          "values": {
+            "Light": {
+              "alias": "color/black"
+            },
+            "Dark": {
+              "alias": "color/black"
+            }
+          }
+        },
+        {
+          "name": "color/media-fg",
+          "codeSyntax": {
+            "WEB": "var(--color-media-fg)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Text and icons on media, e.g. player controls",
+          "values": {
+            "Light": {
+              "alias": "color/white"
+            },
+            "Dark": {
+              "alias": "color/white"
+            }
+          }
+        },
+        {
+          "name": "color/media-muted",
+          "codeSyntax": {
+            "WEB": "var(--color-media-muted)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Secondary text on media (time, captions meta)",
+          "values": {
+            "Light": {
+              "alias": "color/gray/300"
+            },
+            "Dark": {
+              "alias": "color/gray/300"
+            }
+          }
+        },
+        {
+          "name": "color/media-track",
+          "codeSyntax": {
+            "WEB": "var(--color-media-track)"
+          },
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "description": "Unfilled seek/volume track on media: white at 30%",
+          "values": {
+            "Light": {
+              "value": "#FFFFFF4D",
+              "ref": "{color.white}",
+              "alpha": 0.3
+            },
+            "Dark": {
+              "value": "#FFFFFF4D",
+              "ref": "{color.white}",
+              "alpha": 0.3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Radius",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "radius/sm",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-sm)"
+          },
+          "values": {
+            "Value": 4
+          }
+        },
+        {
+          "name": "radius/md",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-md)"
+          },
+          "values": {
+            "Value": 8
+          }
+        },
+        {
+          "name": "radius/lg",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-lg)"
+          },
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "radius/xl",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-xl)"
+          },
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "radius/2xl",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-2xl)"
+          },
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "radius/full",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--radius-full)"
+          },
+          "values": {
+            "Value": 9999
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spacing",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "spacing/0",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 0)"
+          },
+          "values": {
+            "Value": 0
+          }
+        },
+        {
+          "name": "spacing/px",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "1px"
+          },
+          "values": {
+            "Value": 1
+          }
+        },
+        {
+          "name": "spacing/0_5",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 0.5)"
+          },
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "spacing/1",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 1)"
+          },
+          "values": {
+            "Value": 4
+          }
+        },
+        {
+          "name": "spacing/1_5",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 1.5)"
+          },
+          "values": {
+            "Value": 6
+          }
+        },
+        {
+          "name": "spacing/2",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 2)"
+          },
+          "values": {
+            "Value": 8
+          }
+        },
+        {
+          "name": "spacing/2_5",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 2.5)"
+          },
+          "values": {
+            "Value": 10
+          }
+        },
+        {
+          "name": "spacing/3",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 3)"
+          },
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "spacing/3_5",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 3.5)"
+          },
+          "values": {
+            "Value": 14
+          }
+        },
+        {
+          "name": "spacing/4",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 4)"
+          },
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "spacing/5",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 5)"
+          },
+          "values": {
+            "Value": 20
+          }
+        },
+        {
+          "name": "spacing/6",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 6)"
+          },
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "spacing/7",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 7)"
+          },
+          "values": {
+            "Value": 28
+          }
+        },
+        {
+          "name": "spacing/8",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 8)"
+          },
+          "values": {
+            "Value": 32
+          }
+        },
+        {
+          "name": "spacing/9",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 9)"
+          },
+          "values": {
+            "Value": 36
+          }
+        },
+        {
+          "name": "spacing/10",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 10)"
+          },
+          "values": {
+            "Value": 40
+          }
+        },
+        {
+          "name": "spacing/11",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 11)"
+          },
+          "values": {
+            "Value": 44
+          }
+        },
+        {
+          "name": "spacing/12",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 12)"
+          },
+          "values": {
+            "Value": 48
+          }
+        },
+        {
+          "name": "spacing/14",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 14)"
+          },
+          "values": {
+            "Value": 56
+          }
+        },
+        {
+          "name": "spacing/16",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 16)"
+          },
+          "values": {
+            "Value": 64
+          }
+        },
+        {
+          "name": "spacing/20",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 20)"
+          },
+          "values": {
+            "Value": 80
+          }
+        },
+        {
+          "name": "spacing/24",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 24)"
+          },
+          "values": {
+            "Value": 96
+          }
+        },
+        {
+          "name": "spacing/28",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 28)"
+          },
+          "values": {
+            "Value": 112
+          }
+        },
+        {
+          "name": "spacing/32",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 32)"
+          },
+          "values": {
+            "Value": 128
+          }
+        },
+        {
+          "name": "spacing/36",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 36)"
+          },
+          "values": {
+            "Value": 144
+          }
+        },
+        {
+          "name": "spacing/40",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 40)"
+          },
+          "values": {
+            "Value": 160
+          }
+        },
+        {
+          "name": "spacing/44",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 44)"
+          },
+          "values": {
+            "Value": 176
+          }
+        },
+        {
+          "name": "spacing/48",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 48)"
+          },
+          "values": {
+            "Value": 192
+          }
+        },
+        {
+          "name": "spacing/56",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 56)"
+          },
+          "values": {
+            "Value": 224
+          }
+        },
+        {
+          "name": "spacing/64",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 64)"
+          },
+          "values": {
+            "Value": 256
+          }
+        },
+        {
+          "name": "spacing/72",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 72)"
+          },
+          "values": {
+            "Value": 288
+          }
+        },
+        {
+          "name": "spacing/80",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 80)"
+          },
+          "values": {
+            "Value": 320
+          }
+        },
+        {
+          "name": "spacing/96",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP",
+            "WIDTH_HEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "calc(var(--spacing) * 96)"
+          },
+          "values": {
+            "Value": 384
+          }
+        }
+      ]
+    },
+    {
+      "name": "Typography",
+      "modes": [
+        "Value"
+      ],
+      "variables": [
+        {
+          "name": "text/xs",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-xs)"
+          },
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "text/sm",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-sm)"
+          },
+          "values": {
+            "Value": 14
+          }
+        },
+        {
+          "name": "text/base",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-base)"
+          },
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "text/lg",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-lg)"
+          },
+          "values": {
+            "Value": 18
+          }
+        },
+        {
+          "name": "text/xl",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-xl)"
+          },
+          "values": {
+            "Value": 20
+          }
+        },
+        {
+          "name": "text/2xl",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-2xl)"
+          },
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "text/3xl",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-3xl)"
+          },
+          "values": {
+            "Value": 30
+          }
+        },
+        {
+          "name": "text/4xl",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-4xl)"
+          },
+          "values": {
+            "Value": 36
+          }
+        },
+        {
+          "name": "text/5xl",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--text-5xl)"
+          },
+          "values": {
+            "Value": 48
+          }
+        },
+        {
+          "name": "font-weight/normal",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--font-weight-normal)"
+          },
+          "values": {
+            "Value": 400
+          }
+        },
+        {
+          "name": "font-weight/medium",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--font-weight-medium)"
+          },
+          "values": {
+            "Value": 500
+          }
+        },
+        {
+          "name": "font-weight/semibold",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--font-weight-semibold)"
+          },
+          "values": {
+            "Value": 600
+          }
+        },
+        {
+          "name": "font-weight/bold",
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_WEIGHT"
+          ],
+          "codeSyntax": {
+            "WEB": "var(--font-weight-bold)"
+          },
+          "values": {
+            "Value": 700
+          }
+        }
+      ]
+    }
+  ],
+  "textStyles": [
+    {
+      "name": "type/display-lg",
+      "fontFamily": "Space Grotesk",
+      "fontSize": 48,
+      "lineHeight": 56,
+      "fontWeight": 700,
+      "letterSpacing": -0.96
+    },
+    {
+      "name": "type/display-md",
+      "fontFamily": "Space Grotesk",
+      "fontSize": 36,
+      "lineHeight": 44,
+      "fontWeight": 700,
+      "letterSpacing": -0.54
+    },
+    {
+      "name": "type/heading-lg",
+      "fontFamily": "Space Grotesk",
+      "fontSize": 24,
+      "lineHeight": 32,
+      "fontWeight": 500,
+      "letterSpacing": -0.24
+    },
+    {
+      "name": "type/heading-md",
+      "fontFamily": "Space Grotesk",
+      "fontSize": 20,
+      "lineHeight": 28,
+      "fontWeight": 500,
+      "letterSpacing": 0
+    },
+    {
+      "name": "type/heading-sm",
+      "fontFamily": "Inter",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "fontWeight": 600,
+      "letterSpacing": 0
+    },
+    {
+      "name": "type/body-lg",
+      "fontFamily": "Inter",
+      "fontSize": 18,
+      "lineHeight": 28,
+      "fontWeight": 400,
+      "letterSpacing": 0
+    },
+    {
+      "name": "type/body-md",
+      "fontFamily": "Inter",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "fontWeight": 400,
+      "letterSpacing": 0
+    },
+    {
+      "name": "type/body-sm",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "fontWeight": 400,
+      "letterSpacing": 0
+    },
+    {
+      "name": "type/label",
+      "fontFamily": "Inter",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "fontWeight": 500,
+      "letterSpacing": 0
+    },
+    {
+      "name": "type/caption",
+      "fontFamily": "Inter",
+      "fontSize": 12,
+      "lineHeight": 16,
+      "fontWeight": 500,
+      "letterSpacing": 0.24
+    },
+    {
+      "name": "type/code",
+      "fontFamily": "JetBrains Mono",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "fontWeight": 400,
+      "letterSpacing": 0
+    }
+  ],
+  "effectStyles": [
+    {
+      "name": "shadow/sm",
+      "css": "0 1px 2px 0 rgb(11 15 26 / 0.06)",
+      "layers": [
+        {
+          "x": 0,
+          "y": 1,
+          "blur": 2,
+          "spread": 0,
+          "color": {
+            "r": 0.043137254901960784,
+            "g": 0.058823529411764705,
+            "b": 0.10196078431372549,
+            "a": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "name": "shadow/md",
+      "css": "0 4px 12px -2px rgb(11 15 26 / 0.10), 0 2px 4px -2px rgb(11 15 26 / 0.06)",
+      "layers": [
+        {
+          "x": 0,
+          "y": 4,
+          "blur": 12,
+          "spread": -2,
+          "color": {
+            "r": 0.043137254901960784,
+            "g": 0.058823529411764705,
+            "b": 0.10196078431372549,
+            "a": 0.1
+          }
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "blur": 4,
+          "spread": -2,
+          "color": {
+            "r": 0.043137254901960784,
+            "g": 0.058823529411764705,
+            "b": 0.10196078431372549,
+            "a": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "name": "shadow/lg",
+      "css": "0 16px 32px -8px rgb(11 15 26 / 0.18), 0 4px 8px -4px rgb(11 15 26 / 0.08)",
+      "layers": [
+        {
+          "x": 0,
+          "y": 16,
+          "blur": 32,
+          "spread": -8,
+          "color": {
+            "r": 0.043137254901960784,
+            "g": 0.058823529411764705,
+            "b": 0.10196078431372549,
+            "a": 0.18
+          }
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "blur": 8,
+          "spread": -4,
+          "color": {
+            "r": 0.043137254901960784,
+            "g": 0.058823529411764705,
+            "b": 0.10196078431372549,
+            "a": 0.08
+          }
+        }
+      ]
+    }
+  ]
+}

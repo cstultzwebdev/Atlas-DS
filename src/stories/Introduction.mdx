@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Atlas Design System
+
+A token-driven component library for the Atlas app, built on the Tailwind CSS v4 default palette (gray + indigo).
+
+## How it's built
+
+```
+Figma variables  ──►  tokens/*.json (DTCG)  ──►  scripts/build-tokens.mjs  ──►  Tailwind v4 @theme
+                                                         │
+                                                         ├─► contrast gate (WCAG AA, both modes)
+                                                         └─► figma/variables.json (sync back)
+```
+
+- **One source of truth.** Colors, type, radius and shadow live in `tokens/`. Figma and code are both generated from it.
+- **Semantic, not raw.** Components use roles like `bg-surface`, `text-fg-muted`, `bg-primary`, never palette values. Dark mode is a different set of values for the same roles.
+- **Accessible by default.** Every story runs axe checks in CI, and the token build fails if a color pair drops below WCAG AA.
+- **Every state is designed.** Feature stories use MSW to show loading, empty, error and success without a backend.
+
+## Sections
+
+- **Foundations**: colors, typography and radius, rendered from the generated tokens
+- **UI**: primitives (Button, Badge, Card, Input, …)
+- **Features**: real feature components against a mocked API
+
+Use the toolbar's theme switch to view any story in light or dark mode.

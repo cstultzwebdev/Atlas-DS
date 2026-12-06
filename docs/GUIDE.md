@@ -1,0 +1,140 @@
+<!-- GENERATED from figma/guide.json by `npm run guide`. Edit the JSON, not this file. -->
+
+# How to use Atlas
+
+*A plain-language guide to this Figma file and how it connects to the code. Updated as the project changes. Check the changelog at the bottom.*
+
+**Last updated:** Dec 6, 2026
+
+## 1. What’s in this file
+
+| Where | What you’ll find |
+| --- | --- |
+| Cover page | The cover artboard and this guide. |
+| Foundations page | Every color role in light and dark, the Tailwind palette, text styles, radius and shadows. |
+| Components → Review | Every component in light and dark. Start here to see the whole system at a glance. |
+| Use cases page | Landing, About, Contact and Dashboard pages built only from our components and tokens, plus shared Patterns (header, footer, sidebar, stat tile). |
+| Playground page | One instance of every real component, in a Light section and a Dark section. One click selects the component; test properties here. |
+| Components → sections | Icons · Actions · Display · Forms · Navigation · Overlays & feedback. 36 component sets + 12 single components. |
+
+## 2. Names match Tailwind
+
+Take any variable or style name, replace “/” with “-”, and you have the Tailwind name. Nothing to translate.
+
+| In Figma | In code |
+| --- | --- |
+| color/surface-raised | bg-surface-raised (var(--color-surface-raised)) |
+| spacing/4 · spacing/0_5 | p-4 · p-0.5 (Figma doesn’t allow “.” in names) |
+| radius/lg · shadow/md | rounded-lg · shadow-md |
+| type/body-sm | type-body-sm |
+| variant · size=sm\|md\|lg · tone | The same props on the React component |
+
+## 3. Using components
+
+- Drag components from the Assets panel. Props in the right panel are the same as the React props.
+- Layer names are Base UI part names (Select.Trigger, Select.Item, Checkbox.Indicator…). Developers see the same words in code.
+- Property names are the React prop names: disabled, error, indeterminate, side, tone, hint. Interaction-only looks (hover, focused, highlighted, dragging) live in state, named after the attribute Base UI sets, so state=highlighted is data-highlighted: in Tailwind.
+- Swap icons with the icon property. Never detach an instance to change one.
+- Disabled = set the instance’s opacity to 50%.
+- The default variant matches the code default (for example, Button size md). The one inversion: Figma’s showLabel is hideLabel in code.
+- Every combination of property values exists, so you can change any property in any order. Where two states can’t happen together (dragging + disabled), the disabled look wins.
+- To try a component, use the Playground page: everything there is an instance, so you can change any property safely. Don’t test inside the component sets on the Components page: changing a main component’s values renames that variant, and Figma warns “The properties and values of this variant are conflicting” if another variant already has those values.
+
+## 4. Light and dark
+
+Colors come from the Semantic collection, which has two modes: Light and Dark. Both point at the Tailwind gray and indigo palettes, so light and dark always match the code.
+
+- Every color in every component is a Semantic token (an audit found zero hard-coded colors), so switching the mode recolors everything correctly.
+- To see dark, select a frame or an instance and set Semantic to Dark in the right panel (Appearance). Everything inside follows.
+- Components don’t have a light/dark property. They take the mode of the frame they sit in, just like the .dark class in code.
+- The Review section has a Light sheet and a Dark sheet with every component; the Dark sheet is just the Light rows in a frame set to Dark.
+
+## 5. Changing a color, size or text style
+
+The repo’s tokens are the source of truth. Both directions are free, with no premium plugins.
+
+#### Code → Figma
+
+1. Edit tokens/*.json and run npm run tokens. It also checks every color pair for WCAG contrast.
+2. In the Figma desktop app: Plugins → Development → Atlas Tokens (first time: Import plugin from manifest → figma/plugin/manifest.json).
+3. Choose figma/variables.json → Preview changes → Apply to Figma.
+
+#### Figma → code
+
+1. Change the variable or style in Figma.
+2. Atlas Tokens → Export JSON → save as figma/variables.figma.json.
+3. Run npm run tokens:pull (preview), then npm run tokens:pull -- --write, then npm run tokens.
+
+> **Never hard-code colors**: Use a role (surface, fg-muted, primary…). If nothing fits, add a new role to tokens/semantic.*.json instead of picking a raw palette color.
+
+## 6. Adding a new component
+
+1. Design it in the right section, using variables for every color, spacing and radius value.
+2. Name the layers after Base UI parts if it’s interactive, and name states after Base UI’s attributes (highlighted, open…).
+3. Add a description: what it’s for, the React usage, and the key Tailwind classes.
+4. Put an instance in both Review sheets.
+5. The Playground updates itself: Claude rebuilds it after every new component (or click Rebuild Playground in the Atlas Tokens plugin). Check your component there in Light and Dark.
+6. Copy the component’s link, then in Claude Code run /new-component <Name> <figma link>.
+
+```
+/new-component Tooltip https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf?node-id=11-222
+```
+
+## 7. Cover art and motion
+
+- The background is the Atlas Swirl shader (layer: Motion / Swirl background). Select it and open the fill to adjust Speed, Swirl, Intensity, Scale, Grain and colors.
+- The statue (Art / Farnese Atlas) uses Luminosity blend plus a gradient mask (Mask / fade) so it dissolves into the motion. Change the photo’s opacity to make it stronger or quieter.
+- Keep the photo credit (bottom-right). The photo is CC BY-SA 4.0 by Lalupa via Wikimedia Commons.
+
+## 8. Keeping this guide up to date
+
+1. Edit figma/guide.json in the repo (Claude does this as part of each change) and add a changelog line.
+2. Run npm run guide to refresh docs/GUIDE.md.
+3. In Figma: Atlas Tokens → Update guide → pick figma/guide.json. The guide frame on the Cover page is rebuilt in place.
+
+## 9. Plan limits (and workarounds)
+
+The file is on a Pro plan, so Light/Dark are real variable modes. A few limits remain:
+
+| Limit | What we do instead |
+| --- | --- |
+| No “.” in variable names | Half steps are spacing/0_5 |
+| Code Connect publishing (Organization+) | Mappings ready in the repo (*.figma.tsx); Storybook shows Figma frames meanwhile |
+| Variables REST API (Enterprise) | Own free plugin + npm run tokens:pull |
+| Back on Starter? | FIGMA_MODES=false npm run tokens ships Dark as its own collection |
+
+## 10. Where things live in the repo
+
+| Path | What |
+| --- | --- |
+| tokens/ | Source of truth for colors, type, radius, shadow |
+| src/components/ui/ | Components (Base UI + our classes), stories, tests |
+| figma/plugin/ | Atlas Tokens: free sync plugin (tokens + guide) |
+| figma/scripts/ | build-playground.js: rebuilds the Playground from the Components page |
+| figma/guide.json | This guide's content |
+| docs/COMPONENT-SPECS.md | Every component → its Tailwind classes and node IDs |
+| docs/CASE-STUDY-NOTES.md | Running log of decisions for the portfolio write-up |
+| docs/TOOLS.md | Every tool used, with docs links |
+
+## 11. Changelog
+
+- Dec 6, 2026: Ask Atlas chatbot kit (Chat panel, Chat.Message, Chat.Typing, Chat.Composer, ChatLauncher) and a VideoPlayer with chapters, speed control and captions. New media color roles (media, media-fg, media-muted, media-track) keep the player dark in both modes. A new Technique use-case page combines the player, chapters and a docked chat.
+- Dec 4, 2026: Eleven framework-parity components (patterns from Bootstrap, PrimeNG and Material, named the Tailwind way): Table, List, Chip, Rating, ProgressCircle, FileUpload, Calendar, Breadcrumb, Pagination, Stepper and Alert, plus 7 icons. Each is in Figma, in code with stories and Code Connect, in the Playground and Review sheets, and used on the Dashboard, Contact and About pages.
+- Dec 3, 2026: New Use cases page: Landing, About, Contact and Dashboard built from library instances and tokens, with shared Site/Header, Site/Footer, App/Sidebar and App/Stat patterns. Card now keeps its bottom padding when content and footer are hidden.
+- Dec 3, 2026: The Playground now rebuilds itself from the Components page (figma/scripts/build-playground.js, also a Rebuild Playground button in the Atlas Tokens plugin). New components are added automatically.
+- Dec 3, 2026: New Playground page: one instance of all 48 components in Light and Dark sections, placed directly (no wrapper frames) so one click selects the real component.
+- Nov 24, 2026: Button and IconButton gained variant=success · warning · info (warning is the caution color). New tokens success/warning/info-hover and -fg, contrast-checked in light and dark.
+- Nov 24, 2026: Dark mode is fully token-driven: new ring-subtle role (focus halo, 40% alpha) replaced the last hard-coded color; all 17 newer components added to both Review sheets.
+- Nov 24, 2026: Removed the mode=light|dark variants (dark preview = set the frame’s Semantic mode). Every set re-verified: no duplicates, no missing combinations, 955 property switches on instances with no conflicts.
+- Nov 24, 2026: Completed every variant matrix (no missing property combinations), so switching any property or mode never lands on a variant that doesn’t exist. Disabled wins over focus/dragging; checked+indeterminate shows indeterminate.
+- Nov 24, 2026: 17 more Base UI components (Avatar, Separator, Meter, Collapsible, Scroll Area, Number Field, Fieldset, Checkbox Group, Combobox, Autocomplete, OTP Field, Toolbar, Menubar, Navigation Menu, Drawer, Preview Card, Context Menu).
+- Nov 24, 2026: Every component set has mode=light|dark; Semantic now has real Light/Dark variable modes (file moved to Pro).
+- Nov 24, 2026: Fixed conflicting properties: names and values now match the React props; restored 318 property bindings lost on cloned variants.
+- Nov 24, 2026: Living how-to guide added (repo-driven; rebuilt in Figma by the Atlas Tokens plugin).
+- Nov 24, 2026: Cover motion: Atlas Swirl shader background + Farnese Atlas art with gradient mask.
+- Nov 24, 2026: Free token sync: Atlas Tokens plugin (push / preview / export) + npm run tokens:pull.
+- Nov 24, 2026: Added Slider, Radio Group, Accordion, Menu, Popover; all interactive components follow Base UI anatomy.
+- Nov 24, 2026: Retheme to Tailwind v4 gray + indigo; new overlay role.
+- Nov 24, 2026: Tailwind naming, spacing and type scales, 19 components, light/dark review sheets.
+- Nov 24, 2026: File created: variables, text and effect styles, Button and Badge.
+

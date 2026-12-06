@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      storybook:
+        patterns: ['storybook', '@storybook/*', 'eslint-plugin-storybook']
+      testing:
+        patterns: ['vitest', '@vitest/*', '@testing-library/*', 'playwright', '@playwright/*']
+      lint:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', 'eslint-plugin-*', 'prettier*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
