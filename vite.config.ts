@@ -26,6 +26,8 @@ export default defineConfig({
         'src/**/*.stories.tsx',
         // Code Connect templates run inside Figma, never in the app.
         'src/**/*.figma.ts',
+        // Barrel files only re-export; they hold no logic to test.
+        'src/**/index.ts',
         'src/mocks/**',
         'src/main.tsx',
       ],
