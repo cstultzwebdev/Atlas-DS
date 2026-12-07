@@ -11,13 +11,30 @@ import {
   VideoPlayer,
 } from '@/components/ui';
 import {
+  AccessibilityIcon,
+  ClockIcon,
+  ContrastIcon,
+  EyeIcon,
+  GaugeIcon,
+  LayersIcon,
+  MoonIcon,
+  PackageIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  TypeIcon,
+  UserIcon,
+} from '@/components/ui/icons';
+import {
   aiWorkflow,
   decisions,
   hero,
   links,
   meta,
+  type MetaIcon,
+  type OverrideIcon,
   nextSteps,
   problem,
+  type ResultIcon,
   results,
 } from '@/features/case-study/content';
 import { PipelineDiagram } from '@/features/case-study/PipelineDiagram';
@@ -56,6 +73,28 @@ const SCREENS = [
   },
 ];
 
+/** One icon per override, matching what each one is about. */
+const OVERRIDE_ICONS = {
+  contrast: ContrastIcon,
+  type: TypeIcon,
+  eye: EyeIcon,
+  moon: MoonIcon,
+} satisfies Record<OverrideIcon, unknown>;
+
+const META_ICONS = {
+  role: UserIcon,
+  timeline: ClockIcon,
+  stack: LayersIcon,
+  ai: SparklesIcon,
+} satisfies Record<MetaIcon, unknown>;
+
+const RESULT_ICONS = {
+  a11y: AccessibilityIcon,
+  performance: GaugeIcon,
+  bundle: PackageIcon,
+  coverage: ShieldCheckIcon,
+} satisfies Record<ResultIcon, unknown>;
+
 function isDirectVideo(url: string) {
   return /\.(mp4|webm)(\?|$)/i.test(url);
 }
@@ -71,13 +110,24 @@ export default function CaseStudyPage() {
         <h1 className="type-display-lg text-balance">{hero.title}</h1>
         <p className="type-body-lg text-pretty text-fg-muted">{hero.summary}</p>
 
-        <dl className="grid gap-4 rounded-lg border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
-          {meta.map((m) => (
-            <div key={m.label} className="flex flex-col gap-1">
-              <dt className="type-caption text-fg-subtle uppercase">{m.label}</dt>
-              <dd className="type-body-sm">{m.value}</dd>
-            </div>
-          ))}
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {meta.map((m) => {
+            const Icon = META_ICONS[m.icon];
+            return (
+              <div
+                key={m.label}
+                className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5"
+              >
+                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
+                  <Icon className="size-5" />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <dt className="type-caption text-fg-muted uppercase">{m.label}</dt>
+                  <dd className="type-body-sm text-pretty">{m.value}</dd>
+                </div>
+              </div>
+            );
+          })}
         </dl>
 
         <div className="flex flex-wrap gap-3">
@@ -109,12 +159,15 @@ export default function CaseStudyPage() {
       </header>
 
       {/* ── Walkthrough video ────────────────────────────── */}
-      <Section eyebrow="2-minute tour" title="Watch it come together">
+      <Section eyebrow="Animated walkthrough · 1:43" title="Watch it come together">
         {links.video ? (
           isDirectVideo(links.video) ? (
             <VideoPlayer
               src={links.video}
-              title="Atlas walkthrough"
+              poster={links.videoPoster ?? undefined}
+              title="One token: Figma → code → Storybook"
+              subtitle="Animated walkthrough · UI recreated, values from the real build"
+              chapters={links.videoChapters}
               captions={links.videoCaptions ? { src: links.videoCaptions } : undefined}
             />
           ) : (
@@ -137,11 +190,13 @@ export default function CaseStudyPage() {
 
       {/* ── Problem ──────────────────────────────────────── */}
       <Section eyebrow="01" title={problem.heading}>
-        <div className="flex flex-col gap-4 type-body-lg text-fg-muted">
-          {problem.body.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
+        <Card>
+          <CardContent className="flex flex-col gap-4 type-body-lg text-pretty text-fg-muted">
+            {problem.body.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </CardContent>
+        </Card>
       </Section>
 
       {/* ── Approach ─────────────────────────────────────── */}
@@ -179,27 +234,29 @@ export default function CaseStudyPage() {
             </div>
           ))}
         </dl>
-        <p className="type-body-sm text-fg-subtle">
+        <p className="type-body-sm text-fg-muted">
           These numbers are read from the generated token file at build time, not typed by hand.
         </p>
       </Section>
 
       {/* ── Figma ────────────────────────────────────────── */}
       <Section eyebrow="04" title="Figma and code stay in lockstep">
-        <p className="type-body-lg text-fg-muted">
-          Figma variables carry the same names and CSS code syntax as the code, text styles match
-          the <code className="type-code">type-*</code> utilities, and Code Connect maps component
-          props so Dev Mode shows the real React snippet.
-        </p>
-        <div className="overflow-hidden rounded-lg border border-border bg-surface">
+        <Card className="overflow-hidden">
+          <CardContent>
+            <p className="type-body-lg text-pretty text-fg-muted">
+              Figma variables carry the same names and CSS code syntax as the code, text styles
+              match the <code className="type-code">type-*</code> utilities, and Code Connect maps
+              component props so Dev Mode shows the real React snippet.
+            </p>
+          </CardContent>
           <iframe
             src={links.figmaEmbed}
             title="Atlas components in Figma, light and dark review sheet"
             loading="lazy"
             allowFullScreen
-            className="aspect-[16/10] w-full"
+            className="aspect-[16/10] w-full border-t border-border"
           />
-        </div>
+        </Card>
       </Section>
 
       {/* ── Screens ──────────────────────────────────────── */}
@@ -224,50 +281,59 @@ export default function CaseStudyPage() {
 
       {/* ── AI workflow ──────────────────────────────────── */}
       <Section eyebrow="06" title="How I used AI, and where I overrode it">
-        <p className="type-body-lg text-fg-muted">{aiWorkflow.intro}</p>
-
-        <div className="overflow-x-auto rounded-lg border border-border bg-surface">
-          <table className="w-full text-left type-body-sm">
-            <caption className="sr-only">Guardrails around AI-generated work</caption>
-            <thead className="bg-surface-sunken text-fg-muted">
-              <tr>
-                <th scope="col" className="px-4 py-3 type-label">
-                  Guardrail
-                </th>
-                <th scope="col" className="px-4 py-3 type-label">
-                  What it catches
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {aiWorkflow.guardrails.map((g) => (
-                <tr key={g.name} className="border-t border-border">
-                  <th scope="row" className="px-4 py-3 font-medium whitespace-nowrap">
-                    {g.name}
+        <Card className="overflow-hidden">
+          <CardContent>
+            <p className="type-body-lg text-pretty text-fg-muted">{aiWorkflow.intro}</p>
+          </CardContent>
+          <div className="overflow-x-auto border-t border-border">
+            <table className="w-full text-left type-body-sm">
+              <caption className="sr-only">Guardrails around AI-generated work</caption>
+              <thead className="bg-surface-sunken text-fg-muted">
+                <tr>
+                  <th scope="col" className="px-4 py-3 type-label">
+                    Guardrail
                   </th>
-                  <td className="px-4 py-3 text-fg-muted">{g.catches}</td>
+                  <th scope="col" className="px-4 py-3 type-label">
+                    What it catches
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {aiWorkflow.guardrails.map((g) => (
+                  <tr key={g.name} className="border-t border-border">
+                    <th scope="row" className="px-4 py-3 font-medium whitespace-nowrap">
+                      {g.name}
+                    </th>
+                    <td className="px-4 py-3 text-fg-muted">{g.catches}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
 
         <ol className="flex flex-col gap-4">
-          {aiWorkflow.overrides.map((o, i) => (
-            <li key={o.title}>
-              <Card>
-                <CardContent className="flex gap-4">
-                  <Badge tone="accent" className="h-fit">
-                    Override {i + 1}
-                  </Badge>
-                  <div className="flex flex-col gap-1">
-                    <h3 className="type-heading-sm">{o.title}</h3>
-                    <p className="type-body-sm text-fg-muted">{o.body}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </li>
-          ))}
+          {aiWorkflow.overrides.map((o, i) => {
+            const Icon = OVERRIDE_ICONS[o.icon];
+            return (
+              <li key={o.title}>
+                <Card>
+                  <CardContent className="flex gap-4">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
+                      <Icon className="size-5" />
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      <Badge tone="accent" className="self-start">
+                        Override {i + 1}
+                      </Badge>
+                      <h3 className="mt-1 type-heading-sm">{o.title}</h3>
+                      <p className="type-body-sm text-fg-muted">{o.body}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </li>
+            );
+          })}
         </ol>
       </Section>
 
@@ -279,27 +345,39 @@ export default function CaseStudyPage() {
       {/* ── Results ──────────────────────────────────────── */}
       <Section eyebrow="08" title="Results">
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {results.map((r) => (
-            <div
-              key={r.label}
-              className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5"
-            >
-              <dt className="type-caption text-fg-muted">{r.label}</dt>
-              <dd className={r.value ? 'type-display-md' : 'type-body-sm text-fg-subtle'}>
-                {r.value ?? 'Add after first deploy'}
-              </dd>
-            </div>
-          ))}
+          {results.map((r) => {
+            const Icon = RESULT_ICONS[r.icon];
+            return (
+              <div
+                key={r.label}
+                className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5"
+              >
+                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
+                  <Icon className="size-5" />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <dt className="type-caption text-fg-muted">{r.label}</dt>
+                  <dd className={r.value ? 'type-display-md' : 'type-body-sm text-fg-muted'}>
+                    {r.value ?? 'Add after first deploy'}
+                  </dd>
+                </div>
+              </div>
+            );
+          })}
         </dl>
       </Section>
 
       {/* ── Next ─────────────────────────────────────────── */}
       <Section eyebrow="09" title="What’s next">
-        <ul className="flex list-disc flex-col gap-2 pl-5 type-body-md text-fg-muted marker:text-primary">
-          {nextSteps.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
+        <Card>
+          <CardContent>
+            <ul className="flex list-disc flex-col gap-2 pl-5 type-body-md text-fg-muted marker:text-primary">
+              {nextSteps.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
       </Section>
     </article>
   );

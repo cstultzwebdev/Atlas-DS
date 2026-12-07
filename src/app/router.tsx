@@ -9,7 +9,10 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     errorElement: <RouteError />,
     children: [
-      { index: true, lazy: () => import('@/pages/HomePage').then((m) => ({ Component: m.default })) },
+      {
+        index: true,
+        lazy: () => import('@/pages/HomePage').then((m) => ({ Component: m.default })),
+      },
       {
         path: 'explore',
         lazy: () => import('@/pages/ExplorePage').then((m) => ({ Component: m.default })),
@@ -25,6 +28,10 @@ export const router = createBrowserRouter([
       {
         path: 'train',
         lazy: () => import('@/pages/TrainPage').then((m) => ({ Component: m.default })),
+      },
+      {
+        path: 'insights',
+        lazy: () => import('@/pages/InsightsPage').then((m) => ({ Component: m.default })),
       },
       {
         path: 'case-study',

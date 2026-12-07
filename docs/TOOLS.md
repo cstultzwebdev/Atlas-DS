@@ -85,3 +85,11 @@ Every third-party product used in Atlas, with its documentation, for the case st
 | [MDN: `<video>` and WebVTT](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API)                             | VideoPlayer captions (`<track kind="captions">`)                                                    |
 | [MDN CC0 sample video](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4)                     | Placeholder clip in the VideoPlayer stories; replace with real technique videos                     |
 | [Figma MCP rate limits](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)                      | Why the Figma file was built in a few large idempotent scripts                                      |
+
+## Data sources (Insights page)
+
+| Source                                                                                                                       | Used for                                         |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| [IBJJF: 2023 World Championships Submission Breakdown](https://ibjjf.com/news/2023-world-championships-submission-breakdown) | Black-belt finishes by submission type (chart 1) |
+| [BJJ Heroes: IBJJF World Championships 2022 Statistics](https://bjjheroes.com/?p=12800)                                      | Worlds submission rate by year (chart 2)         |
+| Wikipedia, Graciemag, The National, FloGrappling (links on the page)                                                         | BJJ history timeline                             |

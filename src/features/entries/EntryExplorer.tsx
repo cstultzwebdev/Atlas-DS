@@ -83,7 +83,11 @@ export function EntryExplorer() {
       </div>
 
       {isPending ? (
-        <ul aria-busy="true" aria-label="Loading entries" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          aria-busy="true"
+          aria-label="Loading entries"
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {Array.from({ length: 6 }, (_, i) => (
             <li key={i}>
               <Skeleton className="h-36" />

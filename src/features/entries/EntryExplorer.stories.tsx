@@ -27,13 +27,21 @@ export const Default: Story = {
 
 export const Loading: Story = {
   parameters: {
-    msw: { handlers: [http.get('*/api/entries', async () => { await delay('infinite'); })] },
+    msw: {
+      handlers: [
+        http.get('*/api/entries', async () => {
+          await delay('infinite');
+        }),
+      ],
+    },
   },
 };
 
 export const Empty: Story = {
   parameters: {
-    msw: { handlers: [http.get('*/api/entries', () => HttpResponse.json({ items: [], total: 0 }))] },
+    msw: {
+      handlers: [http.get('*/api/entries', () => HttpResponse.json({ items: [], total: 0 }))],
+    },
   },
   play: async ({ canvas }) => {
     await expect(await canvas.findByText('No entries match')).toBeVisible();

@@ -244,6 +244,22 @@ New tokens: `color/media` (black), `media-fg` (white), `media-muted` (gray-300),
 
 `icon/search` `x` `check` `chevron-down` `chevron-right` `chevron-left` `chevron-up` `arrow-right` `plus` `minus` `info` `alert-triangle` `check-circle` `sun` `moon` `menu` `star` `upload` `calendar` `file` `home` `message-circle` `send` `paperclip` `sparkles` `play` `pause` `volume-2` `volume-x` `maximize` `captions` `rotate-ccw`. 20px on a 24 grid, 2px stroke, round caps, so `lucide-react` is a drop-in match in code. Stroke bound to `color/fg` (= `currentColor`).
 
+## BarChart · 🆕 (code first, Figma later)
+
+Ranked horizontal bars for one series. `title` (names the series, so no legend), `description`, `data: {label, value, detail?}[]`, `max` (100 for percentages), `format`, `sort` (default true; `false` keeps the given order, e.g. years or "Other" last), `source`, `labelHeader`, `valueHeader`.
+
+- Row `grid grid-cols-[minmax(7rem,11rem)_1fr] gap-3 px-2 py-1.5 rounded-md` · label `type-body-sm text-fg` · bar `h-5 rounded-r-sm bg-primary` (one color for every bar; square at the baseline, rounded data-end) · value `type-label text-fg tabular-nums` at the tip (text tokens, never the bar color)
+- Root `<figure>` is a card surface: `rounded-lg border border-border bg-surface p-5` (reads on the page texture)
+- Hover highlights the row (`bg-surface-sunken`) and dims the rest (`opacity-60`); `detail` shows beside the value
+- **Show table** toggle renders the same data with Table parts, so no value depends on color or hover
+
+## Timeline · 🆕 (code first, Figma later)
+
+`items: {id, date, dateTime?, title, description?, tag?, footer?}[]`, `headingLevel` (default h3). An `<ol>`; each `<li>` is `grid grid-cols-[1.25rem_1fr] gap-x-4`.
+
+- Rail: dot `size-3 rounded-full bg-primary ring-4 ring-accent-subtle`, connector `w-px bg-border` (none after the last item)
+- Content: `<time>` `type-label text-fg-muted tabular-nums` + Badge `tag` · title `type-heading-sm` · description `type-body-sm text-fg-muted max-w-prose` · `pb-8` between items
+
 ---
 
 **Status:** every component in the Figma file now exists in code except **Textarea** (same API as Input; add `<textarea>` + `min-h-24`). The Train page uses ToggleGroup, Slider, Switch, Progress, Popover, ConfirmDialog and Toast together; the theme toggle uses Tooltip.

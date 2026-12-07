@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { cn } from '@/lib/cn';
 
 import { Button } from '../Button';
+import { Card } from '../Card';
 import {
   AlertTriangleIcon,
   CaptionsIcon,
@@ -313,29 +314,34 @@ export function VideoPlayer({
       </figure>
 
       {chapters && chapters.length > 0 && (
-        <ol aria-label="Chapters" className="flex flex-col gap-1">
-          {chapters.map((c, i) => (
-            <li key={c.time}>
-              <button
-                type="button"
-                onClick={() => {
-                  seek(c.time);
-                  void v()?.play();
-                }}
-                aria-current={i === active || undefined}
-                className="group/ch flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-accent-subtle"
-              >
-                <PlayIcon className="size-4 text-primary opacity-0 group-aria-[current=true]/ch:opacity-100" />
-                <span className="w-8 type-caption text-fg-muted tabular-nums group-aria-[current=true]/ch:text-primary">
-                  {formatTime(c.time)}
-                </span>
-                <span className="type-body-sm text-fg group-aria-[current=true]/ch:type-label group-aria-[current=true]/ch:text-accent-subtle-fg">
-                  {c.title}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
+        <Card className="p-2">
+          <p aria-hidden className="px-3 pt-2 pb-1 type-caption text-fg-muted uppercase">
+            Chapters
+          </p>
+          <ol aria-label="Chapters" className="flex flex-col gap-1">
+            {chapters.map((c, i) => (
+              <li key={c.time}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    seek(c.time);
+                    void v()?.play();
+                  }}
+                  aria-current={i === active || undefined}
+                  className="group/ch flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-accent-subtle"
+                >
+                  <PlayIcon className="size-4 text-primary opacity-0 group-aria-[current=true]/ch:opacity-100" />
+                  <span className="w-8 type-caption text-fg-muted tabular-nums group-aria-[current=true]/ch:text-primary">
+                    {formatTime(c.time)}
+                  </span>
+                  <span className="type-body-sm text-fg group-aria-[current=true]/ch:type-label group-aria-[current=true]/ch:text-accent-subtle-fg">
+                    {c.title}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </Card>
       )}
     </div>
   );

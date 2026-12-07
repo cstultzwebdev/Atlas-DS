@@ -12,7 +12,7 @@
   }
 
   body {
-    @apply bg-bg text-fg min-h-dvh;
+    @apply min-h-dvh bg-bg text-fg;
     /* Base UI: lets backdrops use position:absolute on iOS Safari after scrolling */
     position: relative;
   }
@@ -23,7 +23,7 @@
   }
 
   :focus-visible {
-    @apply outline-ring outline-2 outline-offset-2;
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -35,5 +35,49 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/*
+ * Page texture: a still of the Cover's "Atlas Swirl" shader (rendered once, not animated),
+ * one image per theme, plus static film grain. Decorative only, behind the app root:
+ * cards and surfaces stay opaque, and text on the page background uses fg or fg-muted,
+ * which keep ≥ 5.9:1 on the darkest/lightest part of either texture.
+ * Same theme selectors as the semantic tokens, so "system" dark mode gets the dark image.
+ */
+:root {
+  --atlas-texture: url('/textures/atlas-texture-light.webp');
+  --atlas-grain-opacity: 0.05;
+}
+[data-theme='dark'] {
+  --atlas-texture: url('/textures/atlas-texture-dark.webp');
+  --atlas-grain-opacity: 0.07;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --atlas-texture: url('/textures/atlas-texture-dark.webp');
+    --atlas-grain-opacity: 0.07;
+  }
+}
+
+.root::before,
+.root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.root::before {
+  background: var(--atlas-texture) center / cover no-repeat;
+}
+.root::after {
+  opacity: var(--atlas-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (forced-colors: active), print {
+  .root::before,
+  .root::after {
+    display: none;
   }
 }

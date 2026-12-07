@@ -130,9 +130,18 @@ export function ToolsUsed() {
         </ul>
       </div>
 
-      <p className="type-caption text-fg-subtle">
+      <p className="type-caption text-fg-muted">
         Product names and logos belong to their owners and are shown only to identify the tools
-        used. Full list with docs links: docs/TOOLS.md.
+        used. Full list with docs links:{' '}
+        <a
+          href="https://github.com/cstultzwebdev/Atlas-DS/blob/main/docs/TOOLS.md"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-2 hover:text-fg"
+        >
+          docs/TOOLS.md<span className="sr-only"> on GitHub (opens in a new tab)</span>
+        </a>
+        .
       </p>
     </div>
   );

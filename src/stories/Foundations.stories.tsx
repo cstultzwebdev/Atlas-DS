@@ -18,7 +18,10 @@ export const SemanticColors: Story = {
   render: () => (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {Object.keys(tokens.semantic.light).map((name) => (
-        <div key={name} className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3">
+        <div
+          key={name}
+          className="flex items-center gap-3 rounded-lg border border-border bg-surface p-3"
+        >
           <div
             className="size-12 shrink-0 rounded-md ring-1 ring-border ring-inset"
             style={{ background: `var(--ds-color-${name})` }}
@@ -50,7 +53,10 @@ export const Palette: Story = {
             <div className="flex flex-wrap gap-1">
               {swatches.map(([name, value]) => (
                 <div key={name} className="w-16">
-                  <div className="h-12 rounded-md ring-1 ring-border ring-inset" style={{ background: value }} />
+                  <div
+                    className="h-12 rounded-md ring-1 ring-border ring-inset"
+                    style={{ background: value }}
+                  />
                   <p className="mt-1 type-caption text-fg-muted">{name.split('-')[1] ?? ''}</p>
                 </div>
               ))}
@@ -66,7 +72,10 @@ export const Typography: Story = {
   render: () => (
     <div className="flex flex-col gap-5">
       {Object.entries(tokens.typography).map(([name, t]) => (
-        <div key={name} className="grid gap-1 border-b border-border pb-4 sm:grid-cols-[12rem_1fr] sm:items-baseline">
+        <div
+          key={name}
+          className="grid gap-1 border-b border-border pb-4 sm:grid-cols-[12rem_1fr] sm:items-baseline"
+        >
           <p className="type-code text-fg-muted">
             type-{name}
             <br />
@@ -101,7 +110,7 @@ export const Contrast: Story = {
             <td className="type-code">{r.fg}</td>
             <td className="type-code">{r.bg}</td>
             <td className="tabular-nums">{r.ratio}:1</td>
-            <td className="tabular-nums text-fg-muted">{r.min}:1</td>
+            <td className="text-fg-muted tabular-nums">{r.min}:1</td>
           </tr>
         ))}
       </tbody>

@@ -1,7 +1,7 @@
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 
-import { Badge, Button, Skeleton, StateMessage } from '@/components/ui';
+import { Badge, Button, Card, CardContent, Skeleton, StateMessage } from '@/components/ui';
 import { ApiError, describeError } from '@/lib/api/errors';
 
 import { entriesQueries } from './api';
@@ -61,15 +61,20 @@ export function EntryDetail({ id }: { id: string }) {
           {entry.category}
         </Badge>
         <h1 className="type-display-lg">{entry.title}</h1>
-        <p className="max-w-2xl type-body-lg text-fg-muted">{entry.summary}</p>
-        <ul className="flex flex-wrap gap-2" aria-label="Tags">
-          {entry.tags.map((t) => (
-            <li key={t}>
-              <Badge>#{t}</Badge>
-            </li>
-          ))}
-        </ul>
       </header>
+
+      <Card>
+        <CardContent className="flex flex-col gap-4">
+          <p className="max-w-2xl type-body-lg text-pretty text-fg-muted">{entry.summary}</p>
+          <ul className="flex flex-wrap gap-2" aria-label="Tags">
+            {entry.tags.map((t) => (
+              <li key={t}>
+                <Badge>#{t}</Badge>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
 
       {entry.related.length > 0 && (
         <section aria-labelledby="related-heading" className="flex flex-col gap-4">

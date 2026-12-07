@@ -9,12 +9,29 @@ export const links = {
   liveApp: '/',
   storybook: storybookUrl,
   figma: 'https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf',
-  /** Figma embed. Set the file's sharing to "Anyone with the link can view" or the embed shows a login wall. */
+  /**
+   * Figma embed, focused on the "Embed / Case study" frame on the Cover page (icons + every Button
+   * variant, all linked instances). Set the file's sharing to "Anyone with the link can view" or the
+   * embed shows a login wall.
+   */
   figmaEmbed:
-    'https://embed.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=3-91&embed-host=atlas',
+    'https://embed.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf/Atlas-Design-System?node-id=348-2&embed-host=atlas',
   repo: 'https://github.com/cstultzwebdev/Atlas-DS' as string | null,
-  /** Loom / YouTube embed URL or a direct .mp4 (Screen Studio export). */
-  video: null as string | null,
+  /**
+   * Loom / YouTube embed URL or a direct .mp4. Currently an animated walkthrough (UI recreated,
+   * token values and build output from the real pipeline); swap in a screen recording any time.
+   */
+  video: '/video/atlas-walkthrough.mp4' as string | null,
+  videoPoster: '/video/atlas-walkthrough.jpg' as string | null,
+  videoChapters: [
+    { time: 0, title: 'One token, three surfaces' },
+    { time: 12, title: 'Change color/primary in Figma' },
+    { time: 26, title: '/sync-tokens pull in Claude Code' },
+    { time: 46, title: 'Storybook updates without a reload' },
+    { time: 58, title: 'The contrast gate says no' },
+    { time: 74, title: 'Take the passing step' },
+    { time: 88, title: 'The diff' },
+  ],
   /** WebVTT captions for a direct .mp4 video (WCAG 1.2.2). */
   videoCaptions: null as string | null,
 };
@@ -26,11 +43,17 @@ export const hero = {
     'I designed and built a token-driven design system and the app that uses it. Figma variables, Tailwind v4, React components and Storybook all generate from the same tokens, and an AI-assisted workflow is fenced in by tests, so speed doesn’t cost quality.',
 };
 
-export const meta = [
-  { label: 'Role', value: 'Design, design system, front-end, AI workflow' },
-  { label: 'Timeline', value: 'Solo · in progress' },
-  { label: 'Stack', value: 'Figma · Tailwind v4 · React 19 · TypeScript · Storybook' },
-  { label: 'AI tools', value: 'Claude + Figma MCP · Claude Code' },
+export type MetaIcon = 'role' | 'timeline' | 'stack' | 'ai';
+
+export const meta: { icon: MetaIcon; label: string; value: string }[] = [
+  { icon: 'role', label: 'Role', value: 'Design, design system, front-end, AI workflow' },
+  { icon: 'timeline', label: 'Timeline', value: 'Solo · in progress' },
+  {
+    icon: 'stack',
+    label: 'Stack',
+    value: 'Figma · Tailwind v4 · React 19 · TypeScript · Storybook',
+  },
+  { icon: 'ai', label: 'AI tools', value: 'Claude + Figma MCP · Claude Code' },
 ];
 
 export const problem = {
@@ -60,7 +83,13 @@ export const decisions = [
   },
 ];
 
-export const aiWorkflow = {
+export type OverrideIcon = 'contrast' | 'type' | 'eye' | 'moon';
+
+export const aiWorkflow: {
+  intro: string;
+  guardrails: { name: string; catches: string }[];
+  overrides: { icon: OverrideIcon; title: string; body: string }[];
+} = {
   intro:
     'AI did a lot of the typing. The interesting part is the guardrails that make its output safe to ship, and the moments I overrode it.',
   guardrails: [
@@ -83,18 +112,22 @@ export const aiWorkflow = {
   ],
   overrides: [
     {
+      icon: 'contrast',
       title: 'The contrast gate caught a generated token',
       body: 'The first dark palette had the input border at 2.93:1. The build failed on its first run, and I bumped it to a lighter primitive (4.64:1).',
     },
     {
+      icon: 'type',
       title: 'Figma and code had to agree, so I changed the code',
       body: 'Figma didn’t have the SemiBold weight of the display font. Instead of letting Figma fall back silently, I moved headings to Medium in both Figma and the tokens.',
     },
     {
+      icon: 'eye',
       title: 'Visual QA caught what structural checks missed',
       body: 'The generated Figma review sheet passed every structural check but showed white strips in dark mode: default frame fills. A screenshot review caught it, and I fixed it at the source.',
     },
     {
+      icon: 'moon',
       title: 'Designing in dark mode found a token bug the tests couldn’t',
       body: 'Building the dark review sheet showed skeleton loaders disappearing: the generated dark palette made surface-sunken the same color as the page. The contrast gate only checks text pairs, so I fixed the token (ink-950 → ink-800) in Figma and code together.',
     },
@@ -102,11 +135,13 @@ export const aiWorkflow = {
 };
 
 /** Fill these in from real runs (Lighthouse, `npm run test:coverage`, bundle analyzer). */
-export const results: { label: string; value: string | null }[] = [
-  { label: 'Lighthouse accessibility', value: null },
-  { label: 'Lighthouse performance', value: null },
-  { label: 'Initial JS (gzip)', value: null },
-  { label: 'Unit test coverage', value: null },
+export type ResultIcon = 'a11y' | 'performance' | 'bundle' | 'coverage';
+
+export const results: { icon: ResultIcon; label: string; value: string | null }[] = [
+  { icon: 'a11y', label: 'Lighthouse accessibility', value: null },
+  { icon: 'performance', label: 'Lighthouse performance', value: null },
+  { icon: 'bundle', label: 'Initial JS (gzip)', value: null },
+  { icon: 'coverage', label: 'Unit test coverage', value: null },
 ];
 
 export const nextSteps = [

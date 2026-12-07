@@ -3,6 +3,7 @@
 export * from './Accordion';
 export * from './Alert';
 export * from './Badge';
+export * from './BarChart';
 export * from './Breadcrumb';
 export * from './Button';
 export * from './Calendar';
@@ -31,6 +32,7 @@ export * from './Switch';
 export * from './Table';
 export * from './Tabs';
 export * from './ThemeToggle';
+export * from './Timeline';
 export * from './Toast';
 export * from './ToggleGroup';
 export * from './Tooltip';

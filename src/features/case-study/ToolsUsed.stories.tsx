@@ -19,6 +19,7 @@ export const Default: Story = {
     // every tool is a real link to its docs
     const links = canvas.getAllByRole('link');
     await expect(links).toHaveLength(TOOLS.length);
-    for (const link of links) await expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\//));
+    for (const link of links)
+      await expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\//));
   },
 };

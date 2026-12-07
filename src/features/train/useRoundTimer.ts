@@ -34,7 +34,8 @@ export function timerReducer(config: TimerConfig) {
         if (!state.running) return state;
         if (state.remaining > 1) return { ...state, remaining: state.remaining - 1 };
         if (state.phase === 'work') {
-          if (state.round >= config.rounds) return { ...state, phase: 'done', remaining: 0, running: false };
+          if (state.round >= config.rounds)
+            return { ...state, phase: 'done', remaining: 0, running: false };
           return { ...state, phase: 'rest', remaining: config.restSeconds };
         }
         return { ...state, phase: 'work', round: state.round + 1, remaining: config.workSeconds };

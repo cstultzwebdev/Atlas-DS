@@ -1,3 +1,4 @@
+import type { ComponentType, SVGProps } from 'react';
 import { Link } from 'react-router';
 
 import {
@@ -8,32 +9,43 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui';
+import { CircleHelpIcon, CompassIcon, NetworkIcon, TimerIcon } from '@/components/ui/icons';
 import { storybookUrl } from '@/lib/env';
 
-const MODULES = [
+const MODULES: {
+  to: string;
+  title: string;
+  body: string;
+  tag: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+}[] = [
   {
     to: '/explore',
     title: 'Explore',
     body: 'Browse and search every entry. Live data, URL-synced filters, every loading and error state.',
     tag: 'Reference',
+    Icon: CompassIcon,
   },
   {
     to: '/explore/orientation',
     title: 'Map',
     body: 'Each entry links to related entries — the “circle of fifths” / “position graph” of the atlas.',
     tag: 'Explorer',
+    Icon: NetworkIcon,
   },
   {
     to: '/quiz',
     title: 'Quiz',
     body: 'Test recall: read a summary, pick the matching entry. Score tracked per session.',
     tag: 'Practice',
+    Icon: CircleHelpIcon,
   },
   {
     to: '/train',
     title: 'Train',
     body: 'Timed work/rest rounds with cues — the “ear trainer” / “drill timer” slot.',
     tag: 'Trainer',
+    Icon: TimerIcon,
   },
 ];
 
@@ -69,11 +81,16 @@ export default function HomePage() {
           Modules
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2">
-          {MODULES.map((m) => (
+          {MODULES.map(({ Icon, ...m }) => (
             <li key={m.title}>
               <Card interactive className="h-full">
                 <CardHeader className="pb-5">
-                  <Badge className="self-start">{m.tag}</Badge>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
+                      <Icon className="size-5" />
+                    </span>
+                    <Badge>{m.tag}</Badge>
+                  </div>
                   <CardTitle className="mt-2">
                     <Link to={m.to} className="after:absolute after:inset-0">
                       {m.title}

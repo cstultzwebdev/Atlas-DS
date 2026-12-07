@@ -9,7 +9,12 @@ import { handlers } from '../src/mocks/handlers';
 
 import '../src/styles/index.css';
 
-initialize({ onUnhandledRequest: 'bypass', quiet: true });
+initialize({
+  onUnhandledRequest: 'bypass',
+  quiet: true,
+  // Same wrapper as the app (public/atlas-sw.js), relative so it works under /storybook/.
+  serviceWorker: { url: './atlas-sw.js' },
+});
 
 const preview: Preview = {
   tags: ['autodocs'],

@@ -195,3 +195,129 @@ export const RotateCcwIcon = (p: SVGProps<SVGSVGElement>) => (
     <path d="M3 3v5h5" />
   </svg>
 );
+
+/* ── Module icons (Home page) ─────────────────────────────── */
+
+/** Explore: browse and search the reference. */
+export const CompassIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="m15.5 8.5-2 5-5 2 2-5Z" />
+  </svg>
+);
+
+/** Map: entries linked to related entries (the position graph). */
+export const NetworkIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="6" cy="6" r="2.5" />
+    <circle cx="18" cy="6" r="2.5" />
+    <circle cx="12" cy="18" r="2.5" />
+    <path d="M8.5 6h7M7.3 8.2l3.4 7.6M16.7 8.2l-3.4 7.6" />
+  </svg>
+);
+
+/** Quiz: test recall. */
+export const CircleHelpIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.6-2.4 2.3-2.4 2.3M12 16.5h.01" />
+  </svg>
+);
+
+/** Train: timed work/rest rounds. */
+export const TimerIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="13" r="8" />
+    <path d="M12 9v4l2.5 2M10 2.5h4" />
+  </svg>
+);
+
+/* ── Case-study override icons ────────────────────────────── */
+
+/** Contrast: half-filled circle. */
+export const ContrastIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+  </svg>
+);
+
+/** Typography: a T glyph. */
+export const TypeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M5 6.5V4h14v2.5M12 4v16M9 20h6" />
+  </svg>
+);
+
+/** Visual review: an eye. */
+export const EyeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
+
+/** Dark mode: a crescent moon. */
+export const MoonIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+  </svg>
+);
+
+/** A person: who did the work (role). */
+export const UserIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+);
+
+/** A clock face: timeline, duration. */
+export const ClockIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </svg>
+);
+
+/** Stacked layers: a tech stack, tiers of a system. */
+export const LayersIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+    <path d="m3 13 9 5 9-5" />
+  </svg>
+);
+
+/** A figure with open arms in a circle: accessibility. */
+export const AccessibilityIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="7.5" r="1" />
+    <path d="M7.5 10.5 12 11.5l4.5-1M12 11.5v3l-2 3.5M12 14.5l2 3.5" />
+  </svg>
+);
+
+/** A speedometer: performance, speed. */
+export const GaugeIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M4.5 17a8.5 8.5 0 1 1 15 0" />
+    <path d="m12 14 3.5-4.5" />
+    <circle cx="12" cy="14" r="1" />
+  </svg>
+);
+
+/** A shipping box: bundle size, a package. */
+export const PackageIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+    <path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.25l8 4.5" />
+  </svg>
+);
+
+/** A shield with a check: tests, coverage, protection. */
+export const ShieldCheckIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+);

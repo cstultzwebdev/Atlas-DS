@@ -17,7 +17,11 @@ function shuffle<T>(arr: readonly T[], rand: () => number): T[] {
 }
 
 /** Build a multiple-choice question: one correct entry plus distractors. Pure → easy to test. */
-export function makeQuestion(pool: readonly Entry[], optionCount = 3, rand = Math.random): Question | null {
+export function makeQuestion(
+  pool: readonly Entry[],
+  optionCount = 3,
+  rand = Math.random,
+): Question | null {
   if (pool.length < optionCount) return null;
   const options = shuffle(pool, rand).slice(0, optionCount);
   const answer = options[Math.floor(rand() * options.length)]!;

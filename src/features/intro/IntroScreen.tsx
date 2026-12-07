@@ -12,9 +12,12 @@ export const INTRO_ART_SRC = '/intro/farnese-atlas.jpg';
 
 const PIPELINE = ['Figma variables', 'tokens/*.json', 'Tailwind v4 @theme', 'React', 'Storybook'];
 
-/** Covers the whole card: one tab stop, whole card clickable (same pattern as EntryCard). */
+/**
+ * Covers the whole card: one tab stop, whole card clickable (same pattern as EntryCard).
+ * `cursor-pointer` because Tailwind v4's preflight gives <button> the default cursor; links get the hand already.
+ */
 const cardLink =
-  'text-left after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring';
+  'cursor-pointer text-left after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring';
 
 export interface IntroScreenProps {
   /** Called by every way in (cards, Escape). Mark the intro as seen and fade it out. */

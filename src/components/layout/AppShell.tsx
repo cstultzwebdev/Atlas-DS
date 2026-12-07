@@ -16,6 +16,7 @@ const NAV = [
   { to: '/explore', label: 'Explore' },
   { to: '/quiz', label: 'Quiz' },
   { to: '/train', label: 'Train' },
+  { to: '/insights', label: 'Insights' },
   { to: '/case-study', label: 'Case study' },
 ];
 
@@ -95,7 +96,7 @@ export function AppShell() {
           <Outlet />
         </main>
 
-        <footer className="border-t border-border py-6 text-center type-caption text-fg-subtle">
+        <footer className="border-t border-border py-6 text-center type-caption text-fg-muted">
           Built with React, Tailwind v4 and a token-driven design system ·{' '}
           <a href={storybookUrl} className="underline underline-offset-2 hover:text-fg">
             Storybook

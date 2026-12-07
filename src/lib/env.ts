@@ -17,8 +17,11 @@ export const env = EnvSchema.parse(import.meta.env);
 
 /**
  * Where "Storybook" links point. Deployed, Storybook is built into /storybook/ (netlify.toml).
- * In dev it is its own server (`npm run storybook`, port 6006), so /storybook/ would only hit
- * the app's 404. Override either with VITE_STORYBOOK_URL.
+ * In dev there is no /storybook/ (it would hit the app's 404), and localhost:6006 only works
+ * while `npm run storybook` is running, so dev links go to the deployed Storybook instead.
+ * Set VITE_STORYBOOK_URL=http://localhost:6006/ to preview local Storybook changes.
  */
+const DEPLOYED_STORYBOOK = 'https://atlas-ds.netlify.app/storybook/';
+
 export const storybookUrl =
-  env.VITE_STORYBOOK_URL ?? (import.meta.env.DEV ? 'http://localhost:6006/' : '/storybook/');
+  env.VITE_STORYBOOK_URL ?? (import.meta.env.DEV ? DEPLOYED_STORYBOOK : '/storybook/');

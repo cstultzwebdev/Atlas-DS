@@ -1,6 +1,7 @@
 import { delay, http, HttpResponse } from 'msw';
 
 import { entries } from './data';
+import { history, submissionStats } from './insights';
 
 /**
  * Mock API used by the dev server (VITE_USE_MOCKS=true), Storybook and unit tests.
@@ -29,5 +30,15 @@ export const handlers = [
     return entry
       ? HttpResponse.json(entry)
       : HttpResponse.json({ message: 'Entry not found' }, { status: 404 });
+  }),
+
+  http.get('*/api/insights/submissions', async () => {
+    await delay(250);
+    return HttpResponse.json(submissionStats);
+  }),
+
+  http.get('*/api/insights/history', async () => {
+    await delay(250);
+    return HttpResponse.json(history);
   }),
 ];

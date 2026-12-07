@@ -20,12 +20,13 @@ import { cn } from '@/lib/cn';
 
 const REST_SECONDS = 20;
 
-const phaseCopy: Record<Phase, { label: string; tone: 'neutral' | 'accent' | 'info' | 'success' }> = {
-  idle: { label: 'Ready', tone: 'neutral' },
-  work: { label: 'Work', tone: 'accent' },
-  rest: { label: 'Rest', tone: 'info' },
-  done: { label: 'Done', tone: 'success' },
-};
+const phaseCopy: Record<Phase, { label: string; tone: 'neutral' | 'accent' | 'info' | 'success' }> =
+  {
+    idle: { label: 'Ready', tone: 'neutral' },
+    work: { label: 'Work', tone: 'accent' },
+    rest: { label: 'Rest', tone: 'info' },
+    done: { label: 'Done', tone: 'success' },
+  };
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
@@ -49,7 +50,11 @@ export default function TrainPage() {
   const prev = useRef(state.phase);
   useEffect(() => {
     if (prev.current !== 'done' && state.phase === 'done') {
-      toast({ title: 'Session complete', description: `${rounds} rounds done. Nice work.`, tone: 'success' });
+      toast({
+        title: 'Session complete',
+        description: `${rounds} rounds done. Nice work.`,
+        tone: 'success',
+      });
     }
     prev.current = state.phase;
   }, [state.phase, rounds, toast]);
@@ -61,7 +66,9 @@ export default function TrainPage() {
           <h1 id="train-heading" className="type-display-md">
             Train
           </h1>
-          <p className="mt-1 type-body-md text-fg-muted">Timed work and rest rounds with audio cues.</p>
+          <p className="mt-1 type-body-md text-fg-muted">
+            Timed work and rest rounds with audio cues.
+          </p>
         </div>
         <Popover
           trigger={
@@ -127,7 +134,13 @@ export default function TrainPage() {
             label={`${copy.label} progress`}
             hideLabel
             size="sm"
-            value={state.phase === 'idle' ? 0 : state.phase === 'done' ? phaseLength : phaseLength - state.remaining}
+            value={
+              state.phase === 'idle'
+                ? 0
+                : state.phase === 'done'
+                  ? phaseLength
+                  : phaseLength - state.remaining
+            }
             max={phaseLength}
           />
           <div className="flex gap-3">

@@ -59,8 +59,13 @@ export default function QuizPage() {
                     aria-disabled={picked !== null}
                     className={cn(
                       'justify-start',
-                      picked && isAnswer && 'border-success bg-success-subtle text-success-subtle-fg',
-                      picked && isPicked && !isAnswer && 'border-danger bg-danger-subtle text-danger-subtle-fg',
+                      picked &&
+                        isAnswer &&
+                        'border-success bg-success-subtle text-success-subtle-fg',
+                      picked &&
+                        isPicked &&
+                        !isAnswer &&
+                        'border-danger bg-danger-subtle text-danger-subtle-fg',
                     )}
                   >
                     {o.title}
@@ -72,7 +77,9 @@ export default function QuizPage() {
               {picked && (
                 <>
                   <p className="type-label">
-                    {picked === question.answer.id ? 'Correct!' : `It was “${question.answer.title}”.`}
+                    {picked === question.answer.id
+                      ? 'Correct!'
+                      : `It was “${question.answer.title}”.`}
                   </p>
                   <Button onClick={next}>Next question</Button>
                 </>

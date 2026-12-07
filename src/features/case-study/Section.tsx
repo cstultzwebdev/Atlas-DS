@@ -14,7 +14,9 @@ export function Section({ eyebrow, title, children, className }: SectionProps) {
   return (
     <section aria-labelledby={id} className={cn('flex flex-col gap-6', className)}>
       <div className="flex flex-col gap-1">
-        {eyebrow && <p className="type-caption tracking-widest text-primary uppercase">{eyebrow}</p>}
+        {eyebrow && (
+          <p className="type-caption tracking-widest text-primary uppercase">{eyebrow}</p>
+        )}
         <h2 id={id} className="type-display-md text-balance">
           {title}
         </h2>
