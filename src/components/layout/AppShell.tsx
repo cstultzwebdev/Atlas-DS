@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { ThemeToggle } from '@/components/ui';
-import { IntroScreen, useIntroGate } from '@/features/intro';
+import { INTRO_ART_SRC, introShowsOnThisLoad, useIntroGate } from '@/features/intro/introGate';
 import { cn } from '@/lib/cn';
 import { storybookUrl } from '@/lib/env';
 
@@ -11,6 +11,26 @@ import { storybookUrl } from '@/lib/env';
  *   Guitar: Fretboard / Keys / Quiz / Ear trainer
  *   BJJ:    Positions / Transitions / Quiz / Drill timer
  */
+/**
+ * The intro (and its WebGL shader) is its own chunk: deep links and returning visitors never
+ * download it. When this load will open on the cover, start fetching it as soon as this
+ * module runs, in parallel with the mock API boot, instead of waiting for the first render.
+ * The cover title is the page's largest paint, so a late chunk would delay LCP.
+ */
+const loadIntro = () => import('@/features/intro/IntroScreen');
+if (introShowsOnThisLoad()) {
+  void loadIntro();
+  // The statue photo is the cover's largest paint. Without this it is only discovered once the
+  // lazy intro renders; preloading starts it alongside the chunks.
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.href = INTRO_ART_SRC;
+  preload.fetchPriority = 'high';
+  document.head.append(preload);
+}
+const IntroScreen = lazy(() => loadIntro().then((m) => ({ default: m.IntroScreen })));
+
 const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/explore', label: 'Explore' },
@@ -36,11 +56,14 @@ export function AppShell() {
   return (
     <>
       {intro.phase !== 'gone' && (
-        <IntroScreen
-          onEnter={intro.dismiss}
-          leaving={intro.phase === 'leaving'}
-          entering={intro.reopened}
-        />
+        // While the chunk loads, a plain dark cover keeps the page from flashing underneath.
+        <Suspense fallback={<div data-theme="dark" className="fixed inset-0 z-50 bg-bg" />}>
+          <IntroScreen
+            onEnter={intro.dismiss}
+            leaving={intro.phase === 'leaving'}
+            entering={intro.reopened}
+          />
+        </Suspense>
       )}
       <div className="flex min-h-dvh flex-col" inert={introOpen}>
         <a

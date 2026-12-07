@@ -1,19 +1,35 @@
-import { z } from 'zod';
-
 /**
  * Typed, validated client env. Fails fast at startup with a readable error
  * instead of undefined behaviour deep inside a request.
+ *
+ * Hand-validated on purpose: nearly every module imports this file, so using Zod here put
+ * all of Zod in the first download. Zod now loads only with the pages that parse API data.
  */
-const EnvSchema = z.object({
-  VITE_API_BASE_URL: z.string().default('/api'),
-  VITE_USE_MOCKS: z
-    .enum(['true', 'false'])
-    .default('true')
-    .transform((v) => v === 'true'),
-  VITE_STORYBOOK_URL: z.string().optional(),
-});
+interface Env {
+  VITE_API_BASE_URL: string;
+  VITE_USE_MOCKS: boolean;
+  VITE_STORYBOOK_URL?: string;
+}
 
-export const env = EnvSchema.parse(import.meta.env);
+function readEnv(raw: Record<string, unknown>): Env {
+  const text = (key: string): string | undefined => {
+    const value = raw[key];
+    if (value === undefined || value === '') return undefined;
+    if (typeof value !== 'string') throw new Error(`Invalid env: ${key} must be a string.`);
+    return value;
+  };
+  const mocks = text('VITE_USE_MOCKS') ?? 'true';
+  if (mocks !== 'true' && mocks !== 'false') {
+    throw new Error(`Invalid env: VITE_USE_MOCKS must be "true" or "false", got "${mocks}".`);
+  }
+  return {
+    VITE_API_BASE_URL: text('VITE_API_BASE_URL') ?? '/api',
+    VITE_USE_MOCKS: mocks === 'true',
+    VITE_STORYBOOK_URL: text('VITE_STORYBOOK_URL'),
+  };
+}
+
+export const env = readEnv(import.meta.env);
 
 /**
  * Where "Storybook" links point. Deployed, Storybook is built into /storybook/ (netlify.toml).

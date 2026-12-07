@@ -5,10 +5,11 @@ import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { storybookUrl } from '@/lib/env';
 
+import { INTRO_ART_SRC } from './introGate';
 import { SwirlBackground } from './SwirlBackground';
 
 /** Self-hosted copy of the photo on the Figma Cover (layer 18:3). */
-export const INTRO_ART_SRC = '/intro/farnese-atlas.jpg';
+export { INTRO_ART_SRC };
 
 const PIPELINE = ['Figma variables', 'tokens/*.json', 'Tailwind v4 @theme', 'React', 'Storybook'];
 
@@ -65,6 +66,7 @@ export function IntroScreen({ onEnter, leaving = false, entering = false }: Intr
       {!artFailed && (
         <img
           src={INTRO_ART_SRC}
+          fetchPriority="high"
           alt=""
           onError={() => setArtFailed(true)}
           className="absolute inset-y-0 right-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,black_55%)] object-cover opacity-25 mix-blend-luminosity md:w-1/2 md:opacity-45"

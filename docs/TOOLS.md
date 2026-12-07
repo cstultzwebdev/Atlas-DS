@@ -71,20 +71,20 @@ Every third-party product used in Atlas, with its documentation, for the case st
 
 ## Standards & references (cite these in the write-up)
 
-| Reference                                                                                                            | Used for                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [WCAG 2.2](https://www.w3.org/TR/WCAG22/)                                                                            | Contrast gate thresholds (4.5:1 text, 3:1 UI components)                                            |
-| [Design Tokens Community Group](https://www.designtokens.org/)                                                       | `tokens/*.json` format (DTCG)                                                                       |
-| [OKLCH color picker](https://oklch.com)                                                                              | Explaining Tailwind v4's OKLCH palette and the sRGB conversion for Figma                            |
-| [Tailwind v4 color palette](https://tailwindcss.com/docs/colors)                                                     | Source of the verbatim gray/indigo/status values                                                    |
-| [Base UI v1.0 release](https://base-ui.com/react/overview/releases/v1-0-0)                                           | "Stable since Dec 11, 2025"                                                                         |
-| [shadcn/ui: Base UI as default](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default)                        | "Default primitive layer since July 2026"                                                           |
-| [InfoQ on Base UI v1](https://www.infoq.com/news/2026/02/baseui-v1-accessible)                                       | Industry context (creators, MUI backing)                                                            |
-| [Farnese Atlas photo (Lalupa, CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:MAN_Atlante_fronte_1040572.JPG) | Cover art and the site intro; credit shown on both, self-hosted at `public/intro/farnese-atlas.jpg` |
-| [WAI-ARIA APG: Grid, Radio Group, Breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/)                             | Keyboard and ARIA patterns for Calendar, Rating, Breadcrumb, Pagination                             |
-| [MDN: `<video>` and WebVTT](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API)                             | VideoPlayer captions (`<track kind="captions">`)                                                    |
-| [MDN CC0 sample video](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4)                     | Placeholder clip in the VideoPlayer stories; replace with real technique videos                     |
-| [Figma MCP rate limits](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)                      | Why the Figma file was built in a few large idempotent scripts                                      |
+| Reference                                                                                                            | Used for                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [WCAG 2.2](https://www.w3.org/TR/WCAG22/)                                                                            | Contrast gate thresholds (4.5:1 text, 3:1 UI components)                                             |
+| [Design Tokens Community Group](https://www.designtokens.org/)                                                       | `tokens/*.json` format (DTCG)                                                                        |
+| [OKLCH color picker](https://oklch.com)                                                                              | Explaining Tailwind v4's OKLCH palette and the sRGB conversion for Figma                             |
+| [Tailwind v4 color palette](https://tailwindcss.com/docs/colors)                                                     | Source of the verbatim gray/indigo/status values                                                     |
+| [Base UI v1.0 release](https://base-ui.com/react/overview/releases/v1-0-0)                                           | "Stable since Dec 11, 2025"                                                                          |
+| [shadcn/ui: Base UI as default](https://ui.shadcn.com/docs/changelog/2026-07-base-ui-default)                        | "Default primitive layer since July 2026"                                                            |
+| [InfoQ on Base UI v1](https://www.infoq.com/news/2026/02/baseui-v1-accessible)                                       | Industry context (creators, MUI backing)                                                             |
+| [Farnese Atlas photo (Lalupa, CC BY-SA 4.0)](https://commons.wikimedia.org/wiki/File:MAN_Atlante_fronte_1040572.JPG) | Cover art and the site intro; credit shown on both, self-hosted at `public/intro/farnese-atlas.webp` |
+| [WAI-ARIA APG: Grid, Radio Group, Breadcrumb](https://www.w3.org/WAI/ARIA/apg/patterns/)                             | Keyboard and ARIA patterns for Calendar, Rating, Breadcrumb, Pagination                              |
+| [MDN: `<video>` and WebVTT](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API)                             | VideoPlayer captions (`<track kind="captions">`)                                                     |
+| [MDN CC0 sample video](https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4)                     | Placeholder clip in the VideoPlayer stories; replace with real technique videos                      |
+| [Figma MCP rate limits](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)                      | Why the Figma file was built in a few large idempotent scripts                                       |
 
 ## Data sources (Insights page)
 
