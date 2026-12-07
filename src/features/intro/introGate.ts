@@ -2,6 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 
 export const INTRO_SEEN_KEY = 'atlas:intro-seen';
 
+/**
+ * The cover's statue photo. It's the page's largest paint, so AppShell preloads it as soon as
+ * a load will show the intro. Lives here (not in IntroScreen) so that preload doesn't pull in
+ * the lazy intro chunk. WebP, ~80 KB (the JPEG was 144 KB).
+ */
+export const INTRO_ART_SRC = '/intro/farnese-atlas.webp';
+
 /** Exit fade length; keep in sync with the `duration-*` class on the intro overlay. */
 export const INTRO_EXIT_MS = 300;
 

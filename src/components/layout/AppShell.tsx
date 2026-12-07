@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { ThemeToggle } from '@/components/ui';
-import { introShowsOnThisLoad, useIntroGate } from '@/features/intro/introGate';
+import { INTRO_ART_SRC, introShowsOnThisLoad, useIntroGate } from '@/features/intro/introGate';
 import { cn } from '@/lib/cn';
 import { storybookUrl } from '@/lib/env';
 
@@ -18,7 +18,17 @@ import { storybookUrl } from '@/lib/env';
  * The cover title is the page's largest paint, so a late chunk would delay LCP.
  */
 const loadIntro = () => import('@/features/intro/IntroScreen');
-if (introShowsOnThisLoad()) void loadIntro();
+if (introShowsOnThisLoad()) {
+  void loadIntro();
+  // The statue photo is the cover's largest paint. Without this it is only discovered once the
+  // lazy intro renders; preloading starts it alongside the chunks.
+  const preload = document.createElement('link');
+  preload.rel = 'preload';
+  preload.as = 'image';
+  preload.href = INTRO_ART_SRC;
+  preload.fetchPriority = 'high';
+  document.head.append(preload);
+}
 const IntroScreen = lazy(() => loadIntro().then((m) => ({ default: m.IntroScreen })));
 
 const NAV = [
