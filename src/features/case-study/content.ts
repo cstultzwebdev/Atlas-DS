@@ -152,8 +152,8 @@ export const results: { icon: ResultIcon; label: string; value: string | null; n
   {
     icon: 'bundle',
     label: 'Initial JS (gzip)',
-    value: '198 KB',
-    note: 'App code. The demo’s mock API adds 99 KB.',
+    value: '160 KB',
+    note: 'Was 198 KB before splitting the first download. The demo’s mock API adds 99 KB.',
   },
   {
     icon: 'coverage',
@@ -165,7 +165,6 @@ export const results: { icon: ResultIcon; label: string; value: string | null; n
 
 export const nextSteps = [
   'Connect a real BJJ data source through the Netlify proxy; the app runs on MSW mocks today',
-  'Split the 198 KB entry bundle: lazy-load the intro shader and the heavier components per route',
   'Visual regression tests with Playwright screenshots on every pull request',
   'Bring BarChart, Timeline and the newer icons into Figma, with Code Connect',
 ];

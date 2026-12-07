@@ -283,6 +283,7 @@
     }
   ],
   "changelog": [
+    "Dec 7, 2026: First download cut from 198 KB to 160 KB gzip (core runtime 196 → 152 KB). sideEffects: CSS-only, so unused barrel exports drop (Dialog was riding along); env.ts no longer uses Zod; ToastProvider moved into TrainPage and the unused TooltipProvider removed; the intro + shader are a lazy chunk, prefetched with the statue photo (now WebP, 80 KB) only when the cover will show; React and the router get their own long-cached chunk. Deep links skip the intro entirely.",
     "Dec 7, 2026: AppShell gets its own tests (nav, skip link, intro gate, focus hand-off, logo reopen), and barrel index.ts files are excluded from coverage since they only re-export. Line coverage 68% → 71%, 158 tests passing.",
     "Dec 7, 2026: `npm run test:coverage` now runs unit and Storybook tests together: 152 tests passing, 68% line coverage (unit-only was 18.9%). Fixed the Node-env test setup, the Code Connect coverage exclude, and five stale story tests (ToolsUsed, Tabs, Toast, two Select picks). Case study Results complete.",
     "Dec 7, 2026: After the swirl fix, Lighthouse mobile: performance 89 (was 56), total blocking time 160 ms (was 24.5 s), SEO 100 (was 92), accessibility and best practices 100. Case study Results updated.",
