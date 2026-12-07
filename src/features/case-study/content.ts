@@ -158,8 +158,8 @@ export const results: { icon: ResultIcon; label: string; value: string | null; n
   {
     icon: 'coverage',
     label: 'Test coverage (lines)',
-    value: '68%',
-    note: '152 unit and Storybook tests, all passing.',
+    value: '71%',
+    note: '158 unit and Storybook tests, all passing.',
   },
 ];
 
