@@ -143,7 +143,12 @@ export type ResultIcon = 'a11y' | 'performance' | 'bundle' | 'coverage';
 
 export const results: { icon: ResultIcon; label: string; value: string | null; note?: string }[] = [
   { icon: 'a11y', label: 'Lighthouse accessibility', value: '100', note: 'Mobile, live site' },
-  { icon: 'performance', label: 'Lighthouse performance', value: null },
+  {
+    icon: 'performance',
+    label: 'Lighthouse performance',
+    value: '89',
+    note: 'Mobile. Was 56 before the swirl fix.',
+  },
   {
     icon: 'bundle',
     label: 'Initial JS (gzip)',

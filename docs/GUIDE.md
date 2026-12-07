@@ -118,6 +118,7 @@ The file is on a Pro plan, so Light/Dark are real variable modes. A few limits r
 
 ## 11. Changelog
 
+- Dec 7, 2026: After the swirl fix, Lighthouse mobile: performance 89 (was 56), total blocking time 160 ms (was 24.5 s), SEO 100 (was 92), accessibility and best practices 100. Case study Results updated.
 - Dec 7, 2026: First Lighthouse run (mobile): accessibility 100, best practices 100, SEO 92, performance 56. The intro swirl was drawing on the CPU on the GPU-less test phone (24.5 s of blocking time); it now freezes on a still frame when the browser reports software WebGL or frames run under ~20 fps. Added robots.txt (SEO). Case study Results now show measured values with notes, and What's next was rewritten from the audit.
 - Dec 7, 2026: In dev, Storybook links (home 'View the design system', intro card, case study) now open the deployed Storybook instead of localhost:6006, which only worked with `npm run storybook` running. Override with VITE_STORYBOOK_URL.
 - Dec 7, 2026: Sync audit. Figma variables, text styles and effect styles match code value-for-value (68 primitives, 43 semantic × 2 modes, 6 radius, 33 spacing, 13 typography, 11 text styles, 3 effects); only media-fg and media-muted scopes differ. All 37 Code Connect links resolve. Not yet in Figma: BarChart, Timeline and 14 newer icons. No stories yet: Skeleton, Spinner, ThemeToggle.
