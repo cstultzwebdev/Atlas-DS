@@ -10,6 +10,7 @@ import {
   Progress,
   Slider,
   Switch,
+  ToastProvider,
   ToggleGroup,
   useToast,
 } from '@/components/ui';
@@ -36,6 +37,15 @@ const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '
  * Popover (help), ConfirmDialog/AlertDialog (reset mid-session) and Toast (session complete).
  */
 export default function TrainPage() {
+  // Toasts are only used here, so their provider loads with this page, not the app shell.
+  return (
+    <ToastProvider>
+      <TrainSession />
+    </ToastProvider>
+  );
+}
+
+function TrainSession() {
   useDocumentTitle('Train');
   const [rounds, setRounds] = useState('5');
   const [workSeconds, setWorkSeconds] = useState(60);

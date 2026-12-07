@@ -1,6 +1,9 @@
 {
   "name": "atlas",
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "version": "0.1.0",
   "description": "Atlas — a token-driven React design system and app starter (Figma → Tailwind v4 → React → Storybook), built with an AI-assisted workflow.",
   "type": "module",

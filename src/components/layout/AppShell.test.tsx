@@ -26,6 +26,8 @@ function renderShell(path: string) {
 }
 
 const introTitle = () => screen.queryByRole('heading', { name: 'Atlas Design System' });
+/** The intro is lazy-loaded, so wait for its chunk. */
+const findIntroTitle = () => screen.findByRole('heading', { name: 'Atlas Design System' });
 const markIntroSeen = () => sessionStorage.setItem(INTRO_SEEN_KEY, '1');
 
 beforeEach(() => sessionStorage.clear());
@@ -56,10 +58,10 @@ describe('AppShell', () => {
     expect(within(nav).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
   });
 
-  it('shows the intro on a first visit to /, with the app inert behind it', () => {
+  it('shows the intro on a first visit to /, with the app inert behind it', async () => {
     renderShell('/');
 
-    expect(introTitle()).toBeInTheDocument();
+    expect(await findIntroTitle()).toBeInTheDocument();
     expect(screen.getByText('Home page').closest('[inert]')).not.toBeNull();
   });
 
@@ -74,7 +76,7 @@ describe('AppShell', () => {
     const user = userEvent.setup();
     renderShell('/');
 
-    await user.click(screen.getByRole('button', { name: 'Enter the app' }));
+    await user.click(await screen.findByRole('button', { name: 'Enter the app' }));
 
     await waitFor(() => expect(introTitle()).toBeNull());
     expect(sessionStorage.getItem(INTRO_SEEN_KEY)).toBe('1');
@@ -90,6 +92,6 @@ describe('AppShell', () => {
 
     await user.click(screen.getByRole('link', { name: 'Atlas' }));
 
-    expect(introTitle()).toBeInTheDocument();
+    expect(await findIntroTitle()).toBeInTheDocument();
   });
 });

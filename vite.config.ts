@@ -17,6 +17,17 @@ export default defineConfig({
   },
   build: {
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        // React + router change rarely, so they get their own long-cached file. A deploy that
+        // only touches app code then re-downloads the small app chunk, not the whole runtime.
+        manualChunks(id) {
+          if (/[\\/]node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/.test(id)) {
+            return 'react';
+          }
+        },
+      },
+    },
   },
   test: {
     coverage: {

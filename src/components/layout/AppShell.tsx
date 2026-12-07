@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { ThemeToggle } from '@/components/ui';
-import { IntroScreen, useIntroGate } from '@/features/intro';
+import { useIntroGate } from '@/features/intro/introGate';
 import { cn } from '@/lib/cn';
 import { storybookUrl } from '@/lib/env';
 
@@ -11,6 +11,14 @@ import { storybookUrl } from '@/lib/env';
  *   Guitar: Fretboard / Keys / Quiz / Ear trainer
  *   BJJ:    Positions / Transitions / Quiz / Drill timer
  */
+/**
+ * The intro (and its WebGL shader) is its own chunk: deep links and returning visitors never
+ * download it. It loads in parallel with the page chunk, so the cover isn't delayed.
+ */
+const IntroScreen = lazy(() =>
+  import('@/features/intro/IntroScreen').then((m) => ({ default: m.IntroScreen })),
+);
+
 const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/explore', label: 'Explore' },
@@ -36,11 +44,14 @@ export function AppShell() {
   return (
     <>
       {intro.phase !== 'gone' && (
-        <IntroScreen
-          onEnter={intro.dismiss}
-          leaving={intro.phase === 'leaving'}
-          entering={intro.reopened}
-        />
+        // While the chunk loads, a plain dark cover keeps the page from flashing underneath.
+        <Suspense fallback={<div data-theme="dark" className="fixed inset-0 z-50 bg-bg" />}>
+          <IntroScreen
+            onEnter={intro.dismiss}
+            leaving={intro.phase === 'leaving'}
+            entering={intro.reopened}
+          />
+        </Suspense>
       )}
       <div className="flex min-h-dvh flex-col" inert={introOpen}>
         <a
