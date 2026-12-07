@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { ThemeToggle } from '@/components/ui';
-import { useIntroGate } from '@/features/intro/introGate';
+import { introShowsOnThisLoad, useIntroGate } from '@/features/intro/introGate';
 import { cn } from '@/lib/cn';
 import { storybookUrl } from '@/lib/env';
 
@@ -13,11 +13,13 @@ import { storybookUrl } from '@/lib/env';
  */
 /**
  * The intro (and its WebGL shader) is its own chunk: deep links and returning visitors never
- * download it. It loads in parallel with the page chunk, so the cover isn't delayed.
+ * download it. When this load will open on the cover, start fetching it as soon as this
+ * module runs, in parallel with the mock API boot, instead of waiting for the first render.
+ * The cover title is the page's largest paint, so a late chunk would delay LCP.
  */
-const IntroScreen = lazy(() =>
-  import('@/features/intro/IntroScreen').then((m) => ({ default: m.IntroScreen })),
-);
+const loadIntro = () => import('@/features/intro/IntroScreen');
+if (introShowsOnThisLoad()) void loadIntro();
+const IntroScreen = lazy(() => loadIntro().then((m) => ({ default: m.IntroScreen })));
 
 const NAV = [
   { to: '/', label: 'Home', end: true },

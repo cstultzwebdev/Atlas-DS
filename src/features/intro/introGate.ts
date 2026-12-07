@@ -34,6 +34,13 @@ function sessionStore(): Storage | null {
   }
 }
 
+/** Will this page load open on the intro? (Same rule as the gate, for the current URL.) */
+export function introShowsOnThisLoad(): boolean {
+  if (typeof window === 'undefined') return false;
+  const { pathname, search } = window.location;
+  return shouldShowIntro({ pathname, search, storage: sessionStore() });
+}
+
 export type IntroPhase = 'shown' | 'leaving' | 'gone';
 
 /**
