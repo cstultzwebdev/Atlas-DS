@@ -134,19 +134,28 @@ export const aiWorkflow: {
   ],
 };
 
-/** Fill these in from real runs (Lighthouse, `npm run test:coverage`, bundle analyzer). */
+/**
+ * Measured, not estimated. Lighthouse: PageSpeed Insights (Lighthouse 13, mobile) on the live
+ * home page. Initial JS: gzip size of the scripts a first visit downloads. Coverage: run
+ * `npm run test:coverage` and copy the "All files" lines figure.
+ */
 export type ResultIcon = 'a11y' | 'performance' | 'bundle' | 'coverage';
 
-export const results: { icon: ResultIcon; label: string; value: string | null }[] = [
-  { icon: 'a11y', label: 'Lighthouse accessibility', value: null },
+export const results: { icon: ResultIcon; label: string; value: string | null; note?: string }[] = [
+  { icon: 'a11y', label: 'Lighthouse accessibility', value: '100', note: 'Mobile, live site' },
   { icon: 'performance', label: 'Lighthouse performance', value: null },
-  { icon: 'bundle', label: 'Initial JS (gzip)', value: null },
+  {
+    icon: 'bundle',
+    label: 'Initial JS (gzip)',
+    value: '198 KB',
+    note: 'App code. The demo’s mock API adds 99 KB.',
+  },
   { icon: 'coverage', label: 'Unit test coverage', value: null },
 ];
 
 export const nextSteps = [
-  'Pick the concept (guitar or jiu-jitsu) and connect the first real third-party API',
-  'Add Dialog, Tabs and Select to the system with keyboard-tested stories',
-  'Visual regression with Chromatic on every PR',
-  'Move Dark to a true Figma variable mode when on a paid plan',
+  'Connect a real BJJ data source through the Netlify proxy; the app runs on MSW mocks today',
+  'Split the 198 KB entry bundle: lazy-load the intro shader and the heavier components per route',
+  'Visual regression tests with Playwright screenshots on every pull request',
+  'Bring BarChart, Timeline and the newer icons into Figma, with Code Connect',
 ];

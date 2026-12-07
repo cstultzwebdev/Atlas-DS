@@ -358,8 +358,9 @@ export default function CaseStudyPage() {
                 <div className="flex flex-col gap-1">
                   <dt className="type-caption text-fg-muted">{r.label}</dt>
                   <dd className={r.value ? 'type-display-md' : 'type-body-sm text-fg-muted'}>
-                    {r.value ?? 'Add after first deploy'}
+                    {r.value ?? 'Measuring'}
                   </dd>
+                  {r.note && <dd className="type-caption text-fg-muted">{r.note}</dd>}
                 </div>
               </div>
             );

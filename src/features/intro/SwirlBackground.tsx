@@ -17,6 +17,17 @@ const PIXEL_RATIO = 1;
 /** Where a still frame sits on the shader clock when motion is reduced. */
 const STILL_AT_SECONDS = 12;
 
+/**
+ * Frame budget. If the first frames average slower than this (under ~20 fps), the device
+ * is drawing the shader on the CPU and each frame blocks the main thread, so we freeze on
+ * the current frame instead of animating. Lighthouse's emulated phone hit this: 24 s of
+ * blocking time before the check existed.
+ */
+const SLOW_FRAME_MS = 50;
+/** The first frames include shader warm-up, even on a GPU, so they don't count. */
+const WARMUP_FRAMES = 3;
+const SAMPLE_FRAMES = 8;
+
 interface SwirlBackgroundProps {
   className?: string;
 }
@@ -24,6 +35,7 @@ interface SwirlBackgroundProps {
 /**
  * Full-bleed animated swirl behind the intro. Decorative: `aria-hidden`, no focus.
  * - `prefers-reduced-motion: reduce` → one still frame, no animation loop.
+ * - Software WebGL, or frames slower than ~20 fps → freezes on a still frame.
  * - Pauses while the tab is hidden.
  * - No WebGL → the canvas stays transparent and the parent's `bg-bg` shows through.
  */
@@ -55,20 +67,43 @@ export function SwirlBackground({ className }: SwirlBackgroundProps) {
     let start = performance.now();
     let pausedAt: number | null = null;
 
+    // Too slow to animate: software WebGL from the start, or measured below.
+    let tooSlow = r.software;
+    let last = 0;
+    let warmed = 0;
+    let sampled = 0;
+    let sampledMs = 0;
+    const still = () => reduceMotion.matches || tooSlow;
+
     const drawStill = () => r.draw(STILL_AT_SECONDS);
     const tick = (now: number) => {
       r.draw(STILL_AT_SECONDS + (now - start) / 1000);
+      if (last && warmed < WARMUP_FRAMES) {
+        warmed += 1;
+      } else if (last && sampled < SAMPLE_FRAMES) {
+        sampledMs += now - last;
+        sampled += 1;
+        if (sampled === SAMPLE_FRAMES && sampledMs / SAMPLE_FRAMES > SLOW_FRAME_MS) {
+          tooSlow = true; // keep the frame we just drew; stop the loop
+          return;
+        }
+      }
+      last = now;
       frame = requestAnimationFrame(tick);
     };
     const play = () => {
       cancelAnimationFrame(frame);
-      if (reduceMotion.matches) drawStill();
+      last = 0;
+      warmed = 0;
+      sampled = 0;
+      sampledMs = 0;
+      if (still()) drawStill();
       else frame = requestAnimationFrame(tick);
     };
 
     const onResize = () => {
       r.resize(PIXEL_RATIO);
-      if (reduceMotion.matches) drawStill();
+      if (still()) drawStill();
     };
     const onVisibility = () => {
       if (document.hidden) {

@@ -102,6 +102,8 @@ void main() {
 `;
 
 export interface SwirlRenderer {
+  /** True when the browser warned it can only render without a GPU (software WebGL). */
+  readonly software: boolean;
   /** Draw one frame at `seconds` on the shader's clock. */
   draw(seconds: number): void;
   /** Match the drawing buffer to the canvas's CSS size × pixel ratio. */
@@ -128,12 +130,21 @@ export function createSwirlRenderer(
   colors: SwirlColors,
   params: SwirlParams = SWIRL_DEFAULTS,
 ): SwirlRenderer | null {
-  const gl = canvas.getContext('webgl', {
+  const attrs: WebGLContextAttributes = {
     antialias: false,
     alpha: false,
     preserveDrawingBuffer: false,
+  };
+  // Ask for a GPU-backed context first. If the browser would fall back to software
+  // rendering (no GPU, blocklisted driver, headless test runs) this returns null, and
+  // we take the software context but report it so the caller can skip the animation.
+  const strict: WebGLRenderingContext | null = canvas.getContext('webgl', {
+    ...attrs,
+    failIfMajorPerformanceCaveat: true,
   });
+  const gl: WebGLRenderingContext | null = strict ?? canvas.getContext('webgl', attrs);
   if (!gl) return null;
+  const software = !strict;
 
   const program = gl.createProgram();
   if (!program) return null;
@@ -166,6 +177,7 @@ export function createSwirlRenderer(
   gl.uniform3fv(u('u_tintB'), colors.tintB);
 
   return {
+    software,
     resize(pixelRatio) {
       const w = Math.max(1, Math.round(canvas.clientWidth * pixelRatio));
       const h = Math.max(1, Math.round(canvas.clientHeight * pixelRatio));
