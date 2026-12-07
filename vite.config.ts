@@ -22,7 +22,13 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/**/*.stories.tsx', 'src/**/*.figma.tsx', 'src/mocks/**', 'src/main.tsx'],
+      exclude: [
+        'src/**/*.stories.tsx',
+        // Code Connect templates run inside Figma, never in the app.
+        'src/**/*.figma.ts',
+        'src/mocks/**',
+        'src/main.tsx',
+      ],
     },
     projects: [
       {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 
 import { Tabs, TabsList, TabsPanel, TabsTab } from './Tabs';
 
@@ -43,6 +43,8 @@ export const KeyboardNavigation: Story = {
     await expect(second).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(second).toHaveAttribute('aria-selected', 'true');
+    // Panels animate: the old one stays mounted (inert) until its exit transition ends.
+    await waitFor(() => expect(canvas.getAllByRole('tabpanel')).toHaveLength(1));
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Where you can go from here.');
   },
 };

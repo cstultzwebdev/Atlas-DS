@@ -16,9 +16,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    // every tool is a real link to its docs
+    // every tool is a real link to its docs, plus one footnote link to the full registry
+    const registry = canvas.getByRole('link', { name: /docs\/TOOLS\.md/ });
     const links = canvas.getAllByRole('link');
-    await expect(links).toHaveLength(TOOLS.length);
+    await expect(links.filter((link) => link !== registry)).toHaveLength(TOOLS.length);
     for (const link of links)
       await expect(link).toHaveAttribute('href', expect.stringMatching(/^https:\/\//));
   },

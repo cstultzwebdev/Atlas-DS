@@ -10,7 +10,7 @@ import { Popover } from './Popover';
 import { Progress } from './Progress';
 import { RadioGroup } from './RadioGroup';
 import { Slider } from './Slider';
-import { ToastProvider, useToast } from './Toast';
+import { useToast } from './Toast';
 import { ToggleGroup } from './ToggleGroup';
 import { Tooltip, TooltipProvider } from './Tooltip';
 
@@ -101,15 +101,16 @@ function ToastDemo() {
 export const ToastStory: Story = {
   name: 'Toast',
   parameters: { design: { type: 'figma', url: `${FIGMA}11-268` } },
-  render: () => (
-    <ToastProvider>
-      <ToastDemo />
-    </ToastProvider>
-  ),
+  // No ToastProvider here: .storybook/preview.tsx already wraps every story in one, and a
+  // second provider adds a second "Notifications" landmark (axe: landmark-unique).
+  render: () => <ToastDemo />,
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Success toast' }));
     await waitFor(async () => expect(await screen.findByText('Progress saved')).toBeVisible());
-    await userEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
+    // Base UI keeps the close button aria-hidden until the stack is expanded (hover/focus),
+    // so the toast is announced without the extra button. Hover the toast, like a mouse user.
+    await userEvent.hover(screen.getByRole('dialog', { name: 'Progress saved' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Dismiss notification' }));
     await waitFor(() => expect(screen.queryByText('Progress saved')).toBeNull());
   },
 };

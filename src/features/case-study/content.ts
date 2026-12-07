@@ -137,7 +137,7 @@ export const aiWorkflow: {
 /**
  * Measured, not estimated. Lighthouse: PageSpeed Insights (Lighthouse 13, mobile) on the live
  * home page. Initial JS: gzip size of the scripts a first visit downloads. Coverage: run
- * `npm run test:coverage` and copy the "All files" lines figure.
+ * `npm run test:coverage` (unit + Storybook projects) and copy the "All files" lines figure.
  */
 export type ResultIcon = 'a11y' | 'performance' | 'bundle' | 'coverage';
 
@@ -155,7 +155,12 @@ export const results: { icon: ResultIcon; label: string; value: string | null; n
     value: '198 KB',
     note: 'App code. The demo’s mock API adds 99 KB.',
   },
-  { icon: 'coverage', label: 'Unit test coverage', value: null },
+  {
+    icon: 'coverage',
+    label: 'Test coverage (lines)',
+    value: '68%',
+    note: '152 unit and Storybook tests, all passing.',
+  },
 ];
 
 export const nextSteps = [

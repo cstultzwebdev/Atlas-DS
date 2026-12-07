@@ -22,7 +22,7 @@
     "format:check": "prettier --check .",
     "test": "vitest --project unit",
     "test:run": "vitest run --project unit",
-    "test:coverage": "vitest run --project unit --coverage",
+    "test:coverage": "vitest run --coverage",
     "test:storybook": "vitest run --project storybook",
     "test:e2e": "playwright test",
     "storybook": "npm run tokens && storybook dev -p 6006",

@@ -10,15 +10,9 @@
       "blocks": [
         {
           "type": "table",
-          "head": [
-            "Where",
-            "What you’ll find"
-          ],
+          "head": ["Where", "What you’ll find"],
           "rows": [
-            [
-              "Cover page",
-              "The cover artboard and this guide."
-            ],
+            ["Cover page", "The cover artboard and this guide."],
             [
               "Foundations page",
               "Every color role in light and dark, the Tailwind palette, text styles, radius and shadows."
@@ -52,31 +46,13 @@
         },
         {
           "type": "table",
-          "head": [
-            "In Figma",
-            "In code"
-          ],
+          "head": ["In Figma", "In code"],
           "rows": [
-            [
-              "color/surface-raised",
-              "bg-surface-raised (var(--color-surface-raised))"
-            ],
-            [
-              "spacing/4 · spacing/0_5",
-              "p-4 · p-0.5 (Figma doesn’t allow “.” in names)"
-            ],
-            [
-              "radius/lg · shadow/md",
-              "rounded-lg · shadow-md"
-            ],
-            [
-              "type/body-sm",
-              "type-body-sm"
-            ],
-            [
-              "variant · size=sm|md|lg · tone",
-              "The same props on the React component"
-            ]
+            ["color/surface-raised", "bg-surface-raised (var(--color-surface-raised))"],
+            ["spacing/4 · spacing/0_5", "p-4 · p-0.5 (Figma doesn’t allow “.” in names)"],
+            ["radius/lg · shadow/md", "rounded-lg · shadow-md"],
+            ["type/body-sm", "type-body-sm"],
+            ["variant · size=sm|md|lg · tone", "The same props on the React component"]
           ]
         }
       ]
@@ -210,23 +186,14 @@
         },
         {
           "type": "table",
-          "head": [
-            "Limit",
-            "What we do instead"
-          ],
+          "head": ["Limit", "What we do instead"],
           "rows": [
-            [
-              "No “.” in variable names",
-              "Half steps are spacing/0_5"
-            ],
+            ["No “.” in variable names", "Half steps are spacing/0_5"],
             [
               "Code Connect publishing (Organization+)",
               "Templates ready in the repo (*.figma.ts, Code Connect 2); Storybook shows Figma frames meanwhile"
             ],
-            [
-              "Variables REST API (Enterprise)",
-              "Own free plugin + npm run tokens:pull"
-            ],
+            ["Variables REST API (Enterprise)", "Own free plugin + npm run tokens:pull"],
             [
               "Back on Starter?",
               "FIGMA_MODES=false npm run tokens ships Dark as its own collection"
@@ -240,49 +207,26 @@
       "blocks": [
         {
           "type": "table",
-          "head": [
-            "Path",
-            "What"
-          ],
+          "head": ["Path", "What"],
           "rows": [
-            [
-              "tokens/",
-              "Source of truth for colors, type, radius, shadow"
-            ],
-            [
-              "src/components/ui/",
-              "Components (Base UI + our classes), stories, tests"
-            ],
-            [
-              "figma/plugin/",
-              "Atlas Tokens: free sync plugin (tokens + guide)"
-            ],
+            ["tokens/", "Source of truth for colors, type, radius, shadow"],
+            ["src/components/ui/", "Components (Base UI + our classes), stories, tests"],
+            ["figma/plugin/", "Atlas Tokens: free sync plugin (tokens + guide)"],
             [
               "figma/scripts/",
               "build-playground.js: rebuilds the Playground from the Components page"
             ],
-            [
-              "figma/guide.json",
-              "This guide's content"
-            ],
-            [
-              "docs/COMPONENT-SPECS.md",
-              "Every component → its Tailwind classes and node IDs"
-            ],
-            [
-              "docs/CASE-STUDY-NOTES.md",
-              "Running log of decisions for the portfolio write-up"
-            ],
-            [
-              "docs/TOOLS.md",
-              "Every tool used, with docs links"
-            ]
+            ["figma/guide.json", "This guide's content"],
+            ["docs/COMPONENT-SPECS.md", "Every component → its Tailwind classes and node IDs"],
+            ["docs/CASE-STUDY-NOTES.md", "Running log of decisions for the portfolio write-up"],
+            ["docs/TOOLS.md", "Every tool used, with docs links"]
           ]
         }
       ]
     }
   ],
   "changelog": [
+    "Dec 7, 2026: `npm run test:coverage` now runs unit and Storybook tests together: 152 tests passing, 68% line coverage (unit-only was 18.9%). Fixed the Node-env test setup, the Code Connect coverage exclude, and five stale story tests (ToolsUsed, Tabs, Toast, two Select picks). Case study Results complete.",
     "Dec 7, 2026: After the swirl fix, Lighthouse mobile: performance 89 (was 56), total blocking time 160 ms (was 24.5 s), SEO 100 (was 92), accessibility and best practices 100. Case study Results updated.",
     "Dec 7, 2026: First Lighthouse run (mobile): accessibility 100, best practices 100, SEO 92, performance 56. The intro swirl was drawing on the CPU on the GPU-less test phone (24.5 s of blocking time); it now freezes on a still frame when the browser reports software WebGL or frames run under ~20 fps. Added robots.txt (SEO). Case study Results now show measured values with notes, and What's next was rewritten from the audit.",
     "Dec 7, 2026: In dev, Storybook links (home 'View the design system', intro card, case study) now open the deployed Storybook instead of localhost:6006, which only worked with `npm run storybook` running. Override with VITE_STORYBOOK_URL.",

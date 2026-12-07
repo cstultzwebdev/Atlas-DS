@@ -42,6 +42,9 @@ export const PickWithMouse: Story = {
     await userEvent.click(option);
     await waitFor(() => expect(trigger).toHaveTextContent('Advanced'));
     await expect(args.onValueChange).toHaveBeenCalledWith('advanced');
+    // Let the popup finish closing before the story ends: the axe check runs next, and
+    // mid-exit the list and Base UI's focus guards are still in the DOM.
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
   },
 };
 
@@ -54,5 +57,8 @@ export const PickWithKeyboard: Story = {
     await screen.findByRole('listbox');
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
     await waitFor(() => expect(trigger).not.toHaveTextContent('All categories'));
+    // Let the popup finish closing before the story ends: the axe check runs next, and
+    // mid-exit the list and Base UI's focus guards are still in the DOM.
+    await waitFor(() => expect(screen.queryByRole('listbox')).toBeNull());
   },
 };
