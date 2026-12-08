@@ -11,6 +11,7 @@ export * from './Card';
 export * from './Chat';
 export * from './Checkbox';
 export * from './Chip';
+export * from './Combobox';
 export * from './Dialog';
 export * from './FileUpload';
 export * from './Input';

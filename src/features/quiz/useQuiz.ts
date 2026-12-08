@@ -1,58 +1,64 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 
-import type { Entry } from '@/features/entries/schemas';
-
-export interface Question {
-  answer: Entry;
-  options: Entry[];
+/** Right only when exactly the right options are picked (order doesn't matter). */
+export function isCorrect(answers: readonly string[], picked: readonly string[]): boolean {
+  return answers.length === picked.length && answers.every((a) => picked.includes(a));
 }
 
-function shuffle<T>(arr: readonly T[], rand: () => number): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
+export const randomSeed = () => Math.floor(Math.random() * 2 ** 31);
 
-/** Build a multiple-choice question: one correct entry plus distractors. Pure → easy to test. */
-export function makeQuestion(
-  pool: readonly Entry[],
-  optionCount = 3,
-  rand = Math.random,
-): Question | null {
-  if (pool.length < optionCount) return null;
-  const options = shuffle(pool, rand).slice(0, optionCount);
-  const answer = options[Math.floor(rand() * options.length)]!;
-  return { answer, options };
-}
-
-export function useQuiz(pool: readonly Entry[]) {
-  const [round, setRound] = useState(0);
-  const [picked, setPicked] = useState<string | null>(null);
+/**
+ * Score and the current/next seed. The next seed is known ahead of time, so the next question
+ * can be fetched while the player reads the answer.
+ */
+export function useQuiz() {
+  const [seed, setSeed] = useState(randomSeed);
+  const [nextSeed, setNextSeed] = useState(randomSeed);
   const [score, setScore] = useState({ correct: 0, total: 0 });
 
-  // New question each round (round is the intentional trigger).
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const question = useMemo(() => makeQuestion(pool), [pool, round]);
-
-  const answer = useCallback(
-    (id: string) => {
-      if (picked || !question) return;
-      setPicked(id);
-      setScore((s) => ({
-        correct: s.correct + (id === question.answer.id ? 1 : 0),
-        total: s.total + 1,
-      }));
-    },
-    [picked, question],
+  const record = useCallback(
+    (correct: boolean) =>
+      setScore((s) => ({ correct: s.correct + (correct ? 1 : 0), total: s.total + 1 })),
+    [],
   );
 
   const next = useCallback(() => {
-    setPicked(null);
-    setRound((r) => r + 1);
-  }, []);
+    setSeed(nextSeed);
+    setNextSeed(randomSeed());
+  }, [nextSeed]);
 
-  return { question, picked, score, answer, next };
+  return { seed, nextSeed, score, record, next };
+}
+
+/** Picked options for one question; single-answer questions are checked on the first click. */
+export function useAnswer(
+  answers: readonly string[],
+  multiple: boolean,
+  onChecked: (correct: boolean) => void,
+) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const [checked, setChecked] = useState(false);
+
+  const check = useCallback(
+    (ids: string[]) => {
+      setChecked(true);
+      onChecked(isCorrect(answers, ids));
+    },
+    [answers, onChecked],
+  );
+
+  const choose = useCallback(
+    (id: string) => {
+      if (checked) return;
+      if (!multiple) {
+        setPicked([id]);
+        check([id]);
+        return;
+      }
+      setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+    },
+    [checked, multiple, check],
+  );
+
+  return { picked, checked, choose, check: () => check(picked) };
 }

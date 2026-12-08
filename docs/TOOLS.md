@@ -93,3 +93,9 @@ Every third-party product used in Atlas, with its documentation, for the case st
 | [IBJJF: 2023 World Championships Submission Breakdown](https://ibjjf.com/news/2023-world-championships-submission-breakdown) | Black-belt finishes by submission type (chart 1) |
 | [BJJ Heroes: IBJJF World Championships 2022 Statistics](https://bjjheroes.com/?p=12800)                                      | Worlds submission rate by year (chart 2)         |
 | Wikipedia, Graciemag, The National, FloGrappling (links on the page)                                                         | BJJ history timeline                             |
+
+## Data sources (Explore page)
+
+| Source                                                                                     | Used for                                                                                                                           | License       |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| [GrappleMap](https://github.com/Eelis/GrappleMap) by Eelis van der Weegen and contributors | 601 named no-gi positions and 1,485 transitions as 3D stick figures, served by `/api/positions` (`netlify/functions/positions.ts`) | Public domain |

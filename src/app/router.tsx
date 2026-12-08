@@ -19,7 +19,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'explore/:id',
-        lazy: () => import('@/pages/EntryPage').then((m) => ({ Component: m.default })),
+        lazy: () => import('@/pages/PositionPage').then((m) => ({ Component: m.default })),
       },
       {
         path: 'quiz',

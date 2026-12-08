@@ -6,3 +6,6 @@ public/mockServiceWorker.js
 src/styles/tokens.css
 src/styles/tokens.generated.ts
 figma/variables.json
+# GrappleMap source and generated graph (machine-written, multi-MB)
+data/grapplemap/GrappleMap.txt
+src/features/positions/server/*.json

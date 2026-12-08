@@ -17,6 +17,8 @@
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "tokens:pull": "node scripts/pull-figma-tokens.mjs",
+    "grapplemap": "node scripts/build-grapplemap.mjs",
+    "grapplemap:check": "node scripts/build-grapplemap.mjs --check",
     "guide": "node scripts/build-guide.mjs",
     "typecheck": "tsc -b",
     "lint": "eslint .",
@@ -32,7 +34,7 @@
     "build-storybook": "npm run tokens && storybook build",
     "screenshots": "node scripts/screenshots.mjs",
     "figma:connect": "figma connect publish",
-    "ci": "npm run tokens:check && npm run lint && npm run typecheck && npm run test:run && npm run build",
+    "ci": "npm run tokens:check && npm run grapplemap:check && npm run lint && npm run typecheck && npm run test:run && npm run build",
     "prepare": "husky"
   },
   "dependencies": {
@@ -96,7 +98,8 @@
       "prettier --write"
     ],
     "*.{json,md,mdx,css,yml}": "prettier --write",
-    "tokens/*.json": "node scripts/build-tokens.mjs"
+    "tokens/*.json": "node scripts/build-tokens.mjs",
+    "data/grapplemap/*.txt": "node scripts/build-grapplemap.mjs"
   },
   "msw": {
     "workerDirectory": [

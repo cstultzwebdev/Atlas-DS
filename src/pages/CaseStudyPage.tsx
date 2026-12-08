@@ -69,7 +69,7 @@ const SCREENS = [
   {
     to: '/train',
     title: 'Train',
-    note: 'Timer logic is a pure reducer; Web Audio cues on every phase change.',
+    note: 'Rolls are seeded walks through the GrappleMap graph, chained on the server into one animation.',
   },
 ];
 

@@ -1,7 +1,10 @@
 import { delay, http, HttpResponse } from 'msw';
 
+import type { GrappleMapData } from '@/features/positions/server/grapplemap';
+
 import { entries } from './data';
 import { history, submissionStats } from './insights';
+import { positionHandlers, samplePositionHandlers } from './positions';
 
 /**
  * Mock API used by the dev server (VITE_USE_MOCKS=true), Storybook and unit tests.
@@ -41,4 +44,17 @@ export const handlers = [
     await delay(250);
     return HttpResponse.json(history);
   }),
+
+  // Positions + quiz: production calls the real APIs (netlify/functions/positions.ts, quiz.ts, roll.ts), so no mock there
+  // (unhandled requests pass through). Dev gets the full GrappleMap graph, loaded on first use;
+  // tests get the small sample.
+  ...(import.meta.env.PROD
+    ? []
+    : import.meta.env.MODE === 'test'
+      ? samplePositionHandlers
+      : positionHandlers(() =>
+          import('@/features/positions/server/grapplemap.generated.json').then(
+            (m) => m.default as GrappleMapData,
+          ),
+        )),
 ];

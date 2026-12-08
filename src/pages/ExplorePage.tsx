@@ -1,7 +1,7 @@
-import { EntryExplorer } from '@/features/entries/EntryExplorer';
+import { PositionExplorer } from '@/features/positions';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 export default function ExplorePage() {
   useDocumentTitle('Explore');
-  return <EntryExplorer />;
+  return <PositionExplorer />;
 }
