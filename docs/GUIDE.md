@@ -4,18 +4,18 @@
 
 _A plain-language guide to this Figma file and how it connects to the code. Updated as the project changes. Check the changelog at the bottom._
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-08
 
 ## 1. What’s in this file
 
-| Where                 | What you’ll find                                                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cover page            | The cover artboard and this guide.                                                                                                                |
-| Foundations page      | Every color role in light and dark, the Tailwind palette, text styles, radius and shadows.                                                        |
-| Components → Review   | Every component in light and dark. Start here to see the whole system at a glance.                                                                |
-| Use cases page        | Landing, About, Contact and Dashboard pages built only from our components and tokens, plus shared Patterns (header, footer, sidebar, stat tile). |
-| Playground page       | One instance of every real component, in a Light section and a Dark section. One click selects the component; test properties here.               |
-| Components → sections | Icons · Actions · Display · Forms · Navigation · Overlays & feedback. 36 component sets + 12 single components.                                   |
+| Where                 | What you’ll find                                                                                                                                                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Cover page            | The cover artboard and this guide.                                                                                                                                                                                                                                       |
+| Foundations page      | Every color role in light and dark, the Tailwind palette, text styles, radius and shadows.                                                                                                                                                                               |
+| Components → Review   | Every component in light and dark. Start here to see the whole system at a glance.                                                                                                                                                                                       |
+| Use cases page        | Landing, About, Contact, Dashboard and Technique pages built only from our components and tokens, plus shared Patterns (header, footer, sidebar, stat tile) and app patterns from the live site: Stick figure (default and tap), Position card and Path finder controls. |
+| Playground page       | One instance of every real component, in a Light section and a Dark section. One click selects the component; test properties here.                                                                                                                                      |
+| Components → sections | Icons (49) · Actions · Display · Forms · Navigation · Overlays & feedback · Chat · Media. 56 component sets + 23 single components.                                                                                                                                      |
 
 ## 2. Names match Tailwind
 
@@ -40,7 +40,22 @@ Take any variable or style name, replace “/” with “-”, and you have the 
 - Every combination of property values exists, so you can change any property in any order. Where two states can’t happen together (dragging + disabled), the disabled look wins.
 - To try a component, use the Playground page: everything there is an instance, so you can change any property safely. Don’t test inside the component sets on the Components page: changing a main component’s values renames that variant, and Figma warns “The properties and values of this variant are conflicting” if another variant already has those values.
 
-## 4. Light and dark
+## 4. Guardrails
+
+Rules this project already learned the hard way. Each one comes from a decision or a bug recorded in the repo (docs/CASE-STUDY-NOTES.md, the ADRs, code comments).
+
+- Components use semantic colour roles only, never a fixed colour. Dark mode is fully token-driven: ring-subtle replaced the last hard-coded colour (Nov 24).
+- The token build checks WCAG contrast on the key semantic pairs in light and dark, and fails if a change breaks AA. Fix the token; don’t work around the check.
+- Change tokens in tokens/*.json, then push them to Figma with the Atlas Tokens plugin (or pull a Figma edit back with npm run tokens:pull). Don’t rename a variable in Figma only: the names are the Tailwind class names.
+- No premium plugins or paid APIs for token sync (ADR 0004). The loop runs on the private Atlas Tokens plugin plus Node.
+- Property names and values match the React props. Conflicting names were fixed on Nov 24, when 318 lost property bindings were restored.
+- Never hide a text layer that holds a text property: Figma drops the override (Stepper.Step lost its number this way). Hide its container or fade it to 0%.
+- A new component ships with a Code Connect template (*.figma.ts), a Storybook story, a row in Components → Review (light and dark) and a Playground rebuild (figma/scripts/build-playground.js).
+- Data shown in the product needs a cited source: “Don’t add a figure without a source” (src/mocks/insights.ts). GrappleMap data is public domain and credited wherever it appears.
+- In the grappling animations, colour follows the action (mover = primary, the one it’s done to = fg-muted) and the A / B markers follow the person. Never use colour to say who is who.
+- Run npm run ci before calling a change done: the first Netlify deploy failed on a type check that tests never ran.
+
+## 5. Light and dark
 
 Colors come from the Semantic collection, which has two modes: Light and Dark. Both point at the Tailwind gray and indigo palettes, so light and dark always match the code.
 
@@ -51,7 +66,7 @@ Colors come from the Semantic collection, which has two modes: Light and Dark. B
 
 > **Theme Studio (live site only)**: The palette button in the site header re-points the semantic roles at another Tailwind brand palette (or a scale generated from any hex) and another neutral, in both modes, and re-runs the token contrast gate. It changes only that visitor's browser, never the tokens or this file. To adopt a theme for real, change the {color.indigo._} and {color.gray._} references in tokens/semantic.*.json, run npm run tokens, then push to Figma.
 
-## 5. Changing a color, size or text style
+## 6. Changing a color, size or text style
 
 The repo’s tokens are the source of truth. Both directions are free, with no premium plugins.
 
@@ -69,7 +84,7 @@ The repo’s tokens are the source of truth. Both directions are free, with no p
 
 > **Never hard-code colors**: Use a role (surface, fg-muted, primary…). If nothing fits, add a new role to tokens/semantic.*.json instead of picking a raw palette color.
 
-## 6. Adding a new component
+## 7. Adding a new component
 
 1. Design it in the right section, using variables for every color, spacing and radius value.
 2. Name the layers after Base UI parts if it’s interactive, and name states after Base UI’s attributes (highlighted, open…).
@@ -82,19 +97,19 @@ The repo’s tokens are the source of truth. Both directions are free, with no p
 /new-component Tooltip https://www.figma.com/design/YGMTl0dvcjLKzUhjeJDdhf?node-id=11-222
 ```
 
-## 7. Cover art and motion
+## 8. Cover art and motion
 
 - The background is the Atlas Swirl shader (layer: Motion / Swirl background). Select it and open the fill to adjust Speed, Swirl, Intensity, Scale, Grain and colors.
 - The statue (Art / Farnese Atlas) uses Luminosity blend plus a gradient mask (Mask / fade) so it dissolves into the motion. Change the photo’s opacity to make it stronger or quieter.
 - Keep the photo credit (bottom-right). The photo is CC BY-SA 4.0 by Lalupa via Wikimedia Commons.
 
-## 8. Keeping this guide up to date
+## 9. Keeping this guide up to date
 
 1. Edit figma/guide.json in the repo (Claude does this as part of each change) and add a changelog line.
 2. Run npm run guide to refresh docs/GUIDE.md.
 3. In Figma: Atlas Tokens → Update guide → pick figma/guide.json. The guide frame on the Cover page is rebuilt in place.
 
-## 9. Plan limits (and workarounds)
+## 10. Plan limits (and workarounds)
 
 The file is on a Pro plan, so Light/Dark are real variable modes. A few limits remain:
 
@@ -105,7 +120,7 @@ The file is on a Pro plan, so Light/Dark are real variable modes. A few limits r
 | Variables REST API (Enterprise)         | Own free plugin + npm run tokens:pull                                                            |
 | Back on Starter?                        | FIGMA_MODES=false npm run tokens ships Dark as its own collection                                |
 
-## 10. Where things live in the repo
+## 11. Where things live in the repo
 
 | Path                     | What                                                                  |
 | ------------------------ | --------------------------------------------------------------------- |
@@ -118,8 +133,12 @@ The file is on a Pro plan, so Light/Dark are real variable modes. A few limits r
 | docs/CASE-STUDY-NOTES.md | Running log of decisions for the portfolio write-up                   |
 | docs/TOOLS.md            | Every tool used, with docs links                                      |
 
-## 11. Changelog
+## 12. Changelog
 
+- Dec 8, 2026: Figma caught up with code: 17 icons (compass, network, circle-help, timer, contrast, palette, type, eye, user, clock, layers, accessibility, gauge, package, shield-check, arrow-left-right, route), Logo, Timeline (+ Timeline.Item) and BarChart (+ BarChart.Row, default · hover · dimmed), with Code Connect templates. Their sample content is real Insights data (IBJJF 2023 Worlds breakdown, BJJ history), not placeholders.
+- Dec 8, 2026: Combobox matches the code: Clear button (showClear), optional leading icon (showLeadingIcon, off by default) and a group heading in the popup. Use cases › Patterns gains Stick figure (default · tap), Position card and Path finder controls. Review rows and the Playground were rebuilt; Review / Dark no longer overlaps Review / Light.
+- Dec 8, 2026: New Guardrails section, and every new component’s description lists its overrides and the project rules behind them.
+- Dec 8, 2026: Train gains a Path finder tab: the fewest moves from one position to another (or to any guard, pin, back control…) through GrappleMap, up to three different routes, played as one animation. Unnamed moves now read “Transition”, and A / B markers show on every stick figure, not just Train.
 - Dec 7, 2026: Train adds identity markers: an A / B badge above each grappler's head (surface-raised fill, border-strong ring, fg text), so you can follow a person while colour follows the move.
 - Dec 7, 2026: Animations colour by action: the grappler making the move is primary, the one it's done to is fg-muted (Explore moves, Quiz, Train). Train's play-by-play marks moves with A/B chips instead of colour dots, since colour now follows the move rather than the person.
 - Dec 7, 2026: Train is now a simulated no-gi roll: /api/roll strings real GrappleMap moves into a plausible sequence (styles: Balanced, Hunt the finish, Flow roll; 8–40 moves) and plays it as one animation with a follow camera and a clickable play-by-play. At the tap the winner turns success green and the submitted body part of the other grappler lights up danger red. The round timer that used to live here is no longer on the page.

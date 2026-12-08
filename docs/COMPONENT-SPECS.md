@@ -242,9 +242,9 @@ New tokens: `color/media` (black), `media-fg` (white), `media-muted` (gray-300),
 
 ## Icons — section `8:94`
 
-`icon/search` `x` `check` `chevron-down` `chevron-right` `chevron-left` `chevron-up` `arrow-right` `plus` `minus` `info` `alert-triangle` `check-circle` `sun` `moon` `menu` `star` `upload` `calendar` `file` `home` `message-circle` `send` `paperclip` `sparkles` `play` `pause` `volume-2` `volume-x` `maximize` `captions` `rotate-ccw`. 20px on a 24 grid, 2px stroke, round caps, so `lucide-react` is a drop-in match in code. Stroke bound to `color/fg` (= `currentColor`).
+`icon/search` `x` `check` `chevron-down` `chevron-right` `chevron-left` `chevron-up` `arrow-right` `plus` `minus` `info` `alert-triangle` `check-circle` `sun` `moon` `menu` `star` `upload` `calendar` `file` `home` `message-circle` `send` `paperclip` `sparkles` `play` `pause` `volume-2` `volume-x` `maximize` `captions` `rotate-ccw`, and since Dec 8: `compass` `network` `circle-help` `timer` `contrast` `palette` `type` `eye` `user` `clock` `layers` `accessibility` `gauge` `package` `shield-check` `arrow-left-right` `route` (49 in all). 20px on a 24 grid, 2px stroke, round caps, so `lucide-react` is a drop-in match in code. Stroke bound to `color/fg` (= `currentColor`).
 
-## BarChart · 🆕 (code first, Figma later)
+## BarChart — `755:3273` (row `761:3411`) · ✅ in Figma and code (Dec 8, 2026)
 
 Ranked horizontal bars for one series. `title` (names the series, so no legend), `description`, `data: {label, value, detail?}[]`, `max` (100 for percentages), `format`, `sort` (default true; `false` keeps the given order, e.g. years or "Other" last), `source`, `labelHeader`, `valueHeader`.
 
@@ -252,13 +252,33 @@ Ranked horizontal bars for one series. `title` (names the series, so no legend),
 - Root `<figure>` is a card surface: `rounded-lg border border-border bg-surface p-5` (reads on the page texture)
 - Hover highlights the row (`bg-surface-sunken`) and dims the rest (`opacity-60`); `detail` shows beside the value
 - **Show table** toggle renders the same data with Table parts, so no value depends on color or hover
+- Figma: `title`, `description`, `showDescription`, `source`, `showSource`; `BarChart.Row` has `state=default|hover|dimmed` and `label`, `value`, `detail`. Bar length is data, so the main component draws its rows as plain frames to scale. Sample content is the real IBJJF 2023 dataset from `src/mocks/insights.ts`.
 
-## Timeline · 🆕 (code first, Figma later)
+## Timeline — `755:3240` (item `755:3239`) · ✅ in Figma and code (Dec 8, 2026)
 
 `items: {id, date, dateTime?, title, description?, tag?, footer?}[]`, `headingLevel` (default h3). An `<ol>`; each `<li>` is `grid grid-cols-[1.25rem_1fr] gap-x-4`.
 
 - Rail: dot `size-3 rounded-full bg-primary ring-4 ring-accent-subtle`, connector `w-px bg-border` (none after the last item)
 - Content: `<time>` `type-label text-fg-muted tabular-nums` + Badge `tag` · title `type-heading-sm` · description `type-body-sm text-fg-muted max-w-prose` · `pb-8` between items
+- Figma: `Timeline.Item` has `last`, `date`, `title`, `description`, `showDescription` (hides a wrapper, never the text layer), `showTag`, and an exposed Badge for the tag label. Sample content is three real events from the Insights history.
+
+## Logo — `755:3212` · ✅ in Figma and code (Dec 8, 2026)
+
+The Atlas mark: tile `fill-primary`, globe and core `primary-fg` (meridians at 50%). `<Logo className="size-7" />` in the header (no label, the wordmark names it); `<Logo label="Atlas" />` standalone. primary-fg on primary is held to 4.5:1 by the token gate for every Theme Studio brand. Code Connect: `Logo.figma.ts`.
+
+## Combobox — `35:773` · ✅ in code since Dec 8, 2026
+
+`<Combobox label items={[{ value, label, group? }]} value onValueChange placeholder hint error emptyMessage />` on Base UI Combobox. InputGroup `h-10 rounded-md border border-border-input bg-surface`; Clear and Trigger buttons (`size-7`, labelled "Clear {label}" / "Show {label} options"); popup `rounded-lg border bg-surface-raised shadow-lg`, list `max-h-[min(20rem,var(--available-height))]`; optional groups with sticky `type-caption text-fg-muted` headings; "No matches." empty state. Figma gained `showClear` (on), `showLeadingIcon` (off: the code has none) and a group heading in the open popup. Used by Train › Path finder. Code Connect: `Combobox.figma.ts`.
+
+## App patterns (Use cases › Patterns, Dec 8, 2026)
+
+Built from the live site's feature code, with real content:
+
+| Pattern                    | Node       | Overrides                                                    | Code                                                       |
+| -------------------------- | ---------- | ------------------------------------------------------------ | ---------------------------------------------------------- |
+| App / Stick figure         | `758:1655` | `state=default\|tap`, `showMarkers`, `result`                | `<StickFigure pose tones highlight markers />` (positions) |
+| App / Position card        | `758:1656` | `name`, `connections`, `tags`, exposed Badge + Stick figure  | `<PositionCard position />`                                |
+| App / Path finder controls | `758:1723` | instances of Combobox, IconButton, Chip, ToggleGroup, Switch | `<PathFinder />` (train)                                   |
 
 ---
 
