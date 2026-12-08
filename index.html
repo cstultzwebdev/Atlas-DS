@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Atlas — an interactive reference app built on a token-driven design system." />
+    <meta
+      name="description"
+      content="Atlas — an interactive reference app built on a token-driven design system."
+    />
     <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#F9FAFB" media="(prefers-color-scheme: light)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,10 +18,20 @@
     />
     <title>Atlas</title>
     <script>
-      // Apply the saved theme before first paint to avoid a flash.
+      // Apply the saved theme and colors before first paint to avoid a flash.
       try {
         const t = localStorage.getItem('atlas-theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+      // Re-apply colors chosen in the Theme Studio (src/features/theme-studio/theme.ts).
+      try {
+        const saved = JSON.parse(localStorage.getItem('atlas-theme-colors') || 'null');
+        if (saved && typeof saved.css === 'string') {
+          const style = document.createElement('style');
+          style.id = 'atlas-theme-colors';
+          style.textContent = saved.css;
+          document.head.append(style);
+        }
       } catch {}
     </script>
   </head>

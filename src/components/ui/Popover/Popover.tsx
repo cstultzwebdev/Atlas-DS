@@ -12,6 +12,8 @@ export interface PopoverProps {
   children?: ReactNode;
   side?: 'top' | 'bottom' | 'left' | 'right';
   showClose?: boolean;
+  /** Extra classes for the panel, e.g. a wider `w-80`. */
+  className?: string;
 }
 
 /** Base UI Popover: interactive floating panel (unlike Tooltip it can hold links, inputs, buttons). */
@@ -22,6 +24,7 @@ export function Popover({
   children,
   side = 'bottom',
   showClose = true,
+  className,
 }: PopoverProps) {
   return (
     <BasePopover.Root>
@@ -34,6 +37,7 @@ export function Popover({
               'origin-(--transform-origin) transition-[opacity,scale] duration-150',
               'data-starting-style:scale-95 data-starting-style:opacity-0',
               'data-ending-style:scale-95 data-ending-style:opacity-0',
+              className,
             )}
           >
             <BasePopover.Arrow

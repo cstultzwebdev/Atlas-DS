@@ -15,6 +15,7 @@ export * from './Dialog';
 export * from './FileUpload';
 export * from './Input';
 export * from './List';
+export * from './Logo';
 export * from './Menu';
 export * from './Pagination';
 export * from './Popover';

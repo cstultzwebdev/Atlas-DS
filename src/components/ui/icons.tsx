@@ -242,6 +242,17 @@ export const ContrastIcon = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+/** Palette (Lucide's palette, same grid): opens the Theme Studio. */
+export const PaletteIcon = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base} {...p}>
+    <path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22Z" />
+    <circle cx="13.5" cy="6.5" r="1" fill="currentColor" />
+    <circle cx="17.5" cy="10.5" r="1" fill="currentColor" />
+    <circle cx="8.5" cy="7.5" r="1" fill="currentColor" />
+    <circle cx="6.5" cy="12.5" r="1" fill="currentColor" />
+  </svg>
+);
+
 /** Typography: a T glyph. */
 export const TypeIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base} {...p}>

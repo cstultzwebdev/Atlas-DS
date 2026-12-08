@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
-import { ThemeToggle } from '@/components/ui';
+import { Button, Logo, ThemeToggle } from '@/components/ui';
+import { PaletteIcon } from '@/components/ui/icons';
 import { INTRO_ART_SRC, introShowsOnThisLoad, useIntroGate } from '@/features/intro/introGate';
 import { cn } from '@/lib/cn';
 import { storybookUrl } from '@/lib/env';
@@ -30,6 +31,11 @@ if (introShowsOnThisLoad()) {
   document.head.append(preload);
 }
 const IntroScreen = lazy(() => loadIntro().then((m) => ({ default: m.IntroScreen })));
+
+/** The Theme Studio (color engine + Tailwind palettes) loads after first render, off the critical path. */
+const ThemeStudioMenu = lazy(() =>
+  import('@/features/theme-studio/ThemeStudioMenu').then((m) => ({ default: m.ThemeStudioMenu })),
+);
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -81,7 +87,7 @@ export function AppShell() {
               title="Show the Atlas intro"
               className="flex items-center gap-2 type-heading-md"
             >
-              <img src="/favicon.svg" alt="" className="size-7" />
+              <Logo className="size-7" />
               Atlas
             </NavLink>
 
@@ -106,7 +112,18 @@ export function AppShell() {
               </ul>
             </nav>
 
-            <ThemeToggle />
+            <div className="flex items-center gap-1">
+              <Suspense
+                fallback={
+                  <Button variant="ghost" size="icon" aria-label="Customize site colors" disabled>
+                    <PaletteIcon className="size-5" />
+                  </Button>
+                }
+              >
+                <ThemeStudioMenu />
+              </Suspense>
+              <ThemeToggle />
+            </div>
           </div>
         </header>
 
