@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { Collapsible } from '@base-ui/react/collapsible';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
 import { Button, Logo, ThemeToggle } from '@/components/ui';
-import { PaletteIcon } from '@/components/ui/icons';
+import { MenuIcon, PaletteIcon, XIcon } from '@/components/ui/icons';
 import { INTRO_ART_SRC, introShowsOnThisLoad, useIntroGate } from '@/features/intro/introGate';
 import { cn } from '@/lib/cn';
 import { storybookUrl } from '@/lib/env';
@@ -46,10 +47,41 @@ const NAV = [
   { to: '/case-study', label: 'Case study' },
 ];
 
+function NavItems({ onNavigate, stacked }: { onNavigate?: () => void; stacked?: boolean }) {
+  return (
+    <ul className={cn('flex gap-1', stacked ? 'flex-col' : 'items-center')}>
+      {NAV.map((item) => (
+        <li key={item.to}>
+          <NavLink
+            to={item.to}
+            end={item.end}
+            onClick={onNavigate}
+            className={({ isActive }) =>
+              cn(
+                'block rounded-md px-3 py-2 type-label whitespace-nowrap text-fg-muted transition-colors hover:text-fg',
+                'focus-visible:outline-2 focus-visible:outline-ring',
+                // Full-width rows with a 44px target on phones.
+                stacked && 'py-3',
+                isActive && 'bg-surface-sunken text-fg',
+              )
+            }
+          >
+            {item.label}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function AppShell() {
   const location = useLocation();
   const intro = useIntroGate(location);
   const mainRef = useRef<HTMLElement>(null);
+  // Phones get the nav behind a menu button (Base UI Collapsible: a disclosure, not an ARIA menu,
+  // because these are page links).
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Once the intro closes, hand focus to the page instead of leaving it on <body>.
   const introOpen = intro.phase === 'shown';
@@ -80,51 +112,75 @@ export function AppShell() {
         </a>
 
         <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
-          <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-            <NavLink
-              to="/"
-              onClick={intro.open}
-              title="Show the Atlas intro"
-              className="flex items-center gap-2 type-heading-md"
-            >
-              <Logo className="size-7" />
-              Atlas
-            </NavLink>
-
-            <nav aria-label="Primary" className="flex-1">
-              <ul className="flex items-center gap-1">
-                {NAV.map((item) => (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      end={item.end}
-                      className={({ isActive }) =>
-                        cn(
-                          'rounded-md px-3 py-2 type-label text-fg-muted transition-colors hover:text-fg',
-                          isActive && 'bg-surface-sunken text-fg',
-                        )
-                      }
-                    >
-                      {item.label}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="flex items-center gap-1">
-              <Suspense
-                fallback={
-                  <Button variant="ghost" size="icon" aria-label="Customize site colors" disabled>
-                    <PaletteIcon className="size-5" />
-                  </Button>
-                }
+          <Collapsible.Root
+            open={menuOpen}
+            onOpenChange={setMenuOpen}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && menuOpen) {
+                setMenuOpen(false);
+                menuButtonRef.current?.focus();
+              }
+            }}
+          >
+            <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6 md:gap-6">
+              <NavLink
+                to="/"
+                onClick={() => {
+                  setMenuOpen(false);
+                  intro.open();
+                }}
+                title="Show the Atlas intro"
+                className="flex shrink-0 items-center gap-2 type-heading-md"
               >
-                <ThemeStudioMenu />
-              </Suspense>
-              <ThemeToggle />
+                <Logo className="size-7" />
+                Atlas
+              </NavLink>
+
+              {/* Desktop: inline links. Below md the six links don't fit, so they move into the panel. */}
+              <nav aria-label="Primary" className="hidden flex-1 md:block">
+                <NavItems />
+              </nav>
+
+              <div className="ml-auto flex items-center gap-1 md:ml-0">
+                <Suspense
+                  fallback={
+                    <Button variant="ghost" size="icon" aria-label="Customize site colors" disabled>
+                      <PaletteIcon className="size-5" />
+                    </Button>
+                  }
+                >
+                  <ThemeStudioMenu />
+                </Suspense>
+                <ThemeToggle />
+                <Collapsible.Trigger
+                  ref={menuButtonRef}
+                  render={
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                      className="md:hidden"
+                    />
+                  }
+                >
+                  {menuOpen ? <XIcon className="size-5" /> : <MenuIcon className="size-5" />}
+                </Collapsible.Trigger>
+              </div>
             </div>
-          </div>
+
+            <Collapsible.Panel
+              className={cn(
+                'h-(--collapsible-panel-height) overflow-hidden border-t border-border md:hidden',
+                'transition-[height] duration-200 ease-out motion-reduce:transition-none',
+                'data-starting-style:h-0',
+                'data-ending-style:h-0',
+              )}
+            >
+              <nav aria-label="Primary" className="px-4 py-3 sm:px-6">
+                <NavItems stacked onNavigate={() => setMenuOpen(false)} />
+              </nav>
+            </Collapsible.Panel>
+          </Collapsible.Root>
         </header>
 
         <main
