@@ -163,13 +163,12 @@ export const results: { icon: ResultIcon; label: string; value: string | null; n
   {
     icon: 'coverage',
     label: 'Test coverage (lines)',
-    value: '71%',
-    note: '158 unit and Storybook tests, all passing.',
+    value: '85%',
+    note: '244 unit and Storybook tests, plus 38 end-to-end. All passing in CI.',
   },
 ];
 
 export const nextSteps = [
-  'Connect a real BJJ data source through the Netlify proxy; the app runs on MSW mocks today',
   'Visual regression tests with Playwright screenshots on every pull request',
   'Bring BarChart, Timeline and the newer icons into Figma, with Code Connect',
 ];
