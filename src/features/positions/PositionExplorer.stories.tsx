@@ -32,6 +32,10 @@ export const Default: Story = {
         'true',
       ),
     );
+    // The list fades while the new results load; check it (and run axe) once it's settled.
+    const list = canvas.getByRole('list', { name: 'Positions' });
+    await waitFor(() => expect(list).toHaveAttribute('aria-busy', 'false'));
+    await waitFor(() => expect(getComputedStyle(list).opacity).toBe('1'));
   },
 };
 

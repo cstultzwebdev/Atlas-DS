@@ -29,6 +29,11 @@ export default defineConfig({
       },
     },
   },
+  // Pre-bundle deps that are only reached through lazy imports. Discovered mid-run, they make Vite
+  // reload, and Storybook tests running at that moment fail to load (seen in CI).
+  optimizeDeps: {
+    include: ['@base-ui/react/collapsible', '@tanstack/react-query-devtools'],
+  },
   test: {
     // On GitHub, failing tests also show as annotations on the run and the PR diff.
     reporters: process.env.GITHUB_ACTIONS ? ['default', 'github-actions'] : ['default'],

@@ -26,7 +26,8 @@ type Story = StoryObj<typeof meta>;
 /** Opens on "Escape mount": the fewest moves from mount to any guard. */
 export const Default: Story = {
   play: async ({ canvas, userEvent }) => {
-    await canvas.findByText(/at the fewest/);
+    // The full graph is several MB, so give the first answer longer than the default second.
+    await canvas.findByText(/the fewest possible/, undefined, { timeout: 10_000 });
     const routes = canvas.getByRole('group', { name: 'Route' });
     const buttons = routes.querySelectorAll('button');
     await expect(buttons.length).toBeGreaterThan(1);

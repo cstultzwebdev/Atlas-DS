@@ -78,9 +78,7 @@ export function PositionExplorer() {
             >
               {f ? FAMILY_LABELS[f] : 'All'}
               {count !== undefined && (
-                <span className={cn('tabular-nums', !active && 'text-fg-muted')}>
-                  {count}
-                </span>
+                <span className={cn('tabular-nums', !active && 'text-fg-muted')}>{count}</span>
               )}
             </Button>
           );
@@ -127,6 +125,8 @@ export function PositionExplorer() {
       ) : (
         <>
           <ul
+            aria-label="Positions"
+            aria-busy={isFetching}
             className={cn(
               'grid gap-4 transition-opacity sm:grid-cols-2 lg:grid-cols-3',
               isFetching && 'opacity-60',

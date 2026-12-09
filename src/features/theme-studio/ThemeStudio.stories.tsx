@@ -1,5 +1,5 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 
 import { Badge, Button } from '@/components/ui';
 
@@ -65,6 +65,7 @@ export const InHeader: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Customize site colors' }));
     // The popover is portaled to <body>, outside the story canvas.
     const popover = await within(document.body).findByRole('dialog', { name: 'Site colors' });
-    await expect(popover).toBeVisible();
+    // It fades in from opacity 0, so wait for the transition rather than check the first frame.
+    await waitFor(() => expect(popover).toBeVisible());
   },
 };
