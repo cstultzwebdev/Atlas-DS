@@ -22,6 +22,7 @@ export default defineConfig({
     port: PORT,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
-    env: { VITE_USE_MOCKS: 'true' },
+    // A production build has no Netlify functions behind it here, so mock positions too.
+    env: { VITE_USE_MOCKS: 'true', VITE_MOCK_POSITIONS: 'true' },
   },
 });

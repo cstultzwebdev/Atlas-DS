@@ -331,7 +331,7 @@ export function VideoPlayer({
                   className="group/ch flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-surface-sunken focus-visible:outline-2 focus-visible:outline-ring aria-[current=true]:bg-accent-subtle"
                 >
                   <PlayIcon className="size-4 text-primary opacity-0 group-aria-[current=true]/ch:opacity-100" />
-                  <span className="w-8 type-caption text-fg-muted tabular-nums group-aria-[current=true]/ch:text-primary">
+                  <span className="w-8 type-caption text-fg-muted tabular-nums group-aria-[current=true]/ch:text-accent-subtle-fg">
                     {formatTime(c.time)}
                   </span>
                   <span className="type-body-sm text-fg group-aria-[current=true]/ch:type-label group-aria-[current=true]/ch:text-accent-subtle-fg">

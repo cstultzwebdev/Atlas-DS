@@ -12,37 +12,103 @@
     "$type": "typography",
     "$description": "Composite text styles. Generated as Tailwind `text-*` utilities and as Figma text styles.",
     "display-lg": {
-      "$value": { "fontFamily": "display", "fontSize": 48, "lineHeight": 56, "fontWeight": 700, "letterSpacing": -0.96 }
+      "$value": {
+        "fontFamily": "display",
+        "fontSize": 48,
+        "lineHeight": 56,
+        "fontWeight": 700,
+        "letterSpacing": -0.96
+      }
     },
     "display-md": {
-      "$value": { "fontFamily": "display", "fontSize": 36, "lineHeight": 44, "fontWeight": 700, "letterSpacing": -0.54 }
+      "$value": {
+        "fontFamily": "display",
+        "fontSize": 36,
+        "lineHeight": 44,
+        "fontWeight": 700,
+        "letterSpacing": -0.54
+      }
     },
     "heading-lg": {
-      "$value": { "fontFamily": "display", "fontSize": 24, "lineHeight": 32, "fontWeight": 500, "letterSpacing": -0.24 }
+      "$value": {
+        "fontFamily": "display",
+        "fontSize": 24,
+        "lineHeight": 32,
+        "fontWeight": 500,
+        "letterSpacing": -0.24
+      }
     },
     "heading-md": {
-      "$value": { "fontFamily": "display", "fontSize": 20, "lineHeight": 28, "fontWeight": 500, "letterSpacing": 0 }
+      "$value": {
+        "fontFamily": "display",
+        "fontSize": 20,
+        "lineHeight": 28,
+        "fontWeight": 500,
+        "letterSpacing": 0
+      }
     },
     "heading-sm": {
-      "$value": { "fontFamily": "sans", "fontSize": 16, "lineHeight": 24, "fontWeight": 600, "letterSpacing": 0 }
+      "$value": {
+        "fontFamily": "sans",
+        "fontSize": 16,
+        "lineHeight": 24,
+        "fontWeight": 600,
+        "letterSpacing": 0
+      }
     },
     "body-lg": {
-      "$value": { "fontFamily": "sans", "fontSize": 18, "lineHeight": 28, "fontWeight": 400, "letterSpacing": 0 }
+      "$value": {
+        "fontFamily": "sans",
+        "fontSize": 18,
+        "lineHeight": 28,
+        "fontWeight": 400,
+        "letterSpacing": 0
+      }
     },
     "body-md": {
-      "$value": { "fontFamily": "sans", "fontSize": 16, "lineHeight": 24, "fontWeight": 400, "letterSpacing": 0 }
+      "$value": {
+        "fontFamily": "sans",
+        "fontSize": 16,
+        "lineHeight": 24,
+        "fontWeight": 400,
+        "letterSpacing": 0
+      }
     },
     "body-sm": {
-      "$value": { "fontFamily": "sans", "fontSize": 14, "lineHeight": 20, "fontWeight": 400, "letterSpacing": 0 }
+      "$value": {
+        "fontFamily": "sans",
+        "fontSize": 14,
+        "lineHeight": 20,
+        "fontWeight": 400,
+        "letterSpacing": 0
+      }
     },
     "label": {
-      "$value": { "fontFamily": "sans", "fontSize": 14, "lineHeight": 20, "fontWeight": 500, "letterSpacing": 0 }
+      "$value": {
+        "fontFamily": "sans",
+        "fontSize": 14,
+        "lineHeight": 20,
+        "fontWeight": 500,
+        "letterSpacing": 0
+      }
     },
     "caption": {
-      "$value": { "fontFamily": "sans", "fontSize": 12, "lineHeight": 16, "fontWeight": 500, "letterSpacing": 0.24 }
+      "$value": {
+        "fontFamily": "sans",
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 500,
+        "letterSpacing": 0.24
+      }
     },
     "code": {
-      "$value": { "fontFamily": "mono", "fontSize": 14, "lineHeight": 20, "fontWeight": 400, "letterSpacing": 0 }
+      "$value": {
+        "fontFamily": "mono",
+        "fontSize": 14,
+        "lineHeight": 20,
+        "fontWeight": 400,
+        "letterSpacing": 0
+      }
     }
   },
   "radius": {

@@ -34,7 +34,10 @@ export function EntryDetail({ id }: { id: string }) {
         description={describeError(error)}
         action={
           notFound ? (
-            <Link to="/explore" className="type-label text-primary underline underline-offset-4">
+            <Link
+              to="/explore"
+              className="type-label text-accent-subtle-fg underline underline-offset-4"
+            >
               Back to Explore
             </Link>
           ) : (

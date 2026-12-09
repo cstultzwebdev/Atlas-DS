@@ -17,11 +17,13 @@ The Cover's background layer, **Motion / Swirl background**, uses the custom **A
 Everything below works on a free Figma account. See ADR 0004 for the options considered.
 
 **Code → Figma (push)**
+
 1. `npm run tokens` regenerates `figma/variables.json`.
-2. In the **Figma desktop app**: *Plugins → Development → Import plugin from manifest…* → pick `figma/plugin/manifest.json` (one-time).
+2. In the **Figma desktop app**: _Plugins → Development → Import plugin from manifest…_ → pick `figma/plugin/manifest.json` (one-time).
 3. Run **Atlas Tokens** → choose `figma/variables.json` → **Preview changes** → **Apply to Figma**.
 
 **Figma → code (pull)**
+
 1. Run **Atlas Tokens** → **Export JSON** → save as `figma/variables.figma.json`.
 2. `npm run tokens:pull` (dry run) → `npm run tokens:pull -- --write`.
 3. `npm run tokens`, which regenerates the CSS and re-runs the contrast gate.
@@ -44,65 +46,65 @@ Interactive components are built on Base UI in code, so Figma layers use Base UI
 
 Replace `/` with `-` in any Figma variable or style name and you get the Tailwind name: `color/surface-raised` → `bg-surface-raised`, `spacing/4` → `p-4`, `radius/lg` → `rounded-lg`, `type/body-sm` → `type-body-sm`, `shadow/md` → `shadow-md`. Component properties use the React prop names and values (`variant`, `size=sm|md|lg`, `tone`, `side`, `disabled`, `error`, `indeterminate`, `hint`), and each set's default variant matches the code default (e.g. Button `size=md`). Interaction-only states with no prop (`hover`, `focused`, `highlighted`, `dragging`) live in `state`. **Every combination of property values exists** in every set, so changing any property on an instance never hits a missing variant. Where two values can't happen together, one look wins: disabled beats focused/dragging, indeterminate beats checked.
 
-**Testing tip:** use the **Playground** page (one instance of every component, Light and Dark sections). Change properties on an *instance*, not on a main component inside the set. Changing "Current variant" values on a main component renames that variant, and if another variant already has those values Figma shows *"The properties and values of this variant are conflicting"*. That's Figma protecting the set, not a broken component. Full mapping: [docs/COMPONENT-SPECS.md](../docs/COMPONENT-SPECS.md).
+**Testing tip:** use the **Playground** page (one instance of every component, Light and Dark sections). Change properties on an _instance_, not on a main component inside the set. Changing "Current variant" values on a main component renames that variant, and if another variant already has those values Figma shows _"The properties and values of this variant are conflicting"_. That's Figma protecting the set, not a broken component. Full mapping: [docs/COMPONENT-SPECS.md](../docs/COMPONENT-SPECS.md).
 
 ## Pages
 
-| Page | Contents |
-| --- | --- |
-| **Cover** | Title, pipeline, page index, and the living **How-to Guide** |
-| **Foundations** | Semantic colors (light + dark), primitive palette, text styles, radius, shadows |
-| **Components** | Sections: **Review** (light + dark sheets built from instances) · **Icons** · **Actions** · **Display** · **Forms** · **Navigation** · **Overlays & feedback** · **Chat** (Ask Atlas chatbot kit) · **Media** (VideoPlayer). Framework-parity components (Table, List, Chip, Rating, ProgressCircle, FileUpload, Calendar, Breadcrumb, Pagination, Stepper, Alert) live in the matching sections and in four "Framework ·" rows of the Review sheets; a "Chat & media" row shows the chatbot and player. |
-| **Use cases** | Five real pages built only from library instances + tokens: **Landing**, **About**, **Contact**, **Dashboard**, **Technique** (1440 wide; Technique pairs the VideoPlayer and chapters with a docked Ask Atlas chat). The Dashboard uses Table, Pagination, Calendar and Alert; Contact uses FileUpload; About uses Breadcrumb. A **Patterns** section holds local components they share: `Site / Header`, `Site / Footer`, `App / Sidebar`, `App / Stat`. Flip any page to dark with Appearance → Semantic → Dark. |
-| **Playground** | One instance of every component in a **Light** section and a **Dark** section (Semantic → Dark). Instances sit directly in the sections (no wrapper frames), so one click selects the component. Test properties here, never on the main components. **Rebuilt automatically** from the Components page by `figma/scripts/build-playground.js` (Claude runs it after every component change; or Atlas Tokens → *Rebuild Playground*). |
+| Page            | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cover**       | Title, pipeline, page index, and the living **How-to Guide**                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Foundations** | Semantic colors (light + dark), primitive palette, text styles, radius, shadows                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **Components**  | Sections: **Review** (light + dark sheets built from instances) · **Icons** · **Actions** · **Display** · **Forms** · **Navigation** · **Overlays & feedback** · **Chat** (Ask Atlas chatbot kit) · **Media** (VideoPlayer). Framework-parity components (Table, List, Chip, Rating, ProgressCircle, FileUpload, Calendar, Breadcrumb, Pagination, Stepper, Alert) live in the matching sections and in four "Framework ·" rows of the Review sheets; a "Chat & media" row shows the chatbot and player.            |
+| **Use cases**   | Five real pages built only from library instances + tokens: **Landing**, **About**, **Contact**, **Dashboard**, **Technique** (1440 wide; Technique pairs the VideoPlayer and chapters with a docked Ask Atlas chat). The Dashboard uses Table, Pagination, Calendar and Alert; Contact uses FileUpload; About uses Breadcrumb. A **Patterns** section holds local components they share: `Site / Header`, `Site / Footer`, `App / Sidebar`, `App / Stat`. Flip any page to dark with Appearance → Semantic → Dark. |
+| **Playground**  | One instance of every component in a **Light** section and a **Dark** section (Semantic → Dark). Instances sit directly in the sections (no wrapper frames), so one click selects the component. Test properties here, never on the main components. **Rebuilt automatically** from the Components page by `figma/scripts/build-playground.js` (Claude runs it after every component change; or Atlas Tokens → _Rebuild Playground_).                                                                               |
 
 ## Variables
 
-| Collection | Count | Code syntax example |
-| --- | --- | --- |
-| Primitives | 68 colors: Tailwind v4 gray, indigo, green, red, amber, blue (hidden from publishing) | `var(--color-gray-900)` |
-| Semantic | 43 roles (incl. `overlay`, `ring-subtle`, `media`/`media-fg`/`media-muted`/`media-track` for the video player (same in both modes; `media-track` = white at 30%), and `{success,warning,info}-{hover,fg}` for solid buttons), modes **Light / Dark**, aliased to primitives (`ring-subtle` = ring at 40%, stored as raw RGBA per mode because aliases can't carry alpha) | `var(--color-surface)` |
-| Radius | sm · md · lg · xl · 2xl · full | `var(--radius-md)` |
-| Spacing | Tailwind scale 0 … 96 (+ `px`, half steps as `0_5`) | `calc(var(--spacing) * 4)` |
-| Typography | `text/xs` … `text/5xl`, `font-weight/*` (text styles' sizes are bound to these) | `var(--text-sm)` |
+| Collection | Count                                                                                                                                                                                                                                                                                                                                                                    | Code syntax example        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| Primitives | 68 colors: Tailwind v4 gray, indigo, green, red, amber, blue (hidden from publishing)                                                                                                                                                                                                                                                                                    | `var(--color-gray-900)`    |
+| Semantic   | 43 roles (incl. `overlay`, `ring-subtle`, `media`/`media-fg`/`media-muted`/`media-track` for the video player (same in both modes; `media-track` = white at 30%), and `{success,warning,info}-{hover,fg}` for solid buttons), modes **Light / Dark**, aliased to primitives (`ring-subtle` = ring at 40%, stored as raw RGBA per mode because aliases can't carry alpha) | `var(--color-surface)`     |
+| Radius     | sm · md · lg · xl · 2xl · full                                                                                                                                                                                                                                                                                                                                           | `var(--radius-md)`         |
+| Spacing    | Tailwind scale 0 … 96 (+ `px`, half steps as `0_5`)                                                                                                                                                                                                                                                                                                                      | `calc(var(--spacing) * 4)` |
+| Typography | `text/xs` … `text/5xl`, `font-weight/*` (text styles' sizes are bound to these)                                                                                                                                                                                                                                                                                          | `var(--text-sm)`           |
 
 Styles: 11 text styles `type/*`, 3 effect styles `shadow/*`.
 
 ## Component node IDs
 
-| Component | ID | In code |
-| --- | --- | --- |
-| Button | `3:77` | ✅ |
-| IconButton | `9:194` | ✅ `Button size="icon"` |
-| Badge | `3:90` | ✅ |
-| Card | `9:291` | ✅ |
-| Spinner | `9:301` | ✅ |
-| Skeleton | `9:305` | ✅ |
-| StateMessage | `9:340` | ✅ |
-| Input | `10:131` | ✅ |
-| Textarea | `10:152` | 🆕 |
-| Select / Select.Item / Select.Popup | `10:181` / `10:194` / `10:195` | ✅ Base UI |
-| Checkbox | `10:240` | ✅ Base UI |
-| Switch | `10:257` | ✅ Base UI |
-| Tabs.Tab / Tabs.List | `11:123` / `11:124` | ✅ Base UI |
-| Toggle / ToggleGroup | `11:135` / `11:136` | ✅ Base UI |
-| NavLink | `11:149` | inline in AppShell |
-| Dialog (tone=danger → ConfirmDialog) | `11:205` | ✅ Base UI |
-| Tooltip | `11:222` | ✅ Base UI |
-| Toast | `11:268` | ✅ Base UI |
-| Progress | `11:281` | ✅ Base UI |
-| Slider | `16:488` | ✅ Base UI |
-| Radio / RadioGroup | `16:503` / `16:504` | ✅ Base UI |
-| Accordion.Item / Accordion | `16:530` / `16:531` | ✅ Base UI |
-| Menu.Item / Menu.Popup | `16:568` / `16:569` | ✅ Base UI |
-| Popover | `16:615` | ✅ Base UI |
-| Avatar · Separator · Meter · Collapsible | `32:655` · `32:658` · `32:683` · `32:696` | 🆕 |
-| Accordion (set) · ScrollArea | `39:1015` · `39:1016` | ✅ · 🆕 |
-| NumberField · Combobox · Autocomplete · OTPField | `35:686` · `35:773` · `35:803` · `35:835` | 🆕 |
-| Fieldset · CheckboxGroup · Select.Popup · RadioGroup | `39:1262` · `39:1263` · `39:1260` · `39:1261` | 🆕 · 🆕 · ✅ · ✅ |
-| Toolbar · Menubar · NavigationMenu · Tabs.List · ToggleGroup | `39:1624` · `37:772` · `37:804` · `39:1622` · `39:1623` | 🆕 · 🆕 · 🆕 · ✅ · ✅ |
-| Drawer · PreviewCard · ContextMenu · Menu.Popup | `38:872` · `40:1033` · `40:1034` · `40:1032` | 🆕 · 🆕 · 🆕 · ✅ |
-| Review sheet (light / dark) | `12:158` / `12:363` | |
+| Component                                                    | ID                                                      | In code                 |
+| ------------------------------------------------------------ | ------------------------------------------------------- | ----------------------- |
+| Button                                                       | `3:77`                                                  | ✅                      |
+| IconButton                                                   | `9:194`                                                 | ✅ `Button size="icon"` |
+| Badge                                                        | `3:90`                                                  | ✅                      |
+| Card                                                         | `9:291`                                                 | ✅                      |
+| Spinner                                                      | `9:301`                                                 | ✅                      |
+| Skeleton                                                     | `9:305`                                                 | ✅                      |
+| StateMessage                                                 | `9:340`                                                 | ✅                      |
+| Input                                                        | `10:131`                                                | ✅                      |
+| Textarea                                                     | `10:152`                                                | 🆕                      |
+| Select / Select.Item / Select.Popup                          | `10:181` / `10:194` / `10:195`                          | ✅ Base UI              |
+| Checkbox                                                     | `10:240`                                                | ✅ Base UI              |
+| Switch                                                       | `10:257`                                                | ✅ Base UI              |
+| Tabs.Tab / Tabs.List                                         | `11:123` / `11:124`                                     | ✅ Base UI              |
+| Toggle / ToggleGroup                                         | `11:135` / `11:136`                                     | ✅ Base UI              |
+| NavLink                                                      | `11:149`                                                | inline in AppShell      |
+| Dialog (tone=danger → ConfirmDialog)                         | `11:205`                                                | ✅ Base UI              |
+| Tooltip                                                      | `11:222`                                                | ✅ Base UI              |
+| Toast                                                        | `11:268`                                                | ✅ Base UI              |
+| Progress                                                     | `11:281`                                                | ✅ Base UI              |
+| Slider                                                       | `16:488`                                                | ✅ Base UI              |
+| Radio / RadioGroup                                           | `16:503` / `16:504`                                     | ✅ Base UI              |
+| Accordion.Item / Accordion                                   | `16:530` / `16:531`                                     | ✅ Base UI              |
+| Menu.Item / Menu.Popup                                       | `16:568` / `16:569`                                     | ✅ Base UI              |
+| Popover                                                      | `16:615`                                                | ✅ Base UI              |
+| Avatar · Separator · Meter · Collapsible                     | `32:655` · `32:658` · `32:683` · `32:696`               | 🆕                      |
+| Accordion (set) · ScrollArea                                 | `39:1015` · `39:1016`                                   | ✅ · 🆕                 |
+| NumberField · Combobox · Autocomplete · OTPField             | `35:686` · `35:773` · `35:803` · `35:835`               | 🆕                      |
+| Fieldset · CheckboxGroup · Select.Popup · RadioGroup         | `39:1262` · `39:1263` · `39:1260` · `39:1261`           | 🆕 · 🆕 · ✅ · ✅       |
+| Toolbar · Menubar · NavigationMenu · Tabs.List · ToggleGroup | `39:1624` · `37:772` · `37:804` · `39:1622` · `39:1623` | 🆕 · 🆕 · 🆕 · ✅ · ✅  |
+| Drawer · PreviewCard · ContextMenu · Menu.Popup              | `38:872` · `40:1033` · `40:1034` · `40:1032`            | 🆕 · 🆕 · 🆕 · ✅       |
+| Review sheet (light / dark)                                  | `12:158` / `12:363`                                     |                         |
 
 ## Plan notes (the file started on Starter, now Pro)
 

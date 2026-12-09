@@ -7,13 +7,13 @@
 
 Tokens live in `tokens/*.json` (ADR 0001) and must stay in sync with Figma variables in both directions. Constraint: **no premium plugins or paid tiers.** The file is on Figma's Starter plan.
 
-| Option | Cost / limits | Verdict |
-| --- | --- | --- |
-| Figma Variables REST API | Enterprise plan only (GET and POST) | ✖ Not available |
-| Tokens Studio etc. | Git sync and multi-file features are paid | ✖ Premium |
-| Figma's native variable import/export (Variables panel) | Free; DTCG JSON | ◐ Useful for quick exports, but community reports show import errors, and it doesn't cover text/effect styles, scopes or code syntax |
-| Claude + Figma MCP (`/sync-tokens`) | Free; rate-limited on Starter | ◐ Great for one-off reconciliation, not for every edit |
-| **Own local plugin (Plugin API)** | Free on every plan; no publishing needed | ✔ Chosen |
+| Option                                                  | Cost / limits                             | Verdict                                                                                                                              |
+| ------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Figma Variables REST API                                | Enterprise plan only (GET and POST)       | ✖ Not available                                                                                                                      |
+| Tokens Studio etc.                                      | Git sync and multi-file features are paid | ✖ Premium                                                                                                                            |
+| Figma's native variable import/export (Variables panel) | Free; DTCG JSON                           | ◐ Useful for quick exports, but community reports show import errors, and it doesn't cover text/effect styles, scopes or code syntax |
+| Claude + Figma MCP (`/sync-tokens`)                     | Free; rate-limited on Starter             | ◐ Great for one-off reconciliation, not for every edit                                                                               |
+| **Own local plugin (Plugin API)**                       | Free on every plan; no publishing needed  | ✔ Chosen                                                                                                                             |
 
 ## Decision
 

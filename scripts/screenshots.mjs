@@ -60,7 +60,10 @@ async function main() {
 
   for (const [name, id, themes, width, mode] of SHOTS) {
     for (const theme of themes) {
-      const ctx = await browser.newContext({ viewport: { width, height: mode === 'element' ? 1400 : 800 }, deviceScaleFactor: 2 });
+      const ctx = await browser.newContext({
+        viewport: { width, height: mode === 'element' ? 1400 : 800 },
+        deviceScaleFactor: 2,
+      });
       const page = await ctx.newPage();
       const global = theme === 'dark' ? '&globals=theme:Dark' : '';
       await page.goto(`${BASE}/iframe.html?id=${id}&viewMode=story${global}`);
@@ -70,15 +73,27 @@ async function main() {
       if (mode === 'element') {
         const box = await page.locator('#storybook-root').evaluate((root) => {
           // Union of the visible children, so popups and lists are included.
-          const rects = [...root.querySelectorAll('*')].map((n) => n.getBoundingClientRect()).filter((r) => r.width > 1 && r.height > 1);
+          const rects = [...root.querySelectorAll('*')]
+            .map((n) => n.getBoundingClientRect())
+            .filter((r) => r.width > 1 && r.height > 1);
           const x = Math.min(...rects.map((r) => r.left));
           const y = Math.min(...rects.map((r) => r.top));
-          return { x, y, width: Math.max(...rects.map((r) => r.right)) - x, height: Math.max(...rects.map((r) => r.bottom)) - y };
+          return {
+            x,
+            y,
+            width: Math.max(...rects.map((r) => r.right)) - x,
+            height: Math.max(...rects.map((r) => r.bottom)) - y,
+          };
         });
         await page.screenshot({
           path: file,
           animations: 'disabled',
-          clip: { x: Math.max(0, box.x - PAD), y: Math.max(0, box.y - PAD), width: box.width + PAD * 2, height: box.height + PAD * 2 },
+          clip: {
+            x: Math.max(0, box.x - PAD),
+            y: Math.max(0, box.y - PAD),
+            width: box.width + PAD * 2,
+            height: box.height + PAD * 2,
+          },
         });
       } else {
         await page.screenshot({ path: file, animations: 'disabled', fullPage: mode === 'full' });
@@ -89,10 +104,17 @@ async function main() {
   }
 
   for (const [name, id, tab] of UI_SHOTS) {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+    const ctx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      deviceScaleFactor: 2,
+    });
     const page = await ctx.newPage();
     await page.goto(`${BASE}/?path=/story/${id}`);
-    await page.frameLocator('#storybook-preview-iframe').locator('#storybook-root > *').first().waitFor();
+    await page
+      .frameLocator('#storybook-preview-iframe')
+      .locator('#storybook-root > *')
+      .first()
+      .waitFor();
     await page.getByRole('tab', { name: tab }).first().click();
     await page.waitForTimeout(2500); // Figma embed / axe run
     const file = path.join(OUT, `${name}.png`);

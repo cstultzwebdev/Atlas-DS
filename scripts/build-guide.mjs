@@ -14,15 +14,26 @@ const g = JSON.parse(await readFile(path.join(root, 'figma/guide.json'), 'utf8')
 const esc = (s) => s.replaceAll('|', '\\|');
 const block = (b) => {
   switch (b.type) {
-    case 'p': return b.text;
-    case 'h': return `#### ${b.text}`;
-    case 'code': return '```\n' + b.text + '\n```';
-    case 'callout': return `> **${b.title}**: ${b.text}`;
-    case 'steps': return b.items.map((t, i) => `${i + 1}. ${t}`).join('\n');
-    case 'bullets': return b.items.map((t) => `- ${t}`).join('\n');
+    case 'p':
+      return b.text;
+    case 'h':
+      return `#### ${b.text}`;
+    case 'code':
+      return '```\n' + b.text + '\n```';
+    case 'callout':
+      return `> **${b.title}**: ${b.text}`;
+    case 'steps':
+      return b.items.map((t, i) => `${i + 1}. ${t}`).join('\n');
+    case 'bullets':
+      return b.items.map((t) => `- ${t}`).join('\n');
     case 'table':
-      return [`| ${b.head.map(esc).join(' | ')} |`, `| ${b.head.map(() => '---').join(' | ')} |`, ...b.rows.map((r) => `| ${r.map(esc).join(' | ')} |`)].join('\n');
-    default: return '';
+      return [
+        `| ${b.head.map(esc).join(' | ')} |`,
+        `| ${b.head.map(() => '---').join(' | ')} |`,
+        ...b.rows.map((r) => `| ${r.map(esc).join(' | ')} |`),
+      ].join('\n');
+    default:
+      return '';
   }
 };
 
@@ -38,4 +49,6 @@ const md = [
 ].join('\n\n');
 
 await writeFile(path.join(root, 'docs/GUIDE.md'), md);
-console.log(`✔ docs/GUIDE.md written (${g.sections.length} sections, ${g.changelog.length} changelog entries).`);
+console.log(
+  `✔ docs/GUIDE.md written (${g.sections.length} sections, ${g.changelog.length} changelog entries).`,
+);

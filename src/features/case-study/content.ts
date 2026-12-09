@@ -83,7 +83,7 @@ export const decisions = [
   },
 ];
 
-export type OverrideIcon = 'contrast' | 'type' | 'eye' | 'moon';
+export type OverrideIcon = 'contrast' | 'type' | 'eye' | 'moon' | 'shield';
 
 export const aiWorkflow: {
   intro: string;
@@ -130,6 +130,11 @@ export const aiWorkflow: {
       icon: 'moon',
       title: 'Designing in dark mode found a token bug the tests couldn’t',
       body: 'Building the dark review sheet showed skeleton loaders disappearing: the generated dark palette made surface-sunken the same color as the page. The contrast gate only checks text pairs, so I fixed the token (ink-950 → ink-800) in Figma and code together.',
+    },
+    {
+      icon: 'shield',
+      title: 'A passing gate was checking the wrong bar',
+      body: 'The contrast gate held the indigo primary to 3:1, the bar for icons and borders. But the same token was also used for small text, which sat at 4.4:1 in dark mode. The end-to-end axe run caught it. I moved colored text to a text-safe role and added those pairs to the gate, so it can’t come back.',
     },
   ],
 };

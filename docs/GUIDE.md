@@ -4,7 +4,7 @@
 
 _A plain-language guide to this Figma file and how it connects to the code. Updated as the project changes. Check the changelog at the bottom._
 
-**Last updated:** 2026-12-08
+**Last updated:** 2026-12-09
 
 ## 1. What’s in this file
 
@@ -46,6 +46,7 @@ Rules this project already learned the hard way. Each one comes from a decision 
 
 - Components use semantic colour roles only, never a fixed colour. Dark mode is fully token-driven: ring-subtle replaced the last hard-coded colour (Nov 24).
 - The token build checks WCAG contrast on the key semantic pairs in light and dark, and fails if a change breaks AA. Fix the token; don’t work around the check.
+- Coloured text uses accent-subtle-fg, not primary. primary (and primary-hover) is only 3:1-safe: fine for fills, icons, borders and focus rings, but in dark mode it can't also pass 4.5:1 as small text, because it has to keep white text on buttons readable. The contrast gate now checks accent-subtle-fg on bg and surface.
 - Change tokens in tokens/*.json, then push them to Figma with the Atlas Tokens plugin (or pull a Figma edit back with npm run tokens:pull). Don’t rename a variable in Figma only: the names are the Tailwind class names.
 - No premium plugins or paid APIs for token sync (ADR 0004). The loop runs on the private Atlas Tokens plugin plus Node.
 - Property names and values match the React props. Conflicting names were fixed on Nov 24, when 318 lost property bindings were restored.
@@ -135,6 +136,7 @@ The file is on a Pro plan, so Light/Dark are real variable modes. A few limits r
 
 ## 12. Changelog
 
+- Dec 9, 2026: Coloured text (case-study eyebrows, Back to Explore, the current video chapter) moved from primary to accent-subtle-fg after the end-to-end axe run found primary text at 4.4:1 in dark mode. The contrast gate gained two pairs (62 checks). Phones get a menu button in the site header.
 - Dec 8, 2026: Figma caught up with code: 17 icons (compass, network, circle-help, timer, contrast, palette, type, eye, user, clock, layers, accessibility, gauge, package, shield-check, arrow-left-right, route), Logo, Timeline (+ Timeline.Item) and BarChart (+ BarChart.Row, default · hover · dimmed), with Code Connect templates. Their sample content is real Insights data (IBJJF 2023 Worlds breakdown, BJJ history), not placeholders.
 - Dec 8, 2026: Combobox matches the code: Clear button (showClear), optional leading icon (showLeadingIcon, off by default) and a group heading in the popup. Use cases › Patterns gains Stick figure (default · tap), Position card and Path finder controls. Review rows and the Playground were rebuilt; Review / Dark no longer overlaps Review / Light.
 - Dec 8, 2026: New Guardrails section, and every new component’s description lists its overrides and the project rules behind them.

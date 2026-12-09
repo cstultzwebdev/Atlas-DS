@@ -14,8 +14,31 @@
 
 figma.showUI(__html__, { width: 480, height: 620, themeColors: true });
 
-var WEIGHT_STYLES = { 100: ['Thin'], 200: ['ExtraLight', 'Extra Light'], 300: ['Light'], 400: ['Regular'], 500: ['Medium'], 600: ['Semi Bold', 'SemiBold'], 700: ['Bold'], 800: ['ExtraBold', 'Extra Bold'], 900: ['Black'] };
-var STYLE_WEIGHTS = { Thin: 100, ExtraLight: 200, 'Extra Light': 200, Light: 300, Regular: 400, Medium: 500, 'Semi Bold': 600, SemiBold: 600, Bold: 700, ExtraBold: 800, 'Extra Bold': 800, Black: 900 };
+var WEIGHT_STYLES = {
+  100: ['Thin'],
+  200: ['ExtraLight', 'Extra Light'],
+  300: ['Light'],
+  400: ['Regular'],
+  500: ['Medium'],
+  600: ['Semi Bold', 'SemiBold'],
+  700: ['Bold'],
+  800: ['ExtraBold', 'Extra Bold'],
+  900: ['Black'],
+};
+var STYLE_WEIGHTS = {
+  Thin: 100,
+  ExtraLight: 200,
+  'Extra Light': 200,
+  Light: 300,
+  Regular: 400,
+  Medium: 500,
+  'Semi Bold': 600,
+  SemiBold: 600,
+  Bold: 700,
+  ExtraBold: 800,
+  'Extra Bold': 800,
+  Black: 900,
+};
 
 // ---------- value helpers ----------
 function hexToRgba(hex) {
@@ -28,18 +51,30 @@ function hexToRgba(hex) {
   };
   return rgba;
 }
-function to255(x) { return Math.round(x * 255).toString(16).padStart(2, '0').toUpperCase(); }
+function to255(x) {
+  return Math.round(x * 255)
+    .toString(16)
+    .padStart(2, '0')
+    .toUpperCase();
+}
 function rgbaToHex(c) {
   var hex = '#' + to255(c.r) + to255(c.g) + to255(c.b);
   if (c.a !== undefined && c.a < 0.999) hex += to255(c.a);
   return hex;
 }
-function isAlias(v) { return v && typeof v === 'object' && v.type === 'VARIABLE_ALIAS'; }
-function sameArray(a, b) { return JSON.stringify((a || []).slice().sort()) === JSON.stringify((b || []).slice().sort()); }
+function isAlias(v) {
+  return v && typeof v === 'object' && v.type === 'VARIABLE_ALIAS';
+}
+function sameArray(a, b) {
+  return JSON.stringify((a || []).slice().sort()) === JSON.stringify((b || []).slice().sort());
+}
 
 // Describe a Figma value for logs and for export
 function figmaValueToJson(value, byId) {
-  if (isAlias(value)) { var t = byId[value.id]; return { alias: t ? t.name : value.id }; }
+  if (isAlias(value)) {
+    var t = byId[value.id];
+    return { alias: t ? t.name : value.id };
+  }
   if (value && typeof value === 'object' && 'r' in value) return rgbaToHex(value);
   return value;
 }
@@ -49,14 +84,18 @@ async function indexFile() {
   var collections = await figma.variables.getLocalVariableCollectionsAsync();
   var variables = await figma.variables.getLocalVariablesAsync();
   var byId = {};
-  variables.forEach(function (v) { byId[v.id] = v; });
+  variables.forEach(function (v) {
+    byId[v.id] = v;
+  });
   return { collections: collections, variables: variables, byId: byId };
 }
 
 // ---------- PUSH (and preview) ----------
 async function push(data, apply) {
   var log = [];
-  var note = function (kind, what) { log.push({ kind: kind, what: what }); };
+  var note = function (kind, what) {
+    log.push({ kind: kind, what: what });
+  };
   var idx = await indexFile();
 
   // Pass 1: collections, modes, variables exist
@@ -64,25 +103,53 @@ async function push(data, apply) {
   var plan = []; // [{spec, coll, modeIds, vars: [{spec, variable}]}]
   for (var ci = 0; ci < data.collections.length; ci++) {
     var cs = data.collections[ci];
-    var coll = idx.collections.find(function (c) { return c.name === cs.name; }) || null;
+    var coll =
+      idx.collections.find(function (c) {
+        return c.name === cs.name;
+      }) || null;
     if (!coll) {
       note('create', 'collection ' + cs.name);
-      if (apply) { coll = figma.variables.createVariableCollection(cs.name); coll.renameMode(coll.modes[0].modeId, cs.modes[0]); }
+      if (apply) {
+        coll = figma.variables.createVariableCollection(cs.name);
+        coll.renameMode(coll.modes[0].modeId, cs.modes[0]);
+      }
     }
     var modeIds = {};
     if (coll) {
-      if (coll.modes[0].name !== cs.modes[0] && !coll.modes.some(function (m) { return m.name === cs.modes[0]; })) {
+      if (
+        coll.modes[0].name !== cs.modes[0] &&
+        !coll.modes.some(function (m) {
+          return m.name === cs.modes[0];
+        })
+      ) {
         note('update', 'mode name ' + cs.name + ': ' + coll.modes[0].name + ' → ' + cs.modes[0]);
         if (apply) coll.renameMode(coll.modes[0].modeId, cs.modes[0]);
       }
       for (var mi = 0; mi < cs.modes.length; mi++) {
         var mname = cs.modes[mi];
-        var found = coll.modes.find(function (m) { return m.name === mname || (mi === 0 && m.modeId === coll.modes[0].modeId); });
-        if (found) { modeIds[mname] = found.modeId; continue; }
+        var found = coll.modes.find(function (m) {
+          return m.name === mname || (mi === 0 && m.modeId === coll.modes[0].modeId);
+        });
+        if (found) {
+          modeIds[mname] = found.modeId;
+          continue;
+        }
         note('create', 'mode ' + cs.name + ' / ' + mname);
         if (apply) {
-          try { modeIds[mname] = coll.addMode(mname); }
-          catch (e) { note('warn', 'Could not add mode "' + mname + '" to ' + cs.name + ' (' + e.message + '). On Starter, run FIGMA_MODES=false npm run tokens so Dark ships as its own collection.'); }
+          try {
+            modeIds[mname] = coll.addMode(mname);
+          } catch (e) {
+            note(
+              'warn',
+              'Could not add mode "' +
+                mname +
+                '" to ' +
+                cs.name +
+                ' (' +
+                e.message +
+                '). On Starter, run FIGMA_MODES=false npm run tokens so Dark ships as its own collection.',
+            );
+          }
         }
       }
       collById[coll.id] = coll;
@@ -90,10 +157,18 @@ async function push(data, apply) {
     var entry = { spec: cs, coll: coll, modeIds: modeIds, vars: [] };
     for (var vi = 0; vi < cs.variables.length; vi++) {
       var vs = cs.variables[vi];
-      var existing = coll ? idx.variables.find(function (v) { return v.variableCollectionId === coll.id && v.name === vs.name; }) : null;
+      var existing = coll
+        ? idx.variables.find(function (v) {
+            return v.variableCollectionId === coll.id && v.name === vs.name;
+          })
+        : null;
       if (!existing) {
         note('create', 'variable ' + cs.name + ' / ' + vs.name);
-        if (apply && coll) { existing = figma.variables.createVariable(vs.name, coll, vs.type); idx.byId[existing.id] = existing; idx.variables.push(existing); }
+        if (apply && coll) {
+          existing = figma.variables.createVariable(vs.name, coll, vs.type);
+          idx.byId[existing.id] = existing;
+          idx.variables.push(existing);
+        }
       }
       entry.vars.push({ spec: vs, variable: existing });
     }
@@ -102,16 +177,29 @@ async function push(data, apply) {
 
   // Alias resolution: prefer the Primitives collection, then any collection
   var findByName = function (name) {
-    var prim = idx.collections.find(function (c) { return c.name === 'Primitives'; });
-    var hit = prim ? idx.variables.find(function (v) { return v.variableCollectionId === prim.id && v.name === name; }) : null;
-    return hit || idx.variables.find(function (v) { return v.name === name; }) || null;
+    var prim = idx.collections.find(function (c) {
+      return c.name === 'Primitives';
+    });
+    var hit = prim
+      ? idx.variables.find(function (v) {
+          return v.variableCollectionId === prim.id && v.name === name;
+        })
+      : null;
+    return (
+      hit ||
+      idx.variables.find(function (v) {
+        return v.name === name;
+      }) ||
+      null
+    );
   };
 
   // Pass 2: values + metadata
   for (var pi = 0; pi < plan.length; pi++) {
     var p = plan[pi];
     for (var k = 0; k < p.vars.length; k++) {
-      var spec = p.vars[k].spec, variable = p.vars[k].variable;
+      var spec = p.vars[k].spec,
+        variable = p.vars[k].variable;
       if (!variable) continue; // preview of a variable that doesn't exist yet
       var label = p.spec.name + ' / ' + spec.name;
       var modes = Object.keys(spec.values);
@@ -123,7 +211,10 @@ async function push(data, apply) {
         var next;
         if (raw && typeof raw === 'object' && raw.alias) {
           var target = findByName(raw.alias);
-          if (!target) { note('warn', label + ': alias target ' + raw.alias + ' not found'); continue; }
+          if (!target) {
+            note('warn', label + ': alias target ' + raw.alias + ' not found');
+            continue;
+          }
           next = { type: 'VARIABLE_ALIAS', id: target.id };
         } else if (raw && typeof raw === 'object' && 'value' in raw) {
           next = spec.type === 'COLOR' ? hexToRgba(raw.value) : raw.value;
@@ -147,10 +238,16 @@ async function push(data, apply) {
         note('update', label + ': code syntax → ' + web);
         if (apply) variable.setVariableCodeSyntax('WEB', web);
       }
-      if (spec.description !== undefined && (variable.description || '') !== (spec.description || '')) {
+      if (
+        spec.description !== undefined &&
+        (variable.description || '') !== (spec.description || '')
+      ) {
         if (apply) variable.description = spec.description || '';
       }
-      if (spec.hiddenFromPublishing !== undefined && variable.hiddenFromPublishing !== spec.hiddenFromPublishing) {
+      if (
+        spec.hiddenFromPublishing !== undefined &&
+        variable.hiddenFromPublishing !== spec.hiddenFromPublishing
+      ) {
         if (apply) variable.hiddenFromPublishing = spec.hiddenFromPublishing;
       }
     }
@@ -159,26 +256,51 @@ async function push(data, apply) {
   // Text styles
   if (data.textStyles && data.textStyles.length) {
     var fonts = await figma.listAvailableFontsAsync();
-    var hasFont = function (fam, style) { return fonts.some(function (f) { return f.fontName.family === fam && f.fontName.style === style; }); };
+    var hasFont = function (fam, style) {
+      return fonts.some(function (f) {
+        return f.fontName.family === fam && f.fontName.style === style;
+      });
+    };
     var textStyles = await figma.getLocalTextStylesAsync();
-    var sizeVars = idx.variables.filter(function (v) { return v.name.indexOf('text/') === 0 && v.resolvedType === 'FLOAT'; });
+    var sizeVars = idx.variables.filter(function (v) {
+      return v.name.indexOf('text/') === 0 && v.resolvedType === 'FLOAT';
+    });
     for (var ti = 0; ti < data.textStyles.length; ti++) {
       var ts = data.textStyles[ti];
       var candidates = WEIGHT_STYLES[ts.fontWeight] || ['Regular'];
-      var styleName = candidates.find(function (s) { return hasFont(ts.fontFamily, s); });
-      if (!styleName) { note('warn', ts.name + ': ' + ts.fontFamily + ' ' + ts.fontWeight + ' is not available in Figma'); continue; }
+      var styleName = candidates.find(function (s) {
+        return hasFont(ts.fontFamily, s);
+      });
+      if (!styleName) {
+        note(
+          'warn',
+          ts.name + ': ' + ts.fontFamily + ' ' + ts.fontWeight + ' is not available in Figma',
+        );
+        continue;
+      }
       var font = { family: ts.fontFamily, style: styleName };
-      var style = textStyles.find(function (s) { return s.name === ts.name; });
+      var style = textStyles.find(function (s) {
+        return s.name === ts.name;
+      });
       var diffs = [];
       if (!style) diffs.push('create');
       else {
-        if (style.fontName.family !== font.family || style.fontName.style !== font.style) diffs.push('font');
+        if (style.fontName.family !== font.family || style.fontName.style !== font.style)
+          diffs.push('font');
         if (style.fontSize !== ts.fontSize) diffs.push('size');
-        if (style.lineHeight.unit !== 'PIXELS' || style.lineHeight.value !== ts.lineHeight) diffs.push('line-height');
-        if (style.letterSpacing.unit !== 'PIXELS' || Math.abs(style.letterSpacing.value - ts.letterSpacing) > 0.001) diffs.push('tracking');
+        if (style.lineHeight.unit !== 'PIXELS' || style.lineHeight.value !== ts.lineHeight)
+          diffs.push('line-height');
+        if (
+          style.letterSpacing.unit !== 'PIXELS' ||
+          Math.abs(style.letterSpacing.value - ts.letterSpacing) > 0.001
+        )
+          diffs.push('tracking');
       }
       if (!diffs.length) continue;
-      note(style ? 'update' : 'create', 'text style ' + ts.name + (style ? ' (' + diffs.join(', ') + ')' : ''));
+      note(
+        style ? 'update' : 'create',
+        'text style ' + ts.name + (style ? ' (' + diffs.join(', ') + ')' : ''),
+      );
       if (!apply) continue;
       await figma.loadFontAsync(font);
       if (style) await figma.loadFontAsync(style.fontName);
@@ -189,8 +311,17 @@ async function push(data, apply) {
       style.lineHeight = { unit: 'PIXELS', value: ts.lineHeight };
       style.letterSpacing = { unit: 'PIXELS', value: ts.letterSpacing };
       style.description = 'Tailwind: ' + ts.name.replace('/', '-');
-      var sv = sizeVars.find(function (v) { var vals = Object.values(v.valuesByMode); return vals[0] === ts.fontSize; });
-      if (sv) { try { style.setBoundVariable('fontSize', sv); } catch (e) { /* binding is a nice-to-have */ } }
+      var sv = sizeVars.find(function (v) {
+        var vals = Object.values(v.valuesByMode);
+        return vals[0] === ts.fontSize;
+      });
+      if (sv) {
+        try {
+          style.setBoundVariable('fontSize', sv);
+        } catch (e) {
+          /* binding is a nice-to-have */
+        }
+      }
     }
   }
 
@@ -200,11 +331,31 @@ async function push(data, apply) {
     for (var ei = 0; ei < data.effectStyles.length; ei++) {
       var es = data.effectStyles[ei];
       var effects = es.layers.map(function (l) {
-        return { type: 'DROP_SHADOW', color: l.color, offset: { x: l.x, y: l.y }, radius: l.blur, spread: l.spread, visible: true, blendMode: 'NORMAL' };
+        return {
+          type: 'DROP_SHADOW',
+          color: l.color,
+          offset: { x: l.x, y: l.y },
+          radius: l.blur,
+          spread: l.spread,
+          visible: true,
+          blendMode: 'NORMAL',
+        };
       });
-      var estyle = effectStyles.find(function (s) { return s.name === es.name; });
-      var curFx = estyle ? JSON.stringify(estyle.effects.map(function (e) { return [e.offset.x, e.offset.y, e.radius, e.spread, rgbaToHex(e.color)]; })) : null;
-      var nextFx = JSON.stringify(effects.map(function (e) { return [e.offset.x, e.offset.y, e.radius, e.spread, rgbaToHex(e.color)]; }));
+      var estyle = effectStyles.find(function (s) {
+        return s.name === es.name;
+      });
+      var curFx = estyle
+        ? JSON.stringify(
+            estyle.effects.map(function (e) {
+              return [e.offset.x, e.offset.y, e.radius, e.spread, rgbaToHex(e.color)];
+            }),
+          )
+        : null;
+      var nextFx = JSON.stringify(
+        effects.map(function (e) {
+          return [e.offset.x, e.offset.y, e.radius, e.spread, rgbaToHex(e.color)];
+        }),
+      );
       if (curFx === nextFx) continue;
       note(estyle ? 'update' : 'create', 'effect style ' + es.name);
       if (!apply) continue;
@@ -227,20 +378,29 @@ async function exportJson() {
     collections: idx.collections.map(function (c) {
       return {
         name: c.name,
-        modes: c.modes.map(function (m) { return m.name; }),
-        variables: c.variableIds.map(function (id) { return idx.byId[id]; }).filter(Boolean).map(function (v) {
-          var values = {};
-          c.modes.forEach(function (m) { values[m.name] = figmaValueToJson(v.valuesByMode[m.modeId], idx.byId); });
-          return {
-            name: v.name,
-            type: v.resolvedType,
-            scopes: v.scopes,
-            codeSyntax: v.codeSyntax,
-            description: v.description || undefined,
-            hiddenFromPublishing: v.hiddenFromPublishing,
-            values: values,
-          };
+        modes: c.modes.map(function (m) {
+          return m.name;
         }),
+        variables: c.variableIds
+          .map(function (id) {
+            return idx.byId[id];
+          })
+          .filter(Boolean)
+          .map(function (v) {
+            var values = {};
+            c.modes.forEach(function (m) {
+              values[m.name] = figmaValueToJson(v.valuesByMode[m.modeId], idx.byId);
+            });
+            return {
+              name: v.name,
+              type: v.resolvedType,
+              scopes: v.scopes,
+              codeSyntax: v.codeSyntax,
+              description: v.description || undefined,
+              hiddenFromPublishing: v.hiddenFromPublishing,
+              values: values,
+            };
+          }),
       };
     }),
     textStyles: (await figma.getLocalTextStylesAsync()).map(function (s) {
@@ -257,121 +417,227 @@ async function exportJson() {
     effectStyles: (await figma.getLocalEffectStylesAsync()).map(function (s) {
       return {
         name: s.name,
-        layers: s.effects.filter(function (e) { return e.type === 'DROP_SHADOW'; }).map(function (e) {
-          return { x: e.offset.x, y: e.offset.y, blur: e.radius, spread: e.spread || 0, color: e.color };
-        }),
+        layers: s.effects
+          .filter(function (e) {
+            return e.type === 'DROP_SHADOW';
+          })
+          .map(function (e) {
+            return {
+              x: e.offset.x,
+              y: e.offset.y,
+              blur: e.radius,
+              spread: e.spread || 0,
+              color: e.color,
+            };
+          }),
       };
     }),
   };
   return JSON.stringify(out, null, 2);
 }
 
-
 // ---------- HOW-TO GUIDE (rebuilt from figma/guide.json) ----------
 async function buildGuide(g) {
   var page = figma.root.children[0]; // Cover page
   await figma.setCurrentPageAsync(page);
   var idx = await indexFile();
-  var sem = idx.collections.find(function (c) { return c.name === 'Semantic'; });
+  var sem = idx.collections.find(function (c) {
+    return c.name === 'Semantic';
+  });
   var color = function (role) {
-    var v = sem ? idx.variables.find(function (x) { return x.variableCollectionId === sem.id && x.name === 'color/' + role; }) : null;
+    var v = sem
+      ? idx.variables.find(function (x) {
+          return x.variableCollectionId === sem.id && x.name === 'color/' + role;
+        })
+      : null;
     var base = { type: 'SOLID', color: { r: 0.5, g: 0.5, b: 0.5 } };
     return [v ? figma.variables.setBoundVariableForPaint(base, 'color', v) : base];
   };
-  var radiusVar = function (k) { return idx.variables.find(function (x) { return x.name === 'radius/' + k; }); };
+  var radiusVar = function (k) {
+    return idx.variables.find(function (x) {
+      return x.name === 'radius/' + k;
+    });
+  };
   var round = function (node, k) {
     var v = radiusVar(k);
-    ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius'].forEach(function (f) { if (v) node.setBoundVariable(f, v); else node[f] = 8; });
+    ['topLeftRadius', 'topRightRadius', 'bottomLeftRadius', 'bottomRightRadius'].forEach(
+      function (f) {
+        if (v) node.setBoundVariable(f, v);
+        else node[f] = 8;
+      },
+    );
   };
   var textStyles = await figma.getLocalTextStylesAsync();
   var TS = {};
-  for (var i = 0; i < textStyles.length; i++) { TS[textStyles[i].name.replace('type/', '')] = textStyles[i]; await figma.loadFontAsync(textStyles[i].fontName); }
+  for (var i = 0; i < textStyles.length; i++) {
+    TS[textStyles[i].name.replace('type/', '')] = textStyles[i];
+    await figma.loadFontAsync(textStyles[i].fontName);
+  }
   await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
 
   var frame = function (name, dir, gap, pad) {
     var f = figma.createFrame();
-    f.name = name; f.layoutMode = dir; f.itemSpacing = gap || 0; f.fills = [];
-    f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'AUTO';
-    if (pad) { f.paddingLeft = pad[0]; f.paddingRight = pad[0]; f.paddingTop = pad[1]; f.paddingBottom = pad[1]; }
+    f.name = name;
+    f.layoutMode = dir;
+    f.itemSpacing = gap || 0;
+    f.fills = [];
+    f.primaryAxisSizingMode = 'AUTO';
+    f.counterAxisSizingMode = 'AUTO';
+    if (pad) {
+      f.paddingLeft = pad[0];
+      f.paddingRight = pad[0];
+      f.paddingTop = pad[1];
+      f.paddingBottom = pad[1];
+    }
     return f;
   };
   var text = async function (parent, str, style, role, fill) {
     var t = figma.createText();
     if (TS[style]) await t.setTextStyleIdAsync(TS[style].id);
-    t.characters = str; t.fills = color(role);
+    t.characters = str;
+    t.fills = color(role);
     parent.appendChild(t);
-    if (fill !== false) { t.layoutSizingHorizontal = 'FILL'; t.textAutoResize = 'HEIGHT'; }
+    if (fill !== false) {
+      t.layoutSizingHorizontal = 'FILL';
+      t.textAutoResize = 'HEIGHT';
+    }
     return t;
   };
-  var fillW = function (n) { n.layoutSizingHorizontal = 'FILL'; };
+  var fillW = function (n) {
+    n.layoutSizingHorizontal = 'FILL';
+  };
 
   // replace the old guide in place
-  var old = page.children.find(function (n) { return n.name === 'How-to Guide'; });
-  var cover = page.children.find(function (n) { return n.name === 'Cover'; });
+  var old = page.children.find(function (n) {
+    return n.name === 'How-to Guide';
+  });
+  var cover = page.children.find(function (n) {
+    return n.name === 'Cover';
+  });
   var x = old ? old.x : cover ? cover.x + cover.width + 120 : 0;
   var y = old ? old.y : cover ? cover.y : 0;
   if (old) old.remove();
 
   var guide = frame('How-to Guide', 'VERTICAL', 40, [64, 64]);
   page.appendChild(guide);
-  guide.fills = color('bg'); guide.strokes = color('border'); guide.strokeWeight = 1; round(guide, '2xl');
-  guide.resize(880, 100); guide.counterAxisSizingMode = 'FIXED'; guide.primaryAxisSizingMode = 'AUTO';
-  guide.x = x; guide.y = y;
+  guide.fills = color('bg');
+  guide.strokes = color('border');
+  guide.strokeWeight = 1;
+  round(guide, '2xl');
+  guide.resize(880, 100);
+  guide.counterAxisSizingMode = 'FIXED';
+  guide.primaryAxisSizingMode = 'AUTO';
+  guide.x = x;
+  guide.y = y;
 
-  var head = frame('Guide / Header', 'VERTICAL', 8); guide.appendChild(head); fillW(head);
+  var head = frame('Guide / Header', 'VERTICAL', 8);
+  guide.appendChild(head);
+  fillW(head);
   await text(head, g.eyebrow || 'LIVING GUIDE', 'caption', 'primary');
   await text(head, g.title, 'display-md', 'fg');
   await text(head, g.intro, 'body-lg', 'fg-muted');
   await text(head, 'Last updated: ' + g.updated, 'label', 'fg-subtle');
 
   var blockBuilders = {
-    p: async function (s, b) { await text(s, b.text, 'body-md', 'fg-muted'); },
-    h: async function (s, b) { await text(s, b.text, 'heading-sm', 'fg'); },
+    p: async function (s, b) {
+      await text(s, b.text, 'body-md', 'fg-muted');
+    },
+    h: async function (s, b) {
+      await text(s, b.text, 'heading-sm', 'fg');
+    },
     code: async function (s, b) {
-      var box = frame('Code', 'VERTICAL', 0, [16, 12]); box.fills = color('surface-sunken'); round(box, 'md'); s.appendChild(box); fillW(box);
+      var box = frame('Code', 'VERTICAL', 0, [16, 12]);
+      box.fills = color('surface-sunken');
+      round(box, 'md');
+      s.appendChild(box);
+      fillW(box);
       await text(box, b.text, 'code', 'fg');
     },
     callout: async function (s, b) {
-      var box = frame('Callout', 'VERTICAL', 4, [16, 12]); box.fills = color('accent-subtle'); round(box, 'md'); s.appendChild(box); fillW(box);
+      var box = frame('Callout', 'VERTICAL', 4, [16, 12]);
+      box.fills = color('accent-subtle');
+      round(box, 'md');
+      s.appendChild(box);
+      fillW(box);
       await text(box, b.title, 'label', 'accent-subtle-fg');
       await text(box, b.text, 'body-sm', 'accent-subtle-fg');
     },
     steps: async function (s, b) {
-      var list = frame('Steps', 'VERTICAL', 8); s.appendChild(list); fillW(list);
+      var list = frame('Steps', 'VERTICAL', 8);
+      s.appendChild(list);
+      fillW(list);
       for (var n = 0; n < b.items.length; n++) {
-        var row = frame('Step ' + (n + 1), 'HORIZONTAL', 10); list.appendChild(row); fillW(row);
-        await text(row, (n + 1) + '.', 'label', 'primary', false);
+        var row = frame('Step ' + (n + 1), 'HORIZONTAL', 10);
+        list.appendChild(row);
+        fillW(row);
+        await text(row, n + 1 + '.', 'label', 'primary', false);
         await text(row, b.items[n], 'body-md', 'fg');
       }
     },
     bullets: async function (s, b) {
-      var list = frame('Bullets', 'VERTICAL', 6); s.appendChild(list); fillW(list);
+      var list = frame('Bullets', 'VERTICAL', 6);
+      s.appendChild(list);
+      fillW(list);
       for (var n = 0; n < b.items.length; n++) {
-        var row = frame('Bullet', 'HORIZONTAL', 10); list.appendChild(row); fillW(row);
+        var row = frame('Bullet', 'HORIZONTAL', 10);
+        list.appendChild(row);
+        fillW(row);
         await text(row, '•', 'body-md', 'primary', false);
         await text(row, b.items[n], 'body-md', 'fg');
       }
     },
     table: async function (s, b) {
-      var tbl = frame('Table', 'VERTICAL', 0); tbl.fills = color('surface'); tbl.strokes = color('border'); tbl.strokeWeight = 1; round(tbl, 'lg'); tbl.clipsContent = true;
-      s.appendChild(tbl); fillW(tbl);
+      var tbl = frame('Table', 'VERTICAL', 0);
+      tbl.fills = color('surface');
+      tbl.strokes = color('border');
+      tbl.strokeWeight = 1;
+      round(tbl, 'lg');
+      tbl.clipsContent = true;
+      s.appendChild(tbl);
+      fillW(tbl);
       var rows = [b.head].concat(b.rows);
       for (var r = 0; r < rows.length; r++) {
-        var row = frame('Row', 'HORIZONTAL', 16, [16, 10]); tbl.appendChild(row); fillW(row);
-        if (r > 0) { row.strokes = color('border'); row.strokeTopWeight = 1; row.strokeBottomWeight = 0; row.strokeLeftWeight = 0; row.strokeRightWeight = 0; }
+        var row = frame('Row', 'HORIZONTAL', 16, [16, 10]);
+        tbl.appendChild(row);
+        fillW(row);
+        if (r > 0) {
+          row.strokes = color('border');
+          row.strokeTopWeight = 1;
+          row.strokeBottomWeight = 0;
+          row.strokeLeftWeight = 0;
+          row.strokeRightWeight = 0;
+        }
         var isHead = r === 0;
-        var k = await text(row, isHead ? rows[r][0].toUpperCase() : rows[r][0], isHead ? 'caption' : 'code', isHead ? 'fg-subtle' : 'fg', false);
-        k.textAutoResize = 'HEIGHT'; k.resize(260, k.height);
-        await text(row, isHead ? rows[r][1].toUpperCase() : rows[r][1], isHead ? 'caption' : 'body-sm', isHead ? 'fg-subtle' : 'fg-muted');
+        var k = await text(
+          row,
+          isHead ? rows[r][0].toUpperCase() : rows[r][0],
+          isHead ? 'caption' : 'code',
+          isHead ? 'fg-subtle' : 'fg',
+          false,
+        );
+        k.textAutoResize = 'HEIGHT';
+        k.resize(260, k.height);
+        await text(
+          row,
+          isHead ? rows[r][1].toUpperCase() : rows[r][1],
+          isHead ? 'caption' : 'body-sm',
+          isHead ? 'fg-subtle' : 'fg-muted',
+        );
       }
     },
   };
 
-  var sections = g.sections.concat([{ title: 'Changelog', blocks: [{ type: 'bullets-small', items: g.changelog || [] }] }]);
+  var sections = g.sections.concat([
+    { title: 'Changelog', blocks: [{ type: 'bullets-small', items: g.changelog || [] }] },
+  ]);
   blockBuilders['bullets-small'] = async function (s, b) {
-    var list = frame('Guide / Changelog entries', 'VERTICAL', 6); s.appendChild(list); fillW(list);
+    var list = frame('Guide / Changelog entries', 'VERTICAL', 6);
+    s.appendChild(list);
+    fillW(list);
     for (var n = 0; n < b.items.length; n++) {
-      var row = frame('Entry', 'HORIZONTAL', 10); list.appendChild(row); fillW(row);
+      var row = frame('Entry', 'HORIZONTAL', 10);
+      list.appendChild(row);
+      fillW(row);
       await text(row, '•', 'body-sm', 'primary', false);
       await text(row, b.items[n], 'body-sm', 'fg-muted');
     }
@@ -379,11 +645,21 @@ async function buildGuide(g) {
 
   for (var si = 0; si < sections.length; si++) {
     var sec = sections[si];
-    var s = frame('Guide / ' + (si + 1) + '. ' + sec.title, 'VERTICAL', 12); guide.appendChild(s); fillW(s);
-    var h = frame('Heading', 'HORIZONTAL', 12); h.counterAxisAlignItems = 'CENTER'; s.appendChild(h);
-    var badge = frame('Number', 'HORIZONTAL', 0); badge.primaryAxisAlignItems = 'CENTER'; badge.counterAxisAlignItems = 'CENTER';
-    badge.resize(28, 28); badge.primaryAxisSizingMode = 'FIXED'; badge.counterAxisSizingMode = 'FIXED';
-    badge.fills = color('accent-subtle'); round(badge, 'full'); h.appendChild(badge);
+    var s = frame('Guide / ' + (si + 1) + '. ' + sec.title, 'VERTICAL', 12);
+    guide.appendChild(s);
+    fillW(s);
+    var h = frame('Heading', 'HORIZONTAL', 12);
+    h.counterAxisAlignItems = 'CENTER';
+    s.appendChild(h);
+    var badge = frame('Number', 'HORIZONTAL', 0);
+    badge.primaryAxisAlignItems = 'CENTER';
+    badge.counterAxisAlignItems = 'CENTER';
+    badge.resize(28, 28);
+    badge.primaryAxisSizingMode = 'FIXED';
+    badge.counterAxisSizingMode = 'FIXED';
+    badge.fills = color('accent-subtle');
+    round(badge, 'full');
+    h.appendChild(badge);
     await text(badge, String(si + 1), 'label', 'accent-subtle-fg', false);
     await text(h, sec.title, 'heading-lg', 'fg', false);
     for (var bi = 0; bi < sec.blocks.length; bi++) {
@@ -397,60 +673,145 @@ async function buildGuide(g) {
 
 // ---------- PLAYGROUND (same code as figma/scripts/build-playground.js) ----------
 async function buildPlayground() {
-  var pg = figma.root.children.find(function (p) { return p.name === 'Playground'; });
-  if (!pg) { pg = figma.createPage(); pg.name = 'Playground'; }
-  var comps = figma.root.children.find(function (p) { return p.name === 'Components'; });
+  var pg = figma.root.children.find(function (p) {
+    return p.name === 'Playground';
+  });
+  if (!pg) {
+    pg = figma.createPage();
+    pg.name = 'Playground';
+  }
+  var comps = figma.root.children.find(function (p) {
+    return p.name === 'Components';
+  });
   if (!comps) throw new Error('No "Components" page found.');
   await figma.setCurrentPageAsync(comps);
   var groups = comps.children
-    .filter(function (n) { return n.type === 'SECTION' && n.name !== 'Icons' && n.name !== 'Review'; })
-    .sort(function (a, b) { return a.y - b.y; })
-    .map(function (sec) { return [sec.name, sec.children.filter(function (n) { return n.type === 'COMPONENT_SET' || n.type === 'COMPONENT'; }).sort(function (a, b) { return a.y - b.y || a.x - b.x; })]; });
+    .filter(function (n) {
+      return n.type === 'SECTION' && n.name !== 'Icons' && n.name !== 'Review';
+    })
+    .sort(function (a, b) {
+      return a.y - b.y;
+    })
+    .map(function (sec) {
+      return [
+        sec.name,
+        sec.children
+          .filter(function (n) {
+            return n.type === 'COMPONENT_SET' || n.type === 'COMPONENT';
+          })
+          .sort(function (a, b) {
+            return a.y - b.y || a.x - b.x;
+          }),
+      ];
+    });
   await figma.setCurrentPageAsync(pg);
   // keep anything the user added to the page; replace only our two sections
-  pg.children.filter(function (n) { return n.name === 'Playground · Light' || n.name === 'Playground · Dark'; }).forEach(function (n) { n.remove(); });
+  pg.children
+    .filter(function (n) {
+      return n.name === 'Playground · Light' || n.name === 'Playground · Dark';
+    })
+    .forEach(function (n) {
+      n.remove();
+    });
   var colls = await figma.variables.getLocalVariableCollectionsAsync();
-  var sem = colls.find(function (c) { return c.name === 'Semantic'; });
-  var modeId = function (name) { return sem.modes.find(function (m) { return m.name === name; }).modeId; };
+  var sem = colls.find(function (c) {
+    return c.name === 'Semantic';
+  });
+  var modeId = function (name) {
+    return sem.modes.find(function (m) {
+      return m.name === name;
+    }).modeId;
+  };
   var vars = await figma.variables.getLocalVariablesAsync();
   var paint = function (role) {
-    var v = vars.find(function (x) { return x.variableCollectionId === sem.id && x.name === 'color/' + role; });
-    return [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }, 'color', v)];
+    var v = vars.find(function (x) {
+      return x.variableCollectionId === sem.id && x.name === 'color/' + role;
+    });
+    return [
+      figma.variables.setBoundVariableForPaint(
+        { type: 'SOLID', color: { r: 0, g: 0, b: 0 } },
+        'color',
+        v,
+      ),
+    ];
   };
   var styles = await figma.getLocalTextStylesAsync();
-  var TS = {}; for (var i = 0; i < styles.length; i++) { TS[styles[i].name.replace('type/', '')] = styles[i]; await figma.loadFontAsync(styles[i].fontName); }
+  var TS = {};
+  for (var i = 0; i < styles.length; i++) {
+    TS[styles[i].name.replace('type/', '')] = styles[i];
+    await figma.loadFontAsync(styles[i].fontName);
+  }
   await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
   var total = 0;
   var build = async function (title, mode, x0) {
-    var sec = figma.createSection(); pg.appendChild(sec); sec.name = title; sec.x = x0; sec.y = 0;
+    var sec = figma.createSection();
+    pg.appendChild(sec);
+    sec.name = title;
+    sec.x = x0;
+    sec.y = 0;
     sec.setExplicitVariableModeForCollection(sem, modeId(mode));
-    try { sec.fills = paint('bg'); } catch (e) {}
+    try {
+      sec.fills = paint('bg');
+    } catch (e) {}
     var text = async function (str, style, role, x, y, w) {
-      var t = figma.createText(); sec.appendChild(t); await t.setTextStyleIdAsync(TS[style].id);
-      t.characters = str; t.fills = paint(role); t.x = x; t.y = y;
-      if (w) { t.resize(w, t.height); t.textAutoResize = 'HEIGHT'; }
+      var t = figma.createText();
+      sec.appendChild(t);
+      await t.setTextStyleIdAsync(TS[style].id);
+      t.characters = str;
+      t.fills = paint(role);
+      t.x = x;
+      t.y = y;
+      if (w) {
+        t.resize(w, t.height);
+        t.textAutoResize = 'HEIGHT';
+      }
       return t;
     };
-    var PAD = 64, W = 1600, y = PAD;
-    await text('PLAYGROUND', 'caption', 'primary', PAD, y); y += 24;
-    var h = await text('Try any component · ' + mode, 'display-md', 'fg', PAD, y); y += h.height + 12;
-    var intro = await text('Every item here is an instance of the real component from the Components page. Click one to select it, then change its properties in the right panel; every combination exists. Leave the main components on the Components page alone while testing. This page is rebuilt automatically when components are added.', 'body-lg', 'fg-muted', PAD, y, W - PAD * 2);
+    var PAD = 64,
+      W = 1600,
+      y = PAD;
+    await text('PLAYGROUND', 'caption', 'primary', PAD, y);
+    y += 24;
+    var h = await text('Try any component · ' + mode, 'display-md', 'fg', PAD, y);
+    y += h.height + 12;
+    var intro = await text(
+      'Every item here is an instance of the real component from the Components page. Click one to select it, then change its properties in the right panel; every combination exists. Leave the main components on the Components page alone while testing. This page is rebuilt automatically when components are added.',
+      'body-lg',
+      'fg-muted',
+      PAD,
+      y,
+      W - PAD * 2,
+    );
     y += intro.height + 56;
     var count = 0;
     for (var g = 0; g < groups.length; g++) {
-      var name = groups[g][0], list = groups[g][1];
+      var name = groups[g][0],
+        list = groups[g][1];
       if (!list.length) continue;
-      var gh = await text(name, 'heading-lg', 'fg', PAD, y); gh.name = 'Heading / ' + name; y += gh.height + 24;
-      var x = PAD, rowH = 0;
+      var gh = await text(name, 'heading-lg', 'fg', PAD, y);
+      gh.name = 'Heading / ' + name;
+      y += gh.height + 24;
+      var x = PAD,
+        rowH = 0;
       for (var k = 0; k < list.length; k++) {
         var c = list[k];
         var inst = (c.type === 'COMPONENT_SET' ? c.defaultVariant : c).createInstance();
-        sec.appendChild(inst); inst.name = c.name;
+        sec.appendChild(inst);
+        inst.name = c.name;
         var w = Math.max(inst.width, 120);
-        if (x > PAD && x + w > W - PAD) { x = PAD; y += rowH + 48; rowH = 0; }
-        var cap = await text(c.name, 'caption', 'fg-subtle', x, y); cap.name = 'Label / ' + c.name; cap.locked = true;
-        inst.x = x; inst.y = y + 22;
-        x += w + 48; rowH = Math.max(rowH, inst.height + 22); count++;
+        if (x > PAD && x + w > W - PAD) {
+          x = PAD;
+          y += rowH + 48;
+          rowH = 0;
+        }
+        var cap = await text(c.name, 'caption', 'fg-subtle', x, y);
+        cap.name = 'Label / ' + c.name;
+        cap.locked = true;
+        inst.x = x;
+        inst.y = y + 22;
+        x += w + 48;
+        rowH = Math.max(rowH, inst.height + 22);
+        count++;
       }
       y += rowH + 72;
     }
@@ -460,7 +821,12 @@ async function buildPlayground() {
   };
   await build('Playground · Light', 'Light', 0);
   await build('Playground · Dark', 'Dark', 1760);
-  return { instances: total / 2, groups: groups.map(function (g) { return g[0] + ' (' + g[1].length + ')'; }) };
+  return {
+    instances: total / 2,
+    groups: groups.map(function (g) {
+      return g[0] + ' (' + g[1].length + ')';
+    }),
+  };
 }
 
 // ---------- messaging ----------
@@ -468,12 +834,14 @@ figma.ui.onmessage = async function (msg) {
   try {
     if (msg.type === 'preview' || msg.type === 'apply') {
       var data = JSON.parse(msg.json);
-      if (!data.collections) throw new Error('This doesn’t look like figma/variables.json (no "collections").');
+      if (!data.collections)
+        throw new Error('This doesn’t look like figma/variables.json (no "collections").');
       var log = await push(data, msg.type === 'apply');
       figma.ui.postMessage({ type: 'log', mode: msg.type, log: log });
     } else if (msg.type === 'guide') {
       var guideData = JSON.parse(msg.json);
-      if (!guideData.sections) throw new Error('This doesn’t look like figma/guide.json (no "sections").');
+      if (!guideData.sections)
+        throw new Error('This doesn’t look like figma/guide.json (no "sections").');
       var res = await buildGuide(guideData);
       figma.ui.postMessage({ type: 'guide-done', sections: res.sections });
     } else if (msg.type === 'playground') {

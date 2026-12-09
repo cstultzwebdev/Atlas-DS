@@ -47,8 +47,9 @@ export const handlers = [
 
   // Positions + quiz: production calls the real APIs (netlify/functions/positions.ts, quiz.ts, roll.ts), so no mock there
   // (unhandled requests pass through). Dev gets the full GrappleMap graph, loaded on first use;
-  // tests get the small sample.
-  ...(import.meta.env.PROD
+  // tests get the small sample. E2E serves a production build with no functions behind it, so
+  // Playwright sets VITE_MOCK_POSITIONS to mock them there as well.
+  ...(import.meta.env.PROD && import.meta.env.VITE_MOCK_POSITIONS !== 'true'
     ? []
     : import.meta.env.MODE === 'test'
       ? samplePositionHandlers

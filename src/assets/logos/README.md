@@ -13,27 +13,27 @@ Use logos only to say "built with". Don't stretch them, re-letter them or change
 
 ## Expected filenames
 
-| File | Tool(s) |
-| --- | --- |
-| `figma.svg` | Figma, Figma MCP, Code Connect |
-| `claude.svg` | Claude, Claude Code |
-| `modelcontextprotocol.svg` | Model Context Protocol |
-| `react.svg` | React |
-| `typescript.svg` | TypeScript |
-| `tailwindcss.svg` | Tailwind CSS |
-| `baseui.svg` | Base UI |
-| `tanstack.svg` | TanStack Query |
-| `zod.svg` | Zod |
-| `mockserviceworker.svg` | Mock Service Worker |
-| `vite.svg` | Vite |
-| `reactrouter.svg` | React Router |
-| `storybook.svg` | Storybook |
-| `vitest.svg` | Vitest |
-| `playwright.svg` | Playwright |
-| `axe.svg` | axe-core |
-| `lighthouse.svg` | Lighthouse CI |
-| `eslint.svg` | ESLint |
-| `prettier.svg` | Prettier |
-| `netlify.svg` | Netlify |
-| `githubactions.svg` | GitHub Actions |
-| `dependabot.svg` | Dependabot |
+| File                       | Tool(s)                        |
+| -------------------------- | ------------------------------ |
+| `figma.svg`                | Figma, Figma MCP, Code Connect |
+| `claude.svg`               | Claude, Claude Code            |
+| `modelcontextprotocol.svg` | Model Context Protocol         |
+| `react.svg`                | React                          |
+| `typescript.svg`           | TypeScript                     |
+| `tailwindcss.svg`          | Tailwind CSS                   |
+| `baseui.svg`               | Base UI                        |
+| `tanstack.svg`             | TanStack Query                 |
+| `zod.svg`                  | Zod                            |
+| `mockserviceworker.svg`    | Mock Service Worker            |
+| `vite.svg`                 | Vite                           |
+| `reactrouter.svg`          | React Router                   |
+| `storybook.svg`            | Storybook                      |
+| `vitest.svg`               | Vitest                         |
+| `playwright.svg`           | Playwright                     |
+| `axe.svg`                  | axe-core                       |
+| `lighthouse.svg`           | Lighthouse CI                  |
+| `eslint.svg`               | ESLint                         |
+| `prettier.svg`             | Prettier                       |
+| `netlify.svg`              | Netlify                        |
+| `githubactions.svg`        | GitHub Actions                 |
+| `dependabot.svg`           | Dependabot                     |

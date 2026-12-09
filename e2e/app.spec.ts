@@ -2,6 +2,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('core journeys', () => {
+  // A first visit to / opens the intro cover, which makes the page underneath inert.
+  // These journeys are about the app, so start as a returning visitor.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('atlas:intro-seen', '1'));
+  });
+
   test('home → explore → position detail', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

@@ -79,6 +79,7 @@ const OVERRIDE_ICONS = {
   type: TypeIcon,
   eye: EyeIcon,
   moon: MoonIcon,
+  shield: ShieldCheckIcon,
 } satisfies Record<OverrideIcon, unknown>;
 
 const META_ICONS = {
@@ -106,7 +107,9 @@ export default function CaseStudyPage() {
     <article className="mx-auto flex max-w-4xl flex-col gap-20">
       {/* ── Hero ─────────────────────────────────────────── */}
       <header className="flex flex-col gap-6">
-        <p className="type-caption tracking-widest text-primary uppercase">{hero.eyebrow}</p>
+        <p className="type-caption tracking-widest text-accent-subtle-fg uppercase">
+          {hero.eyebrow}
+        </p>
         <h1 className="type-display-lg text-balance">{hero.title}</h1>
         <p className="type-body-lg text-pretty text-fg-muted">{hero.summary}</p>
 
@@ -114,17 +117,18 @@ export default function CaseStudyPage() {
           {meta.map((m) => {
             const Icon = META_ICONS[m.icon];
             return (
+              // A <dl> group may only hold <dt>/<dd>, so the icon lives inside the <dt>.
               <div
                 key={m.label}
-                className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5"
+                className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5"
               >
-                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
-                  <Icon className="size-5" />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <dt className="type-caption text-fg-muted uppercase">{m.label}</dt>
-                  <dd className="type-body-sm text-pretty">{m.value}</dd>
-                </div>
+                <dt className="flex flex-col gap-3">
+                  <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
+                    <Icon className="size-5" />
+                  </span>
+                  <span className="type-caption text-fg-muted uppercase">{m.label}</span>
+                </dt>
+                <dd className="type-body-sm text-pretty">{m.value}</dd>
               </div>
             );
           })}
@@ -199,88 +203,8 @@ export default function CaseStudyPage() {
         </Card>
       </Section>
 
-      {/* ── Approach ─────────────────────────────────────── */}
-      <Section eyebrow="02" title="One pipeline, generated end to end">
-        <PipelineDiagram />
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {decisions.map((d) => (
-            <li key={d.title}>
-              <Card className="h-full">
-                <CardHeader className="pb-5">
-                  <CardTitle>{d.title}</CardTitle>
-                  <CardDescription>{d.body}</CardDescription>
-                </CardHeader>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      {/* ── Proof: live token stats ──────────────────────── */}
-      <Section eyebrow="03" title="The system, by the numbers">
-        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {[
-            { label: 'Semantic color roles', value: `${semanticRoles} × 2 modes` },
-            { label: 'Text styles (Figma = code)', value: String(textStyles) },
-            { label: 'Contrast checks passing', value: `${contrastPassing}/${contrastChecks}` },
-            { label: 'Lowest text contrast', value: `${lowestText}:1` },
-          ].map((s) => (
-            <div
-              key={s.label}
-              className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5"
-            >
-              <dt className="type-caption text-fg-muted">{s.label}</dt>
-              <dd className="type-display-md text-fg">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="type-body-sm text-fg-muted">
-          These numbers are read from the generated token file at build time, not typed by hand.
-        </p>
-      </Section>
-
-      {/* ── Figma ────────────────────────────────────────── */}
-      <Section eyebrow="04" title="Figma and code stay in lockstep">
-        <Card className="overflow-hidden">
-          <CardContent>
-            <p className="type-body-lg text-pretty text-fg-muted">
-              Figma variables carry the same names and CSS code syntax as the code, text styles
-              match the <code className="type-code">type-*</code> utilities, and Code Connect maps
-              component props so Dev Mode shows the real React snippet.
-            </p>
-          </CardContent>
-          <iframe
-            src={links.figmaEmbed}
-            title="Atlas components in Figma, light and dark review sheet"
-            loading="lazy"
-            allowFullScreen
-            className="aspect-[16/10] w-full border-t border-border"
-          />
-        </Card>
-      </Section>
-
-      {/* ── Screens ──────────────────────────────────────── */}
-      <Section eyebrow="05" title="Four modules, every state designed">
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {SCREENS.map((s) => (
-            <li key={s.to}>
-              <Card interactive className="h-full">
-                <CardHeader className="pb-5">
-                  <CardTitle>
-                    <Link to={s.to} className="after:absolute after:inset-0">
-                      {s.title}
-                    </Link>
-                  </CardTitle>
-                  <CardDescription>{s.note}</CardDescription>
-                </CardHeader>
-              </Card>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       {/* ── AI workflow ──────────────────────────────────── */}
-      <Section eyebrow="06" title="How I used AI, and where I overrode it">
+      <Section eyebrow="02" title="How I used AI, and where I overrode it">
         <Card className="overflow-hidden">
           <CardContent>
             <p className="type-body-lg text-pretty text-fg-muted">{aiWorkflow.intro}</p>
@@ -337,6 +261,86 @@ export default function CaseStudyPage() {
         </ol>
       </Section>
 
+      {/* ── Approach ─────────────────────────────────────── */}
+      <Section eyebrow="03" title="One pipeline, generated end to end">
+        <PipelineDiagram />
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {decisions.map((d) => (
+            <li key={d.title}>
+              <Card className="h-full">
+                <CardHeader className="pb-5">
+                  <CardTitle>{d.title}</CardTitle>
+                  <CardDescription>{d.body}</CardDescription>
+                </CardHeader>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* ── Proof: live token stats ──────────────────────── */}
+      <Section eyebrow="04" title="The system, by the numbers">
+        <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {[
+            { label: 'Semantic color roles', value: `${semanticRoles} × 2 modes` },
+            { label: 'Text styles (Figma = code)', value: String(textStyles) },
+            { label: 'Contrast checks passing', value: `${contrastPassing}/${contrastChecks}` },
+            { label: 'Lowest text contrast', value: `${lowestText}:1` },
+          ].map((s) => (
+            <div
+              key={s.label}
+              className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5"
+            >
+              <dt className="type-caption text-fg-muted">{s.label}</dt>
+              <dd className="type-display-md text-fg">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="type-body-sm text-fg-muted">
+          These numbers are read from the generated token file at build time, not typed by hand.
+        </p>
+      </Section>
+
+      {/* ── Figma ────────────────────────────────────────── */}
+      <Section eyebrow="05" title="Figma and code stay in lockstep">
+        <Card className="overflow-hidden">
+          <CardContent>
+            <p className="type-body-lg text-pretty text-fg-muted">
+              Figma variables carry the same names and CSS code syntax as the code, text styles
+              match the <code className="type-code">type-*</code> utilities, and Code Connect maps
+              component props so Dev Mode shows the real React snippet.
+            </p>
+          </CardContent>
+          <iframe
+            src={links.figmaEmbed}
+            title="Atlas components in Figma, light and dark review sheet"
+            loading="lazy"
+            allowFullScreen
+            className="aspect-[16/10] w-full border-t border-border"
+          />
+        </Card>
+      </Section>
+
+      {/* ── Screens ──────────────────────────────────────── */}
+      <Section eyebrow="06" title="Four modules, every state designed">
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {SCREENS.map((s) => (
+            <li key={s.to}>
+              <Card interactive className="h-full">
+                <CardHeader className="pb-5">
+                  <CardTitle>
+                    <Link to={s.to} className="after:absolute after:inset-0">
+                      {s.title}
+                    </Link>
+                  </CardTitle>
+                  <CardDescription>{s.note}</CardDescription>
+                </CardHeader>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       {/* ── Tools ────────────────────────────────────────── */}
       <Section eyebrow="07" title="Built with">
         <ToolsUsed />
@@ -350,18 +354,18 @@ export default function CaseStudyPage() {
             return (
               <div
                 key={r.label}
-                className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-5"
+                className="flex flex-col gap-1 rounded-lg border border-border bg-surface p-5"
               >
-                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
-                  <Icon className="size-5" />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <dt className="type-caption text-fg-muted">{r.label}</dt>
-                  <dd className={r.value ? 'type-display-md' : 'type-body-sm text-fg-muted'}>
-                    {r.value ?? 'Measuring'}
-                  </dd>
-                  {r.note && <dd className="type-caption text-fg-muted">{r.note}</dd>}
-                </div>
+                <dt className="flex flex-col gap-3">
+                  <span className="inline-flex size-10 items-center justify-center rounded-lg bg-accent-subtle text-accent-subtle-fg">
+                    <Icon className="size-5" />
+                  </span>
+                  <span className="type-caption text-fg-muted">{r.label}</span>
+                </dt>
+                <dd className={r.value ? 'type-display-md' : 'type-body-sm text-fg-muted'}>
+                  {r.value ?? 'Measuring'}
+                </dd>
+                {r.note && <dd className="type-caption text-fg-muted">{r.note}</dd>}
               </div>
             );
           })}

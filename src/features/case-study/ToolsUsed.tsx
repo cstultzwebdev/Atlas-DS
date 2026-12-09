@@ -75,7 +75,7 @@ export function ToolsUsed() {
           if (!tools.length) return null;
           return (
             <div key={cat} className="grid gap-3 sm:grid-cols-[9rem_1fr] sm:items-start">
-              <h3 className="type-caption tracking-widest text-fg-subtle uppercase sm:pt-3">
+              <h3 className="type-caption tracking-widest text-fg-muted uppercase sm:pt-3">
                 {cat}
               </h3>
               <ul className="flex flex-wrap gap-3">

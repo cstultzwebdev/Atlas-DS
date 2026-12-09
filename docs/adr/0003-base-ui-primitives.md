@@ -5,16 +5,16 @@
 
 ## Context
 
-The Figma library has 12 components that aren't in code yet, and the hardest ones (Select, Dialog, Tooltip, Toast, Tabs) are mostly *behavior*: focus trapping, roving focus, type-ahead, collision-aware positioning, portals, ARIA wiring. Writing those from scratch is slow and risky; adopting a styled kit (MUI, Chakra) would throw away the token system.
+The Figma library has 12 components that aren't in code yet, and the hardest ones (Select, Dialog, Tooltip, Toast, Tabs) are mostly _behavior_: focus trapping, roving focus, type-ahead, collision-aware positioning, portals, ARIA wiring. Writing those from scratch is slow and risky; adopting a styled kit (MUI, Chakra) would throw away the token system.
 
 ## Options considered
 
-| Option | For | Against |
-| --- | --- | --- |
+| Option                         | For                                                                                                                                                              | Against                                                               |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | **Base UI** (`@base-ui/react`) | Unstyled; from the Radix / Floating UI / MUI authors; stable since v1.0 (Dec 2025); shadcn/ui's default primitive layer since July 2026; funded full-time by MUI | Newer than Radix, so there are fewer existing apps and posts about it |
-| Radix Primitives | Most widely deployed; huge ecosystem | Release pace slowed after the acquisition; the momentum has moved |
-| React Aria Components | Deepest a11y + i18n; Adobe-backed | More verbose, hooks-first API |
-| Hand-rolled | Full control | Months of a11y edge cases |
+| Radix Primitives               | Most widely deployed; huge ecosystem                                                                                                                             | Release pace slowed after the acquisition; the momentum has moved     |
+| React Aria Components          | Deepest a11y + i18n; Adobe-backed                                                                                                                                | More verbose, hooks-first API                                         |
+| Hand-rolled                    | Full control                                                                                                                                                     | Months of a11y edge cases                                             |
 
 ## Decision
 
