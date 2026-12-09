@@ -66,6 +66,8 @@ test.describe('accessibility', () => {
         await page.waitForLoadState('networkidle');
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
+          // The case study embeds Figma's own viewer: its markup is Figma's, not ours.
+          .exclude('iframe[src*="figma.com"]')
           .analyze();
         expect(results.violations).toEqual([]);
       });

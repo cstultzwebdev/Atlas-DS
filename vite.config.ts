@@ -30,6 +30,8 @@ export default defineConfig({
     },
   },
   test: {
+    // On GitHub, failing tests also show as annotations on the run and the PR diff.
+    reporters: process.env.GITHUB_ACTIONS ? ['default', 'github-actions'] : ['default'],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

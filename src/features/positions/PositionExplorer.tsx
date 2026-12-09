@@ -78,7 +78,7 @@ export function PositionExplorer() {
             >
               {f ? FAMILY_LABELS[f] : 'All'}
               {count !== undefined && (
-                <span className={cn('tabular-nums', active ? 'opacity-80' : 'text-fg-muted')}>
+                <span className={cn('tabular-nums', !active && 'text-fg-muted')}>
                   {count}
                 </span>
               )}

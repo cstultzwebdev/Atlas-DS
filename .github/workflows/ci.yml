@@ -42,12 +42,9 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run typecheck
-      - run: npm run test:coverage
-      - uses: actions/upload-artifact@v4
-        with:
-          name: coverage
-          path: coverage
-          retention-days: 7
+      # Unit tests only: this job has no browser. Coverage (unit + Storybook) runs in the
+      # storybook job, which installs Chromium.
+      - run: npm run test:run
 
   storybook:
     needs: lockfile
@@ -64,7 +61,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:storybook
+      # Both Vitest projects (unit + every story with axe), so coverage counts both.
+      - run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage
+          retention-days: 7
       - run: npm run build-storybook
       # Optional visual regression: add a CHROMATIC_PROJECT_TOKEN repo secret to enable.
       - name: Chromatic
