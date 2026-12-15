@@ -17,3 +17,4 @@ blob-report
 .vitest-attachments
 __screenshots__
 .vitest
+/social/
